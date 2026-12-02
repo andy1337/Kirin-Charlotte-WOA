@@ -1,0 +1,40 @@
+; Development transport for the UEFI-initialized Hi1105 UART radio.
+[Version]
+Signature="$WINDOWS NT$"
+Class=System
+ClassGuid={4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider=%Provider%
+DriverVer=11/10/2026,0.0.1.0
+CatalogFile=BkyBluetooth.cat
+PnpLockdown=1
+
+[Manufacturer]
+%Provider%=Models,NTarm64
+[Models.NTarm64]
+%Description%=Install,ACPI\BKY0004
+[DestinationDirs]
+CopyDriver=12
+[SourceDisksNames]
+1=%Disk%,,,
+[SourceDisksFiles]
+BkyBluetooth.sys=1
+[Install.NT]
+CopyFiles=CopyDriver
+[CopyDriver]
+BkyBluetooth.sys
+[Install.NT.Services]
+AddService=BkyBluetooth,0x00000002,Service
+[Service]
+DisplayName=%Description%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%12%\BkyBluetooth.sys
+[Install.NT.Wdf]
+KmdfService=BkyBluetooth,Wdf
+[Wdf]
+KmdfLibraryVersion=1.33
+[Strings]
+Provider="BKY WOA Development"
+Description="Hi1105 Bluetooth UART transport"
+Disk="BKY Bluetooth development package"
