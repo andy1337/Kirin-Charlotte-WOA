@@ -1,0 +1,56 @@
+# Per-file license/provenance review
+
+The export preserves existing headers and component notices, not a new uniform license grant. The following files have no individual SPDX declaration or need their enclosing component notice consulted. A missing SPDX tag is not proof of either proprietary status or permission; confirm authorship and enclosing notices before downstream redistribution. Display sources are covered by the retained MS-PL notice; UEFI additions must be read with their per-file headers and Mu notices.
+
+- `drivers/bky-audio/README.md`
+- `drivers/bky-audio/windows/BkyHiFiAcx.inf`
+- `drivers/bky-battery/BkyBattery.inf`
+- `drivers/bky-battery/README.md`
+- `drivers/bky-bluetooth/README.md`
+- `drivers/bky-bluetooth/windows/BkyBluetooth.inf`
+- `drivers/bky-charger/windows/BkyPowerBus.inf`
+- `drivers/bky-sensors/iomcu-layout.h`
+- `drivers/bky-touch/BkyTouch.inf`
+- `drivers/bky-touch/README.md`
+- `drivers/bky-ufs/BkyUfs.inf`
+- `drivers/bky-ufs/README.md`
+- `drivers/bky-wifi/windows/BkyWifi.inf`
+- `drivers/bky-wifi/windows/BkyWifiCx.inf`
+- `uefi/UPSTREAM.json`
+- `uefi/overlay/Platforms/Huawei/bkyPkg/Acpi/Bluetooth.asl`
+- `uefi/overlay/Platforms/Huawei/bkyPkg/Acpi/Dsdt.asl`
+- `uefi/overlay/Platforms/Huawei/bkyPkg/Acpi/Wifi.asl`
+- `uefi/overlay/Platforms/Huawei/bkyPkg/Acpi/WifiDma.asl`
+- `uefi/overlay/Platforms/Huawei/bkyPkg/Include/APRIORI.inc`
+- `uefi/overlay/Platforms/Huawei/bkyPkg/Include/DXE.inc`
+- `uefi/overlay/Platforms/Huawei/bkyPkg/Include/Shell.inc`
+- `uefi/overlay/Platforms/Huawei/bkyPkg/Library/MemoryMapLib/FullMemory.inc`
+- `uefi/overlay/Platforms/Huawei/bkyPkg/Library/MemoryMapLib/MemoryMapLib.c`
+- `uefi/overlay/Platforms/Huawei/bkyPkg/bky.dec`
+- `uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyOsRamRanges.inc`
+- `uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyRadioWrites.inc`
+- `uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyCdcDxe/BkyCdcDxe.inf`
+- `uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyGopDxe/BkyGopDxe.inf`
+- `uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyGopDxe/Font.h`
+- `uefi/overlay/Silicon/Huawei/KirinPkg/Include/BkyComboTuning.h`
+- `uefi/overlay/Silicon/Huawei/KirinPkg/KirinPkg.dec`
+- `uefi/overlay/Silicon/Huawei/KirinPkg/Library/BkyBootLogLib/BkyBootLogLib.inf`
+- `uefi/overlay/Silicon/Huawei/KirinPkg/Library/BkyCdcLib/BkyCdcLib.inf`
+- `uefi/overlay/Silicon/Huawei/KirinPkg/Library/BkyComboPhyLib/BkyComboPhyLib.inf`
+- `uefi/overlay/Silicon/Huawei/KirinPkg/Library/BkyFfaLib/BkyFfaLib.inf`
+- `uefi/overlay/Silicon/Huawei/KirinPkg/Library/BkyLogRingLib/BkyLogRingLib.inf`
+- `uefi/overlay/Silicon/Huawei/KirinPkg/Library/BkySerialPortLib/BkySerialPortLib.inf`
+- `uefi/overlay/Silicon/Huawei/KirinPkg/Library/BkySpmiLib/BkySpmiLib.inf`
+- `uefi/overlay/Silicon/Huawei/KirinPkg/Library/BkyUfsReadLib/BkyUfsReadLib.inf`
+- `uefi/overlay/Silicon/Huawei/KirinPkg/Library/BkyUsb2PhyLib/BkyUsb2PhyLib.inf`
+- `uefi/overlay/Silicon/Huawei/KirinPkg/Library/BkyUsbClockLib/BkyUsbClockLib.inf`
+- `uefi/overlay/Silicon/Huawei/KirinPkg/Library/BkyUsbControlLib/BkyUsbControlLib.inf`
+- `uefi/overlay/Silicon/Huawei/KirinPkg/Library/BkyUsbRegLib/BkyUsbRegLib.inf`
+- `uefi/overlay/Silicon/Huawei/KirinPkg/LoggingSmoke.dsc`
+- `uefi/overlay/Silicon/Huawei/KirinPkg/README.md`
+- `uefi/overlay/Silicon/Samsung/S5E9830Pkg/Library/PlatformUsbfnLib/BoardInit.c`
+- `uefi/overlay/Silicon/Samsung/SamsungPkg/Drivers/UsbfnDwc3Dxe/Dwc3Core.c`
+- `uefi/overlay/Silicon/Samsung/SamsungPkg/Drivers/UsbfnDwc3Dxe/Dwc3Endpoint.c`
+- `uefi/overlay/Silicon/Samsung/SamsungPkg/Drivers/UsbfnDwc3Dxe/UsbfnDwc3Dxe.c`
+- `uefi/overlay/Silicon/Samsung/SamsungPkg/Drivers/UsbfnDwc3Dxe/UsbfnDwc3Dxe.h`
+- `uefi/overlay/Silicon/Samsung/SamsungPkg/Include/Library/PlatformUsbfnLib.h`

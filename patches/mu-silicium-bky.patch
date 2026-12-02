@@ -1,0 +1,992 @@
+--- a/Silicon/Samsung/S5E9830Pkg/Library/PlatformUsbfnLib/BoardInit.c
++++ b/Silicon/Samsung/S5E9830Pkg/Library/PlatformUsbfnLib/BoardInit.c
+@@ -188,6 +188,7 @@
+ 
+   PlatformData->MaximumSpeed          = UsbBusSpeedHigh;
+   PlatformData->SuperSpeedPhyDisabled = TRUE;
++  PlatformData->DisableUsb3Suspend    = FALSE;
+ 
+   PlatformData->UtmiWidth = UsbfnUtmiWidth16Bit;
+ 
+@@ -196,6 +197,7 @@
+   UsbfnGetFrameLengthAdjust (PlatformData);
+ 
+   PlatformData->NumEndpoints = 0;
++  PlatformData->DeferEp0Status = FALSE;
+ 
+   PlatformData->VendorId  = 0x04E8;
+   PlatformData->ProductId = 0x2143;
+--- a/Silicon/Samsung/SamsungPkg/Drivers/UsbfnDwc3Dxe/Dwc3Core.c
++++ b/Silicon/Samsung/SamsungPkg/Drivers/UsbfnDwc3Dxe/Dwc3Core.c
+@@ -9,7 +9,19 @@
+ #include "UsbfnDwc3Dxe.h"
+ 
+ VOID *
++Dwc3AllocateDmaPages (DWC3_DEV *Dev, UINTN Pages)
++{
++ EFI_PHYSICAL_ADDRESS Address;
++ EFI_STATUS Status;
++ if (Dev->Platform.DmaMaxAddress == 0) { return AllocateAlignedPages(Pages,SIZE_4KB); }
++ Address=Dev->Platform.DmaMaxAddress;
++ Status=gBS->AllocatePages(AllocateMaxAddress,EfiReservedMemoryType,Pages,&Address);
++ return EFI_ERROR(Status) ? NULL : (VOID *)(UINTN)Address;
++}
++
++VOID *
+ Dwc3AllocateDmaBuffer (
++  IN DWC3_DEV *Dev,
+   IN  UINTN                 Size,
+   OUT EFI_PHYSICAL_ADDRESS *PhysicalAddress)
+ {
+@@ -17,7 +29,7 @@
+   VOID      *Buffer;
+   UINTN      Pages = EFI_SIZE_TO_PAGES (Size);
+ 
+-  Buffer = AllocateAlignedPages (Pages, SIZE_4KB);
++  Buffer = Dwc3AllocateDmaPages (Dev, Pages);
+   if (Buffer == NULL) {
+     return NULL;
+   }
+@@ -54,6 +66,23 @@
+   FreeAlignedPages (Buffer, Pages);
+ }
+ 
++// Fixed register allowlist only: no debug selector writes or FIFO reads.
++STATIC
++VOID
++Dwc3LogCheckpoint (IN DWC3_DEV *Dev, IN CONST CHAR8 *Stage)
++{
++  DEBUG ((DEBUG_WARN, "DWC3 checkpoint %a: GCTL=%08x DCTL=%08x DSTS=%08x GSTS=%08x\n",
++    Stage, MmioRead32 (Dev->Base + DWC3_GCTL),
++    MmioRead32 (Dev->Base + DWC3_DCTL),
++    MmioRead32 (Dev->Base + DWC3_DSTS),
++    MmioRead32 (Dev->Base + DWC3_GSTS)));
++  DEBUG ((DEBUG_WARN, "DWC3 checkpoint %a: USB2PHY=%08x PIPE=%08x DCFG=%08x DALEPENA=%08x\n",
++    Stage, MmioRead32 (Dev->Base + DWC3_GUSB2PHYCFG (0)),
++    MmioRead32 (Dev->Base + DWC3_GUSB3PIPECTL (0)),
++    MmioRead32 (Dev->Base + DWC3_DCFG),
++    MmioRead32 (Dev->Base + DWC3_DALEPENA)));
++}
++
+ STATIC
+ EFI_STATUS
+ Dwc3SoftReset (IN DWC3_DEV *Dev)
+@@ -101,6 +130,7 @@
+     gBS->Stall (1);
+   }
+ 
++  Dwc3LogCheckpoint (Dev, "soft-reset-timeout");
+   DEBUG ((EFI_D_ERROR, "DWC3: Core Soft Reset timed out!\n"));
+ 
+   return EFI_DEVICE_ERROR;
+@@ -119,6 +149,12 @@
+   } else {
+     Register &= ~DWC3_GUSB3PIPECTL_SUSPHY;
+     Register |= DWC3_GUSB3PIPECTL_DEP1P2P3_EN;
++  }
++
++  // Some integrations forbid PIPE suspension even when only UTMI is used.
++  // Keep speed selection and PHY-reset policy independent of this quirk.
++  if (Dev->Platform.DisableUsb3Suspend) {
++    Register &= ~DWC3_GUSB3PIPECTL_SUSPHY;
+   }
+ 
+   MmioWrite32 (Dev->Base + DWC3_GUSB3PIPECTL (0), Register);
+@@ -177,7 +213,11 @@
+   MmioWrite32 (Dev->Base + DWC3_GEVNTADRLO (0), 0);
+   MmioWrite32 (Dev->Base + DWC3_GEVNTADRHI (0), 0);
+   MmioWrite32 (Dev->Base + DWC3_GEVNTSIZ (0), DWC3_GEVNTSIZ_INTMASK);
+-  MmioWrite32 (Dev->Base + DWC3_GEVNTCOUNT (0), 0);
++  // GEVNTCOUNT acknowledges bytes by subtraction; writing zero cannot
++  // consume the final events left when RUN_STOP was cleared. The controller
++  // is halted before this cleanup, so no producer can append new events.
++  MmioWrite32 (Dev->Base + DWC3_GEVNTCOUNT (0),
++    MmioRead32 (Dev->Base + DWC3_GEVNTCOUNT (0)) & DWC3_GEVNTCOUNT_MASK);
+ }
+ 
+ EFI_STATUS
+@@ -238,6 +278,12 @@
+   }
+ 
+   Dev->IsUsb31 = (BOOLEAN)((Register & DWC3_GSNPSID_MASK) == DWC3_GSNPSID_USB31);
++  DEBUG ((DEBUG_WARN, "DWC3 init: base=%lx ID=%08x GCTL=%08x DCTL=%08x USB2PHY=%08x\n",
++    (UINT64)Dev->Base, Register,
++    MmioRead32 (Dev->Base + DWC3_GCTL),
++    MmioRead32 (Dev->Base + DWC3_DCTL),
++    MmioRead32 (Dev->Base + DWC3_GUSB2PHYCFG (0))));
++
+ 
+   Register  = MmioRead32 (Dev->Base + DWC3_GCTL);
+   Register &= ~DWC3_GCTL_PRTCAPDIR (DWC3_GCTL_PRTCAP_OTG);
+@@ -246,12 +292,15 @@
+ 
+   gBS->Stall (100);
+ 
++  Dwc3LogCheckpoint (Dev, "before-soft-reset");
+   Status = Dwc3SoftReset (Dev);
++  Dwc3LogCheckpoint (Dev, "after-soft-reset");
+   if (EFI_ERROR (Status)) {
+     return Status;
+   }
+ 
+   Dwc3PhyInterfaceSetup (Dev);
++  Dwc3LogCheckpoint (Dev, "after-phy-interface");
+ 
+   Register  = MmioRead32 (Dev->Base + DWC3_GCTL);
+   Register &= ~DWC3_GCTL_SCALEDOWN_MASK;
+@@ -261,6 +310,18 @@
+   MmioWrite32 (Dev->Base + DWC3_GCTL, Register);
+ 
+   Dwc3FrameLengthAdjust (Dev);
++  DEBUG ((DEBUG_WARN, "DWC3 hardware: HWP0=%08x HWP1=%08x HWP3=%08x HWP7=%08x\n",
++    MmioRead32 (Dev->Base + DWC3_GHWPARAMS0),
++    MmioRead32 (Dev->Base + DWC3_GHWPARAMS1),
++    MmioRead32 (Dev->Base + DWC3_GHWPARAMS3),
++    MmioRead32 (Dev->Base + DWC3_GHWPARAMS7)));
++  DEBUG ((DEBUG_WARN, "DWC3 global: GSTS=%08x GUCTL=%08x GUCTL1=%08x TXFIFO0=%08x RXFIFO0=%08x\n",
++    MmioRead32 (Dev->Base + DWC3_GSTS),
++    MmioRead32 (Dev->Base + DWC3_GUCTL),
++    MmioRead32 (Dev->Base + DWC3_GUCTL1),
++    MmioRead32 (Dev->Base + DWC3_GTXFIFOSIZ (0)),
++    MmioRead32 (Dev->Base + DWC3_GRXFIFOSIZ (0))));
++
+ 
+   if (Dev->Platform.NumEndpoints != 0) {
+     Dev->NumPhysicalEps = Dev->Platform.NumEndpoints;
+@@ -274,6 +335,13 @@
+   }
+ 
+   Dwc3EventBufferSetup (Dev);
++  DEBUG ((DEBUG_WARN, "DWC3 events: DMA=%lx LO=%08x HI=%08x SIZE=%08x COUNT=%08x\n",
++    Dev->EventBufferPhys,
++    MmioRead32 (Dev->Base + DWC3_GEVNTADRLO (0)),
++    MmioRead32 (Dev->Base + DWC3_GEVNTADRHI (0)),
++    MmioRead32 (Dev->Base + DWC3_GEVNTSIZ (0)),
++    MmioRead32 (Dev->Base + DWC3_GEVNTCOUNT (0))));
++
+ 
+   Register  = MmioRead32 (Dev->Base + DWC3_GCTL);
+   Register &= ~DWC3_GCTL_PRTCAPDIR (DWC3_GCTL_PRTCAP_OTG);
+@@ -322,14 +390,29 @@
+   Dev->Ep0State  = Dwc3Ep0StateSetup;
+   Dev->LinkState = DWC3_LINK_STATE_HS_ON;
+   Dev->Suspended = FALSE;
++  DEBUG ((DEBUG_WARN, "DWC3 ready: eps=%u GCTL=%08x DCTL=%08x DSTS=%08x USB2PHY=%08x\n",
++    Dev->NumPhysicalEps,
++    MmioRead32 (Dev->Base + DWC3_GCTL),
++    MmioRead32 (Dev->Base + DWC3_DCTL),
++    MmioRead32 (Dev->Base + DWC3_DSTS),
++    MmioRead32 (Dev->Base + DWC3_GUSB2PHYCFG (0))));
++
+ 
+   return EFI_SUCCESS;
+ }
+ 
+-VOID
++EFI_STATUS
+ Dwc3CoreExit (IN DWC3_DEV *Dev)
+ {
+   UINT32 Register;
++
++  // Do not detach live DMA. A successful software StopController call is
++  // insufficient unless hardware acknowledges the halt.
++  if ((MmioRead32 (Dev->Base + DWC3_DCTL) &
++       (DWC3_DCTL_RUN_STOP | DWC3_DCTL_CSFTRST | DWC3_DCTL_LSFTRST)) != 0 ||
++      (MmioRead32 (Dev->Base + DWC3_DSTS) & DWC3_DSTS_DEVCTRLHLT) == 0) {
++    return EFI_NOT_READY;
++  }
+ 
+   // Mask every Device Event
+   MmioWrite32 (Dev->Base + DWC3_DEVTEN, 0);
+@@ -345,4 +428,23 @@
+   Register  = MmioRead32 (Dev->Base + DWC3_GUSB3PIPECTL (0));
+   Register |= DWC3_GUSB3PIPECTL_SUSPHY;
+   MmioWrite32 (Dev->Base + DWC3_GUSB3PIPECTL (0), Register);
+-}
++
++  // Preserve Started on failure so callers cannot mistake a dropped write
++  // for a completed handoff. These are status/configuration reads only.
++  if (MmioRead32 (Dev->Base + DWC3_DEVTEN) != 0 ||
++      MmioRead32 (Dev->Base + DWC3_DALEPENA) != 0 ||
++      MmioRead32 (Dev->Base + DWC3_GEVNTADRLO (0)) != 0 ||
++      MmioRead32 (Dev->Base + DWC3_GEVNTADRHI (0)) != 0 ||
++      MmioRead32 (Dev->Base + DWC3_GEVNTSIZ (0)) != DWC3_GEVNTSIZ_INTMASK ||
++      (MmioRead32 (Dev->Base + DWC3_GEVNTCOUNT (0)) & DWC3_GEVNTCOUNT_MASK) != 0 ||
++      (MmioRead32 (Dev->Base + DWC3_GUSB2PHYCFG (0)) & DWC3_GUSB2PHYCFG_SUSPHY) == 0 ||
++      (MmioRead32 (Dev->Base + DWC3_GUSB3PIPECTL (0)) & DWC3_GUSB3PIPECTL_SUSPHY) == 0 ||
++      (MmioRead32 (Dev->Base + DWC3_DCTL) &
++       (DWC3_DCTL_RUN_STOP | DWC3_DCTL_CSFTRST | DWC3_DCTL_LSFTRST)) != 0 ||
++      (MmioRead32 (Dev->Base + DWC3_DSTS) & DWC3_DSTS_DEVCTRLHLT) == 0) {
++    Dwc3LogCheckpoint (Dev, "stop-readback-failed");
++    return EFI_DEVICE_ERROR;
++  }
++
++  return EFI_SUCCESS;
++}
+--- a/Silicon/Samsung/SamsungPkg/Drivers/UsbfnDwc3Dxe/Dwc3Endpoint.c
++++ b/Silicon/Samsung/SamsungPkg/Drivers/UsbfnDwc3Dxe/Dwc3Endpoint.c
+@@ -89,6 +89,12 @@
+   UINT32 Timeout;
+   UINT32 CommandStatus;
+ 
++  if ((PhysEpNum == 0) &&
++      ((Command == DWC3_DEPCMD_DEPSTARTCFG) || (Command == DWC3_DEPCMD_SETTRANSFRESOURCE))) {
++    DEBUG ((DEBUG_WARN, "DWC3 command begin: op=%x prior=%08x params=%08x/%08x/%08x\n",
++      DWC3_DEPCMD_CMD (Command), MmioRead32 (Dev->Base + DepBase + DWC3_DEPCMD),
++      Param0, Param1, Param2));
++  }
+   MmioWrite32 (Dev->Base + DepBase + DWC3_DEPCMDPAR0, Param0);
+   MmioWrite32 (Dev->Base + DepBase + DWC3_DEPCMDPAR1, Param1);
+   MmioWrite32 (Dev->Base + DepBase + DWC3_DEPCMDPAR2, Param2);
+@@ -100,6 +106,12 @@
+ 
+     if ((Register & DWC3_DEPCMD_CMDACT) == 0) {
+       CommandStatus = DWC3_DEPCMD_STATUS (Register);
++      if ((PhysEpNum == 0) &&
++          ((Command == DWC3_DEPCMD_DEPSTARTCFG) || (Command == DWC3_DEPCMD_SETTRANSFRESOURCE))) {
++        DEBUG ((DEBUG_WARN, "DWC3 command done: op=%x polls=%u reg=%08x\n",
++          DWC3_DEPCMD_CMD (Command), Timeout, Register));
++      }
++
+ 
+       if (CommandRegister != NULL) {
+         *CommandRegister = Register;
+@@ -113,10 +125,45 @@
+       return EFI_SUCCESS;
+     }
+ 
++    if ((PhysEpNum == 0) && (Command == DWC3_DEPCMD_SETTRANSFRESOURCE) &&
++        ((Timeout == 0) || (Timeout == 1000) || (Timeout == 10000) || (Timeout == 100000))) {
++      DEBUG ((DEBUG_WARN, "DWC3 command pending: polls=%u reg=%08x DSTS=%08x event=%08x\n",
++        Timeout, Register, MmioRead32 (Dev->Base + DWC3_DSTS),
++        MmioRead32 (Dev->Base + DWC3_GEVNTCOUNT (0))));
++    }
+     gBS->Stall (1);
+   }
+ 
+   DEBUG ((EFI_D_ERROR, "DWC3: Endpoint Command 0x%x on Physical EP %u timed out!\n", DWC3_DEPCMD_CMD (Command), PhysEpNum));
++
++  DEBUG ((DEBUG_ERROR, "DWC3 command readback: params=%08x/%08x/%08x DCFG=%08x\n",
++    MmioRead32 (Dev->Base + DepBase + DWC3_DEPCMDPAR0),
++    MmioRead32 (Dev->Base + DepBase + DWC3_DEPCMDPAR1),
++    MmioRead32 (Dev->Base + DepBase + DWC3_DEPCMDPAR2),
++    MmioRead32 (Dev->Base + DWC3_DCFG)));
++  DEBUG ((DEBUG_ERROR, "DWC3 failure context: ep=%u op=%x polls=%u active=%u status=%u\n",
++    PhysEpNum, DWC3_DEPCMD_CMD (Command), Timeout,
++    (Register & DWC3_DEPCMD_CMDACT) != 0, DWC3_DEPCMD_STATUS (Register)));
++  DEBUG ((DEBUG_ERROR, "DWC3 failure events: GSTS=%08x DEVTEN=%08x DALEPENA=%08x COUNT=%08x SIZE=%08x\n",
++    MmioRead32 (Dev->Base + DWC3_GSTS),
++    MmioRead32 (Dev->Base + DWC3_DEVTEN),
++    MmioRead32 (Dev->Base + DWC3_DALEPENA),
++    MmioRead32 (Dev->Base + DWC3_GEVNTCOUNT (0)),
++    MmioRead32 (Dev->Base + DWC3_GEVNTSIZ (0))));
++  DEBUG ((DEBUG_ERROR, "DWC3 failure peers: EP0IN_CMD=%08x GUCTL=%08x GUCTL1=%08x\n",
++    MmioRead32 (Dev->Base + DWC3_DEP_BASE (1) + DWC3_DEPCMD),
++    MmioRead32 (Dev->Base + DWC3_GUCTL),
++    MmioRead32 (Dev->Base + DWC3_GUCTL1)));
++  // Bounded, read-only diagnostic on timeout; never retry a failed command.
++  DEBUG ((DEBUG_ERROR, "DWC3 timeout: base=%lx cmd=%08x params=%08x/%08x/%08x\n",
++    (UINT64)Dev->Base, Register, Param0, Param1, Param2));
++  DEBUG ((DEBUG_ERROR, "DWC3 timeout: GCTL=%08x DCTL=%08x DSTS=%08x USB2PHY=%08x USB3PIPE=%08x\n",
++    MmioRead32 (Dev->Base + DWC3_GCTL),
++    MmioRead32 (Dev->Base + DWC3_DCTL),
++    MmioRead32 (Dev->Base + DWC3_DSTS),
++    MmioRead32 (Dev->Base + DWC3_GUSB2PHYCFG (0)),
++    MmioRead32 (Dev->Base + DWC3_GUSB3PIPECTL (0))));
++
+ 
+   return EFI_TIMEOUT;
+ }
+@@ -167,15 +214,17 @@
+   IN UINT16    MaxPacketSize,
+   IN BOOLEAN   Modify)
+ {
+-  DWC3_ENDPOINT *Endpoint = &Dev->Endpoints[PhysEpNum];
++  DWC3_ENDPOINT *Endpoint;
+   EFI_STATUS     Status;
+   UINT32         Param0;
+   UINT32         Param1;
+   UINT32         Register;
+ 
+-  if (PhysEpNum >= Dev->NumPhysicalEps) {
++  if (PhysEpNum >= Dev->NumPhysicalEps || PhysEpNum >= DWC3_MAX_PHYSICAL_EP) {
+     return EFI_INVALID_PARAMETER;
+   }
++
++  Endpoint = &Dev->Endpoints[PhysEpNum];
+ 
+   if (PhysEpNum == DWC3_EP0_OUT && !Modify) {
+     Status = Dwc3StartConfig (Dev);
+@@ -192,6 +241,11 @@
+   }
+ 
+   Param1 = DWC3_DEPCFG_EP_NUMBER (PhysEpNum);
++
++  if (EpType == DWC3_DEPCMD_TYPE_INTR && Endpoint->Interval != 0) {
++    // DWC3 bInterval_m1 is limited to 0..13; preserve descriptor separately.
++    Param1 |= DWC3_DEPCFG_BINTERVAL_M1 (MIN (Endpoint->Interval - 1, 13));
++  }
+ 
+   if (EpType == DWC3_DEPCMD_TYPE_CONTROL) {
+     Param1 |= DWC3_DEPCFG_XFER_COMPLETE_EN | DWC3_DEPCFG_XFER_NOT_READY_EN;
+@@ -390,6 +444,8 @@
+ {
+   Dev->Ep0State         = Dwc3Ep0StateSetup;
+   Dev->Ep0StatusStarted = FALSE;
++  Dev->Ep0StatusApproved = FALSE;
++  Dev->Ep0StatusPending = FALSE;
+   Dev->Ep0Bounced       = FALSE;
+ 
+   Dwc3EndTransfer (Dev, DWC3_EP0_IN);
+@@ -402,6 +458,8 @@
+ {
+   Dev->Ep0State         = Dwc3Ep0StateSetup;
+   Dev->Ep0StatusStarted = FALSE;
++  Dev->Ep0StatusApproved = FALSE;
++  Dev->Ep0StatusPending = FALSE;
+   Dev->Ep0Bounced       = FALSE;
+ 
+   Dwc3EndTransfer (Dev, DWC3_EP0_IN);
+@@ -456,6 +514,10 @@
+ 
+   switch (Request->Request) {
+     case USB_REQ_SET_ADDRESS:
++      if (Request->RequestType != 0 || Request->Value > 127 ||
++          Request->Index != 0 || Request->Length != 0) {
++        return FALSE; // Forward for rejection without changing DCFG.
++      }
+       Address = (UINT8)(Request->Value & 0x7F);
+ 
+       Register  = MmioRead32 (Dev->Base + DWC3_DCFG);
+@@ -489,6 +551,7 @@
+ 
+   if (Dwc3Ep0HandleStandardRequest (Dev)) {
+     Dev->Ep0State = Dwc3Ep0StateStatus;
++    Dev->Ep0StatusApproved = TRUE;
+     return;
+   }
+ 
+@@ -516,11 +579,41 @@
+     return;
+   }
+ 
++  if (Dev->Platform.DeferEp0Status && !Dev->Ep0StatusApproved) {
++    Dev->Ep0StatusPending = TRUE;
++    Dev->Ep0StatusPhysEp = PhysEpNum;
++    return;
++  }
++
++  Dev->Ep0StatusPending = FALSE;
+   Dev->Ep0State         = Dwc3Ep0StateStatus;
+   Dev->Ep0StatusStarted = TRUE;
+ 
+   Dwc3EndTransfer (Dev, PhysEpNum);
+   Dwc3StartTransfer (Dev, PhysEpNum, Dev->Ep0BufferPhys, 0, TrbType);
++}
++
++EFI_STATUS
++Dwc3Ep0ApproveStatus (IN DWC3_DEV *Dev, IN UINT8 PhysEpNum)
++{
++  UINT8 Expected;
++  if (!Dev->Platform.DeferEp0Status || Dev->Ep0State == Dwc3Ep0StateSetup ||
++      Dev->Ep0StatusApproved || Dev->Ep0StatusStarted) {
++    return EFI_NOT_READY;
++  }
++  Expected = (!Dev->ThreeStageSetup || !Dev->Ep0ExpectIn) ? DWC3_EP0_IN : DWC3_EP0_OUT;
++  if (PhysEpNum != Expected) {
++    return EFI_INVALID_PARAMETER;
++  }
++  Dev->Ep0StatusApproved = TRUE;
++  if (Dev->Ep0StatusPending) {
++    if (Dev->Ep0StatusPhysEp != Expected) {
++      Dev->Ep0StatusApproved = FALSE;
++      return EFI_DEVICE_ERROR;
++    }
++    Dwc3Ep0StartStatus (Dev, PhysEpNum);
++  }
++  return EFI_SUCCESS;
+ }
+ 
+ STATIC
+@@ -576,6 +669,10 @@
+           break;
+ 
+         case Dwc3Ep0StateStatus:
++          if (Dev->Platform.DeferEp0Status) {
++            Dwc3PushTransferResult (Dev, PhysEpNum, 0,
++              (EventStatus & DEPEVT_STATUS_BUSERR) ? UsbTransferStatusAborted : UsbTransferStatusComplete);
++          }
+           Dwc3Ep0OutStart (Dev);
+           break;
+ 
+@@ -751,14 +848,20 @@
+       Dwc3EnableEndpoint (Dev, DWC3_EP0_OUT, DWC3_DEPCMD_TYPE_CONTROL, Ep0MaxPacket, (BOOLEAN)!Ep0Rearm);
+       Dwc3EnableEndpoint (Dev, DWC3_EP0_IN, DWC3_DEPCMD_TYPE_CONTROL, Ep0MaxPacket, (BOOLEAN)!Ep0Rearm);
+ 
+-      BulkMaxPacket = (UINT16)((Dev->Speed >= UsbBusSpeedHigh) ? 512 : 64);
++      BulkMaxPacket = (UINT16)((Dev->Speed == UsbBusSpeedSuper) ? 1024 :
++                               (Dev->Speed == UsbBusSpeedHigh) ? 512 : 64);
+ 
+       for (Index = DWC3_EP0_IN + 1; Index < Dev->NumPhysicalEps; Index++) {
+         if (!Dev->Endpoints[Index].Enabled) {
+           continue;
+         }
+ 
+-        Dwc3EnableEndpoint (Dev, Index, Dev->Endpoints[Index].EpType, BulkMaxPacket, FALSE);
++        // Interrupt notifications keep their descriptor packet size.
++        Dwc3EnableEndpoint (
++          Dev, Index, Dev->Endpoints[Index].EpType,
++          (Dev->Endpoints[Index].EpType == DWC3_DEPCMD_TYPE_INTR) ?
++            Dev->Endpoints[Index].DescriptorMaxPacketSize : BulkMaxPacket,
++          FALSE);
+       }
+ 
+       if (Ep0Rearm) {
+--- a/Silicon/Samsung/SamsungPkg/Drivers/UsbfnDwc3Dxe/UsbfnDwc3Dxe.c
++++ b/Silicon/Samsung/SamsungPkg/Drivers/UsbfnDwc3Dxe/UsbfnDwc3Dxe.c
+@@ -14,6 +14,9 @@
+ 
+ #include "UsbfnDwc3Dxe.h"
+ 
++// Mu UsbFunctionIo omits an interrupt enumerator; USB transfer type is 3.
++#define DWC3_USB_ENDPOINT_INTERRUPT ((EFI_USB_ENDPOINT_TYPE)USB_ENDPOINT_INTERRUPT)
++
+ STATIC CHAR16 mManufacturerName[] = L"Mu-Silicium";
+ STATIC CHAR16 mProductName[]      = L"Samsung Exynos Device";
+ STATIC CHAR16 mSerialNumber[]     = L"0123456789ABCDEF";
+@@ -92,6 +95,17 @@
+     }
+   }
+ 
++  if (EndpointType == DWC3_USB_ENDPOINT_INTERRUPT) {
++    switch (BusSpeed) {
++      case UsbBusSpeedLow:
++        return 8;
++      case UsbBusSpeedFull:
++        return 64;
++      default:
++        return 1024;
++    }
++  }
++
+   switch (BusSpeed) {
+     case UsbBusSpeedSuper:
+       return 1024;
+@@ -156,6 +170,8 @@
+   EFI_USB_INTERFACE_INFO      *InterfaceInfo;
+   EFI_USB_ENDPOINT_DESCRIPTOR *EpDesc;
+   UINT8                        Index;
++  UINT8                        InterfaceIndex;
++  UINT32                       SeenEndpoints;
+   UINT8                        PhysEpNum;
+   UINT8                        EpType;
+   UINT16                       MaxPacketSize;
+@@ -180,10 +196,67 @@
+     return EFI_INVALID_PARAMETER;
+   }
+ 
+-  InterfaceInfo = ConfigInfo->InterfaceInfoTable[0];
+-
+-  if (InterfaceInfo->InterfaceDescriptor == NULL || InterfaceInfo->EndpointDescriptorTable == NULL) {
+-    return EFI_INVALID_PARAMETER;
++  // Validate the entire configuration before touching controller registers.
++  if (ConfigInfo->ConfigDescriptor == NULL ||
++      ConfigInfo->ConfigDescriptor->NumInterfaces == 0) {
++    return EFI_INVALID_PARAMETER;
++  }
++
++  SeenEndpoints = 0;
++  for (InterfaceIndex = 0; InterfaceIndex < ConfigInfo->ConfigDescriptor->NumInterfaces; InterfaceIndex++) {
++    InterfaceInfo = ConfigInfo->InterfaceInfoTable[InterfaceIndex];
++    if (InterfaceInfo == NULL || InterfaceInfo->InterfaceDescriptor == NULL) {
++      return EFI_INVALID_PARAMETER;
++    }
++
++    if (InterfaceInfo->InterfaceDescriptor->AlternateSetting != 0) {
++      return EFI_UNSUPPORTED;
++    }
++
++    if (InterfaceInfo->InterfaceDescriptor->NumEndpoints != 0 &&
++        InterfaceInfo->EndpointDescriptorTable == NULL) {
++      return EFI_INVALID_PARAMETER;
++    }
++
++    for (Index = 0; Index < InterfaceInfo->InterfaceDescriptor->NumEndpoints; Index++) {
++      EpDesc = InterfaceInfo->EndpointDescriptorTable[Index];
++      if (EpDesc == NULL || (EpDesc->EndpointAddress & 0x70) != 0 ||
++          (EpDesc->EndpointAddress & 0x0F) == 0) {
++        return EFI_INVALID_PARAMETER;
++      }
++
++      EpType = EpDesc->Attributes & USB_ENDPOINT_TYPE_MASK;
++      if (EpType != USB_ENDPOINT_BULK && EpType != USB_ENDPOINT_INTERRUPT) {
++        return EFI_UNSUPPORTED;
++      }
++
++      PhysEpNum = (UINT8)(((EpDesc->EndpointAddress & 0x0F) << 1) |
++                         ((EpDesc->EndpointAddress & USB_ENDPOINT_DIR_IN) ? 1 : 0));
++      if (PhysEpNum >= Dev->NumPhysicalEps || PhysEpNum >= DWC3_MAX_PHYSICAL_EP ||
++          (SeenEndpoints & (1U << PhysEpNum)) != 0) {
++        return EFI_INVALID_PARAMETER;
++      }
++
++      SeenEndpoints |= 1U << PhysEpNum;
++      // CDC bring-up is USB 2.0 only until SS companion handling is implemented.
++      if (EpType == USB_ENDPOINT_INTERRUPT &&
++          Dev->Platform.MaximumSpeed >= UsbBusSpeedSuper) {
++        return EFI_UNSUPPORTED;
++      }
++
++      // High-bandwidth transactions and SS companion descriptors are not supported.
++      if (EpDesc->MaxPacketSize == 0 ||
++          EpDesc->MaxPacketSize > Dwc3MaxPacketSizeForSpeed (
++            (EFI_USB_ENDPOINT_TYPE)EpType, Dev->Platform.MaximumSpeed)) {
++        return EFI_INVALID_PARAMETER;
++      }
++
++      if (EpType == USB_ENDPOINT_INTERRUPT &&
++          (EpDesc->Interval == 0 ||
++           (Dev->Platform.MaximumSpeed >= UsbBusSpeedHigh && EpDesc->Interval > 16))) {
++        return EFI_INVALID_PARAMETER;
++      }
++    }
+   }
+ 
+   MaxPacketSize = Dwc3MaxPacketSizeForSpeed (UsbEndpointControl, Dev->Platform.MaximumSpeed);
+@@ -200,32 +273,24 @@
+     return Status;
+   }
+ 
+-  for (Index = 0; Index < InterfaceInfo->InterfaceDescriptor->NumEndpoints; Index++) {
+-    EpDesc = InterfaceInfo->EndpointDescriptorTable[Index];
+-
+-    if (EpDesc == NULL) {
+-      continue;
+-    }
+-
+-    if ((EpDesc->Attributes & USB_ENDPOINT_TYPE_MASK) != USB_ENDPOINT_BULK) {
+-      DEBUG ((EFI_D_ERROR, "DWC3: Endpoint 0x%02x is not Bulk!\n", EpDesc->EndpointAddress));
+-      return EFI_UNSUPPORTED;
+-    }
+-
+-    EpType    = DWC3_DEPCMD_TYPE_BULK;
+-    PhysEpNum = (UINT8)(((EpDesc->EndpointAddress & 0x0F) << 1) |
+-                        ((EpDesc->EndpointAddress & USB_ENDPOINT_DIR_IN) ? 1 : 0));
+-
+-    if (PhysEpNum >= Dev->NumPhysicalEps) {
+-      return EFI_INVALID_PARAMETER;
+-    }
+-
+-    MaxPacketSize = Dwc3MaxPacketSizeForSpeed (UsbEndpointBulk, Dev->Platform.MaximumSpeed);
+-
+-    Status = Dwc3EnableEndpoint (Dev, PhysEpNum, EpType, MaxPacketSize, FALSE);
+-    if (EFI_ERROR (Status)) {
+-      DEBUG ((EFI_D_ERROR, "DWC3: Failed to configure Physical EP %u! Status = %r\n", PhysEpNum, Status));
+-      return Status;
++  for (InterfaceIndex = 0; InterfaceIndex < ConfigInfo->ConfigDescriptor->NumInterfaces; InterfaceIndex++) {
++    InterfaceInfo = ConfigInfo->InterfaceInfoTable[InterfaceIndex];
++    for (Index = 0; Index < InterfaceInfo->InterfaceDescriptor->NumEndpoints; Index++) {
++      EpDesc = InterfaceInfo->EndpointDescriptorTable[Index];
++      EpType = EpDesc->Attributes & USB_ENDPOINT_TYPE_MASK;
++      PhysEpNum = (UINT8)(((EpDesc->EndpointAddress & 0x0F) << 1) |
++                         ((EpDesc->EndpointAddress & USB_ENDPOINT_DIR_IN) ? 1 : 0));
++
++      Dev->Endpoints[PhysEpNum].Interval = EpDesc->Interval;
++      Dev->Endpoints[PhysEpNum].DescriptorMaxPacketSize = EpDesc->MaxPacketSize;
++      MaxPacketSize = (EpType == USB_ENDPOINT_INTERRUPT) ? EpDesc->MaxPacketSize :
++        Dwc3MaxPacketSizeForSpeed (UsbEndpointBulk, Dev->Platform.MaximumSpeed);
++
++      Status = Dwc3EnableEndpoint (Dev, PhysEpNum, EpType, MaxPacketSize, FALSE);
++      if (EFI_ERROR (Status)) {
++        DEBUG ((EFI_D_ERROR, "DWC3: Failed to configure Physical EP %u! Status = %r\n", PhysEpNum, Status));
++        return Status;
++      }
+     }
+   }
+ 
+@@ -254,7 +319,8 @@
+     return EFI_INVALID_PARAMETER;
+   }
+ 
+-  if (EndpointType != UsbEndpointControl && EndpointType != UsbEndpointBulk) {
++  if (EndpointType != UsbEndpointControl && EndpointType != UsbEndpointBulk &&
++      EndpointType != DWC3_USB_ENDPOINT_INTERRUPT) {
+     return EFI_INVALID_PARAMETER;
+   }
+ 
+@@ -540,9 +606,12 @@
+   TrbLength = (UINT32)*BufferSize;
+   DmaBuffer = Buffer;
+ 
+-  Dev->Ep0Bounced = FALSE;
+-
+   if (PhysEpNum <= DWC3_EP0_IN) {
++    if (Dev->Platform.DeferEp0Status && TrbLength == 0 &&
++        (Dev->Ep0State == Dwc3Ep0StateStatus ||
++         ((PhysEpNum == DWC3_EP0_IN) != Dev->Ep0ExpectIn))) {
++      return Dwc3Ep0ApproveStatus (Dev, PhysEpNum);
++    }
+     if (Dev->Ep0State != Dwc3Ep0StateData) {
+       return EFI_NOT_READY;
+     }
+@@ -558,6 +627,7 @@
+       *BufferSize = TrbLength;
+     }
+ 
++    Dev->Ep0Bounced = FALSE;
+     TrbType = DWC3_TRBCTL_CONTROL_DATA;
+ 
+     if (Direction == EfiUsbEndpointDirectionDeviceRx) {
+@@ -600,7 +670,9 @@
+                               TrbLength, TrbType);
+   if (EFI_ERROR (Status)) {
+     Endpoint->TransferBuffer = NULL;
+-    Dev->Ep0Bounced          = FALSE;
++    if (PhysEpNum <= DWC3_EP0_IN) {
++      Dev->Ep0Bounced = FALSE;
++    }
+     return Status;
+   }
+ 
+@@ -652,7 +724,7 @@
+   }
+ 
+   Pages   = EFI_SIZE_TO_PAGES (Size);
+-  *Buffer = AllocateAlignedPages (Pages, SIZE_4KB);
++  *Buffer = Dwc3AllocateDmaPages (Dev, Pages);
+ 
+   if (*Buffer == NULL) {
+     return EFI_OUT_OF_RESOURCES;
+@@ -739,6 +811,7 @@
+ {
+   DWC3_DEV *Dev;
+   UINT8     Index;
++  EFI_STATUS Status;
+ 
+   if (This == NULL) {
+     return EFI_INVALID_PARAMETER;
+@@ -750,14 +823,23 @@
+     return EFI_SUCCESS;
+   }
+ 
+-  Dwc3RunStop (Dev, FALSE);
++  {
++    EFI_STATUS StopStatus = Dwc3RunStop (Dev, FALSE);
++    if (EFI_ERROR (StopStatus)) { return StopStatus; }
++  }
+ 
+   for (Index = 0; Index < Dev->NumPhysicalEps; Index++) {
+     Dwc3DisableEndpoint (Dev, Index);
+   }
+ 
+-  Dwc3CoreExit (Dev);
+-  UsbfnPlatformPhyExit ();
++  Status = Dwc3CoreExit (Dev);
++  if (EFI_ERROR (Status)) {
++    return Status;
++  }
++  Status = UsbfnPlatformPhyExit ();
++  if (EFI_ERROR (Status)) {
++    return Status;
++  }
+ 
+   Dev->Started     = FALSE;
+   Dev->Speed       = UsbBusSpeedUnknown;
+@@ -931,13 +1013,13 @@
+   Dev->NumPhysicalEps = DWC3_MAX_PHYSICAL_EP;
+   Dev->Speed          = UsbBusSpeedUnknown;
+ 
+-  Dev->EventBuffer = Dwc3AllocateDmaBuffer (DWC3_EVENT_BUFFER_SIZE, &Dev->EventBufferPhys);
++  Dev->EventBuffer = Dwc3AllocateDmaBuffer (Dev, DWC3_EVENT_BUFFER_SIZE, &Dev->EventBufferPhys);
+   if (Dev->EventBuffer == NULL) {
+     Status = EFI_OUT_OF_RESOURCES;
+     goto Failure;
+   }
+ 
+-  Dev->Ep0Buffer = Dwc3AllocateDmaBuffer (DWC3_EP0_BOUNCE_SIZE, &Dev->Ep0BufferPhys);
++  Dev->Ep0Buffer = Dwc3AllocateDmaBuffer (Dev, DWC3_EP0_BOUNCE_SIZE, &Dev->Ep0BufferPhys);
+   if (Dev->Ep0Buffer == NULL) {
+     Status = EFI_OUT_OF_RESOURCES;
+     goto Failure;
+@@ -952,7 +1034,7 @@
+       continue;
+     }
+ 
+-    Dev->Endpoints[Index].TrbPool = Dwc3AllocateDmaBuffer (sizeof (DWC3_TRB) * DWC3_TRB_PER_EP,
++    Dev->Endpoints[Index].TrbPool = Dwc3AllocateDmaBuffer (Dev, sizeof (DWC3_TRB) * DWC3_TRB_PER_EP,
+                                                            &Dev->Endpoints[Index].TrbPoolPhys);
+     if (Dev->Endpoints[Index].TrbPool == NULL) {
+       Status = EFI_OUT_OF_RESOURCES;
+--- a/Silicon/Samsung/SamsungPkg/Drivers/UsbfnDwc3Dxe/UsbfnDwc3Dxe.h
++++ b/Silicon/Samsung/SamsungPkg/Drivers/UsbfnDwc3Dxe/UsbfnDwc3Dxe.h
+@@ -72,6 +72,8 @@
+   UINT8                        EpType;
+   UINT16                       MaxPacketSize;
+   UINT8                        ResourceIndex;
++  UINT8                        Interval;
++  UINT16                       DescriptorMaxPacketSize;
+ 
+   DWC3_TRB                    *TrbPool;
+   EFI_PHYSICAL_ADDRESS         TrbPoolPhys;
+@@ -110,6 +112,9 @@
+ 
+   BOOLEAN                      Ep0ExpectIn;
+   BOOLEAN                      Ep0StatusStarted;
++  BOOLEAN                      Ep0StatusApproved;
++  BOOLEAN                      Ep0StatusPending;
++  UINT8                        Ep0StatusPhysEp;
+   EFI_USB_DEVICE_REQUEST       SetupPacket;
+   BOOLEAN                      Ep0Bounced;
+   VOID                        *Ep0BounceTarget;
+@@ -126,7 +131,7 @@
+ EFI_STATUS
+ Dwc3CoreInit (IN DWC3_DEV *Dev);
+ 
+-VOID
++EFI_STATUS
+ Dwc3CoreExit (IN DWC3_DEV *Dev);
+ 
+ EFI_STATUS
+@@ -140,9 +145,13 @@
+ 
+ VOID
+ Dwc3EventBufferCleanup (IN DWC3_DEV *Dev);
++
++VOID *
++Dwc3AllocateDmaPages (DWC3_DEV *Dev, UINTN Pages);
+ 
+ VOID *
+ Dwc3AllocateDmaBuffer (
++  IN DWC3_DEV *Dev,
+   IN  UINTN                 Size,
+   OUT EFI_PHYSICAL_ADDRESS *PhysicalAddress
+   );
+@@ -204,6 +213,9 @@
+ VOID
+ Dwc3Ep0OutStart (IN DWC3_DEV *Dev);
+ 
++EFI_STATUS
++Dwc3Ep0ApproveStatus (IN DWC3_DEV *Dev, IN UINT8 PhysEpNum);
++
+ VOID
+ Dwc3Ep0ResetState (IN DWC3_DEV *Dev);
+ 
+--- a/Silicon/Samsung/SamsungPkg/Include/Library/PlatformUsbfnLib.h
++++ b/Silicon/Samsung/SamsungPkg/Include/Library/PlatformUsbfnLib.h
+@@ -24,6 +24,8 @@
+   // Offset 0xC100 of this Address.
+   //
+   EFI_PHYSICAL_ADDRESS ControllerBase;
++  // Zero keeps the default allocator; board may constrain proven DMA RAM.
++  EFI_PHYSICAL_ADDRESS DmaMaxAddress;
+ 
+   //
+   // Highest Bus Speed the SoC Integration is able to run at. The Driver
+@@ -59,6 +61,10 @@
+   //
+   BOOLEAN              SuperSpeedPhyDisabled;
+ 
++  // Integration quirk: keep PIPE SUSPHY clear even in a USB2-only session.
++  // This does not power up the SuperSpeed PHY or raise MaximumSpeed.
++  BOOLEAN              DisableUsb3Suspend;
++
+   //
+   // Number of Physical Endpoints (2 * Logical Endpoints) the Controller
+   // implements. Read from GHWPARAMS3 when left at 0.
+@@ -70,6 +76,10 @@
+   //
+   UINT16               VendorId;
+   UINT16               ProductId;
++
++  // Opt-in explicit EP0 status approval and completion reporting.
++  // The class driver submits a zero-length Transfer in the status direction.
++  BOOLEAN              DeferEp0Status;
+ } USBFN_PLATFORM_DATA;
+ 
+ /**
+--- a/Silicon/Silicium/SiliciumPkg/Sec/AArch64/ArchSec.c
++++ b/Silicon/Silicium/SiliciumPkg/Sec/AArch64/ArchSec.c
+@@ -11,7 +11,10 @@
+ VOID
+ SecCommonExceptionEntry (
+   IN UINT32 Type,
+-  IN UINTN  LR)
++  IN UINTN  LR,
++  IN UINTN  Esr,
++  IN UINTN  Far,
++  IN UINTN  Spsr)
+ {
+   CHAR8 Buffer[100];
+   UINTN CharCount;
+@@ -42,6 +45,11 @@
+   // Show Exception Message
+   SerialPortWrite ((UINT8 *)Buffer, CharCount);
+ 
++  CharCount = AsciiSPrint (Buffer, sizeof (Buffer),
++    "SEC ESR=0x%lx FAR=0x%lx SPSR=0x%lx\n",
++    (UINT64)Esr, (UINT64)Far, (UINT64)Spsr);
++  SerialPortWrite ((UINT8 *)Buffer, CharCount);
++
+   // CPU Dead Loop
+   CpuDeadLoop ();
+ }
+--- a/Silicon/Silicium/SiliciumPkg/Sec/AArch64/Exception.S
++++ b/Silicon/Silicium/SiliciumPkg/Sec/AArch64/Exception.S
+@@ -15,8 +15,14 @@
+ #define TO_HANDLER                         \
+   EL1_OR_EL2 (x1)                          \
+ 1:mrs  x1, elr_el1                        ;\
++  mrs  x2, esr_el1                        ;\
++  mrs  x3, far_el1                        ;\
++  mrs  x4, spsr_el1                       ;\
+   b    3f                                 ;\
+ 2:mrs  x1, elr_el2                        ;\
++  mrs  x2, esr_el2                        ;\
++  mrs  x3, far_el2                        ;\
++  mrs  x4, spsr_el2                       ;\
+ 3:bl   ASM_PFX (SecCommonExceptionEntry)  ;
+ 
+ //
+--- a/Silicon/Silicium/SiliciumPkg/Sec/Sec.c
++++ b/Silicon/Silicium/SiliciumPkg/Sec/Sec.c
+@@ -4,6 +4,7 @@
+ **/
+ 
+ #include <Library/PcdLib.h>
++#include <Library/BaseLib.h>
+ #include <Library/DebugLib.h>
+ #include <Library/PrePiLib.h>
+ #include <Library/DebugAgentLib.h>
+@@ -15,19 +16,37 @@
+ #include <Library/MemoryMapHelperLib.h>
+ #include <Library/TimerLib.h>
+ #include <Library/HobLib.h>
++#include <Library/PrintLib.h>
+ 
+ #include "Sec.h"
+ 
++STATIC VOID
++SecLogCheckpoint (CONST CHAR8 *Text)
++{
++  CHAR8 Buffer[192];
++  UINTN Count;
++  Count = AsciiSPrint (Buffer, sizeof (Buffer), "BKY SEC tick=%Lu: %a",
++    GetPerformanceCounter (), Text);
++  SerialPortWrite ((UINT8 *)Buffer, Count);
++}
++#define SEC_CHECKPOINT(Text) SecLogCheckpoint (Text)
++
+ #ifndef MDEPKG_NDEBUG
+ STATIC
+ VOID
+ ClearFrameBuffer (VOID)
+ {
+-  EFI_MEMORY_REGION_DESCRIPTOR FrameBufferRegion;
++  EFI_MEMORY_REGION_DESCRIPTOR FrameBufferRegion = {0};
++  EFI_STATUS Status;
+ 
+   // Locate "Display Reserved" Memory Region
+-  LocateMemoryRegionByName ("Display Reserved", &FrameBufferRegion);
+-  LocateMemoryRegionByName ("Display_Reserved", &FrameBufferRegion);
++  Status = LocateMemoryRegionByName ("Display Reserved", &FrameBufferRegion);
++  if (EFI_ERROR (Status)) {
++    Status = LocateMemoryRegionByName ("Display_Reserved", &FrameBufferRegion);
++  }
++  if (EFI_ERROR (Status)) {
++    return;
++  }
+ 
+   // Clear Memory Region
+   if (FrameBufferRegion.Address != 0 && FrameBufferRegion.Length != 0) {
+@@ -55,12 +74,17 @@
+ InitializeMemory (VOID)
+ {
+   EFI_STATUS                    Status;
+-  EFI_MEMORY_REGION_DESCRIPTOR  UefiMemoryRegion;
++  EFI_MEMORY_REGION_DESCRIPTOR  UefiMemoryRegion = {0};
+   EFI_HOB_HANDOFF_INFO_TABLE   *HobList;
+ 
+   // Locate "DXE Heap" Memory Region
+-  LocateMemoryRegionByName ("DXE Heap", &UefiMemoryRegion);
+-  LocateMemoryRegionByName ("DXE_Heap", &UefiMemoryRegion);
++  Status = LocateMemoryRegionByName ("DXE Heap", &UefiMemoryRegion);
++  if (EFI_ERROR (Status)) {
++    Status = LocateMemoryRegionByName ("DXE_Heap", &UefiMemoryRegion);
++  }
++  if (EFI_ERROR (Status)) {
++    return Status;
++  }
+ 
+   // Save UEFI Memory Details
+   UINTN UefiMemoryBase = UefiMemoryRegion.Address;
+@@ -96,6 +120,7 @@
+ 
+   // Do Platform Specific Initialization
+   PlatformInitialize ();
++  SEC_CHECKPOINT ("SEC checkpoint: platform initialized\n");
+ 
+ #ifndef MDEPKG_NDEBUG
+   // Initialize Serial Port
+@@ -105,7 +130,9 @@
+   }
+ 
+   // Print Firmware Version
++  SEC_CHECKPOINT ("SEC checkpoint: before version banner\n");
+   PrintFirmwareVersion ();
++  SEC_CHECKPOINT ("SEC checkpoint: after version banner\n");
+ 
+   // Initialize Debug Agent
+   InitializeDebugAgent (DEBUG_AGENT_INIT_POSTMEM_SEC, NULL, NULL);
+@@ -113,7 +140,9 @@
+ #endif
+ 
+   // Initialize Memory
++  SEC_CHECKPOINT ("SEC checkpoint: before memory/MMU\n");
+   Status = InitializeMemory ();
++  SEC_CHECKPOINT ("SEC checkpoint: memory/MMU returned\n");
+   if (EFI_ERROR (Status)) {
+     return;
+   }
+@@ -125,7 +154,9 @@
+   SetBootMode (BOOT_WITH_DEFAULT_SETTINGS);
+ 
+   // Initialize Platform HOBs
++  SEC_CHECKPOINT ("SEC checkpoint: before platform PEIM\n");
+   Status = PlatformPeim ();
++  SEC_CHECKPOINT ("SEC checkpoint: platform PEIM returned\n");
+   if (EFI_ERROR (Status)) {
+     return;
+   }
+@@ -134,14 +165,18 @@
+   ProcessLibraryConstructorList ();
+ 
+   // Decompress all FVs
++  SEC_CHECKPOINT ("SEC checkpoint: before FV decompression\n");
+   Status = DecompressFirstFv ();
++  SEC_CHECKPOINT ("SEC checkpoint: FV decompression returned\n");
+   if (EFI_ERROR (Status)) {
+     DEBUG ((EFI_D_ERROR, "Failed to Decompress FV! Status = %r\n", Status));
+     return;
+   }
+ 
+   // Load DXE Core
++  SEC_CHECKPOINT ("SEC checkpoint: entering DXE loader\n");
+   Status = LoadDxeCoreFromFv (NULL, 0);
++  SEC_CHECKPOINT ("SEC checkpoint: DXE loader returned\n");
+   if (EFI_ERROR (Status)) {
+     DEBUG ((EFI_D_ERROR, "Failed to Load DXE Core! Status = %r\n", Status));
+   }
+--- a/Silicon/Silicium/SiliciumPkg/Sec/Sec.h
++++ b/Silicon/Silicium/SiliciumPkg/Sec/Sec.h
+@@ -12,7 +12,10 @@
+ VOID
+ SecCommonExceptionEntry (
+   IN UINT32 Type,
+-  IN UINTN  LR
++  IN UINTN  LR,
++  IN UINTN  Esr,
++  IN UINTN  Far,
++  IN UINTN  Spsr
+   );
+ 
+ EFI_STATUS

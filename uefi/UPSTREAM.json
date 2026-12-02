@@ -1,0 +1,49 @@
+{
+  "repository": "https://github.com/Project-Silicium/Mu-Silicium.git",
+  "commit": "8471e47f5248ebbffc2e6196b683204163efe155",
+  "submodules": [
+    {
+      "path": "Binaries",
+      "url": "https://github.com/Project-Silicium/Device-Binaries.git",
+      "pinned_commit": "9f4dbfd7d61acdae69fd5bb48720ce7e53711e25",
+      "initialized": false,
+      "bulk_export": false
+    },
+    {
+      "path": "Common/Mu",
+      "url": "https://github.com/microsoft/mu_plus.git",
+      "pinned_commit": "566cf5c8c2c8adf8e1a337ced1d147bc6246856f",
+      "initialized": true,
+      "bulk_export": false
+    },
+    {
+      "path": "Common/Mu_OEM_Sample",
+      "url": "https://github.com/microsoft/mu_oem_sample.git",
+      "pinned_commit": "9292f9254adb94c5e5bb09a370b9662fcd66a953",
+      "initialized": true,
+      "bulk_export": false
+    },
+    {
+      "path": "Mu_Basecore",
+      "url": "https://github.com/microsoft/mu_basecore.git",
+      "pinned_commit": "64f478939955e45faa632c160ae2a75a5ff7ef7f",
+      "initialized": true,
+      "bulk_export": false
+    },
+    {
+      "path": "Silicium-ACPI",
+      "url": "https://github.com/Project-Silicium/Silicium-ACPI.git",
+      "pinned_commit": "f50bc115dccdea12e44efb550fd783d1daafc739",
+      "initialized": false,
+      "bulk_export": false
+    },
+    {
+      "path": "Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl",
+      "url": "https://github.com/openssl/openssl.git",
+      "pinned_commit": "67b5686b4419b4cb8caa502711c41815f5279751",
+      "initialized": false,
+      "bulk_export": false
+    }
+  ],
+  "patch_application": "apply patches/mu-silicium-bky.patch to the exact commit, then copy uefi/overlay/Platforms/Huawei and uefi/overlay/Silicon/Huawei. Existing tracked paths in overlay are the same sanitized snapshots represented by the patch; do not independently merge a second divergent copy."
+}
