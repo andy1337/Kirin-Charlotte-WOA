@@ -1,0 +1,39 @@
+[Version]
+Signature="$WINDOWS NT$"
+Class=System
+ClassGuid={4d36e97d-e325-11ce-bfc1-08002be10318}
+Provider=%Provider%
+DriverVer=11/11/2026,0.0.1.0
+CatalogFile=BkyPowerBus.cat
+PnpLockdown=1
+
+[Manufacturer]
+%Provider%=Models,NTarm64.10.0
+[Models.NTarm64.10.0]
+%Device%=Install,ACPI\BKY0008
+[DestinationDirs]
+DriverCopy=13
+[SourceDisksNames]
+1=%Disk%,,,
+[SourceDisksFiles]
+BkyPowerBus.sys=1
+[Install.NT]
+CopyFiles=DriverCopy
+[DriverCopy]
+BkyPowerBus.sys
+[Install.NT.Services]
+AddService=BkyPowerBus,0x00000002,Service
+[Service]
+DisplayName=%Device%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%13%\BkyPowerBus.sys
+[Install.NT.Wdf]
+KmdfService=BkyPowerBus,Wdf
+[Wdf]
+KmdfLibraryVersion=1.33
+[Strings]
+Provider="BKY WOA Development"
+Device="BKY Power and Sensor Bus Diagnostics"
+Disk="BKY Power Bus Driver"

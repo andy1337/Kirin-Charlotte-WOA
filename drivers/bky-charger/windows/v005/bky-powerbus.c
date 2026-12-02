@@ -1,0 +1,328 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/* Fixed BKY platform bus with retained, periodically refreshed charger state.
+ * Only audited HI6526 identity/status reads (plus mandatory page select).
+ * No charger settings, MCU boot/ACK, DSP/SmartPA writes or general IOCTLs.
+ * Requires revised ACPI: four RW banks, two RO banks, I2C6 GSI391. */
+#include <ntddk.h>
+#include <wdf.h>
+#include "i2c6-platform.h"
+#include "i2c-v400-config.h"
+#include "hi6526-telemetry.h"
+#include "iomcu-config.h"
+#include "hifi-pcm.h"
+#include "smartpa-sequence.h"
+#define TRACE(...) DbgPrintEx(DPFLTR_IHVDRIVER_ID,DPFLTR_ERROR_LEVEL,"BKYPWR: " __VA_ARGS__)
+typedef struct {ULONG Base,Bytes;BOOLEAN Writable;} BANK;
+static const BANK Banks[]={
+    {0xff88e000,0x1000,TRUE},{0xffb85000,0x1000,TRUE},
+    {0xff810000,0x1000,TRUE},{0xff811000,0x1000,TRUE},
+    {0xfb219000,0x1000,FALSE},{0x10600000,0xc0000,FALSE}
+};
+typedef struct {
+    PUCHAR Map[RTL_NUMBER_OF(Banks)];
+    WDFINTERRUPT Interrupt;WDFWAITLOCK BusLock;KEVENT Complete;
+    struct bky_i2c_transfer Transfer;
+    struct bky_i2c6_platform_state Platform;
+    volatile LONG Online;
+    volatile LONG IsrCalls,OwnedIsrs,DpcCalls;
+    NTSTATUS LastWait;
+    ULONG Entries;
+    UCHAR Config[4096];
+    WDFTIMER PollTimer;
+    struct bky_hi6526_identity Identity;
+    struct bky_hi6526_state ChargerState;
+    ULONG IdentityResult,TelemetryResult,Samples,Failures,Valid;
+    ULONGLONG LastAttempt100ns,LastSuccess100ns;
+    LONG Stopping;
+} POWERBUS;
+/* Debugger observation only: no IOCTL or arbitrary register interface. Clear
+ * before mappings are released. Kept in the link map for exact-build tools. */
+POWERBUS * volatile BkyPowerBusContext;
+WDF_DECLARE_CONTEXT_TYPE_WITH_NAME(POWERBUS,Context)
+DRIVER_INITIALIZE DriverEntry;
+EVT_WDF_DRIVER_DEVICE_ADD Add;
+EVT_WDF_DEVICE_PREPARE_HARDWARE Prepare;
+EVT_WDF_DEVICE_RELEASE_HARDWARE Release;
+EVT_WDF_DEVICE_D0_ENTRY_POST_INTERRUPTS_ENABLED EnterD0;
+EVT_WDF_DEVICE_D0_EXIT_PRE_INTERRUPTS_DISABLED ExitD0;
+EVT_WDF_INTERRUPT_ISR Isr;
+EVT_WDF_INTERRUPT_DPC Dpc;
+EVT_WDF_TIMER Poll;
+static uint32_t Read(void *ctx,unsigned bank,unsigned offset)
+{
+    POWERBUS*c=ctx;
+    NT_ASSERT(bank<RTL_NUMBER_OF(Banks) && c->Map[bank] && offset<=Banks[bank].Bytes-4 && !(offset&3));
+    return READ_REGISTER_ULONG((PULONG)(c->Map[bank]+offset));
+}
+static void Write(void *ctx,unsigned bank,unsigned offset,uint32_t value)
+{
+    POWERBUS*c=ctx;
+    NT_ASSERT(bank<4 && c->Map[bank] && offset<=Banks[bank].Bytes-4 && !(offset&3));
+    WRITE_REGISTER_ULONG((PULONG)(c->Map[bank]+offset),value);
+}
+static void DelayUs(void *ctx,unsigned us) {UNREFERENCED_PARAMETER(ctx);KeStallExecutionProcessor(us);}
+static uint32_t I2cRead(void *ctx,uint32_t offset) {return Read(ctx,0,offset);}
+static void I2cWrite(void *ctx,uint32_t offset,uint32_t value) {Write(ctx,0,offset,value);}
+static struct bky_i2c6_platform_io PlatformIo(POWERBUS*c)
+{struct bky_i2c6_platform_io io={c,Read,Write,DelayUs};return io;}
+static void Unmap(POWERBUS*c)
+{
+    if(BkyPowerBusContext==c)BkyPowerBusContext=NULL;
+    for(ULONG i=0;i<RTL_NUMBER_OF(Banks);i++)if(c->Map[i]) {
+        MmUnmapIoSpace(c->Map[i],Banks[i].Bytes);c->Map[i]=NULL;
+    }
+}
+NTSTATUS Prepare(WDFDEVICE d,WDFCMRESLIST raw,WDFCMRESLIST translated)
+{
+    POWERBUS*c=Context(d);ULONG found=0,interrupts=0;
+    if(WdfCmResourceListGetCount(translated)!=RTL_NUMBER_OF(Banks)+1 ||
+       WdfCmResourceListGetCount(raw)!=RTL_NUMBER_OF(Banks)+1)return STATUS_DEVICE_CONFIGURATION_ERROR;
+    for(ULONG i=0;i<WdfCmResourceListGetCount(translated);i++) {
+        PCM_PARTIAL_RESOURCE_DESCRIPTOR r=WdfCmResourceListGetDescriptor(translated,i);ULONG j;
+        if(!r)goto bad;
+        if(r->Type==CmResourceTypeInterrupt) {
+            PCM_PARTIAL_RESOURCE_DESCRIPTOR original=WdfCmResourceListGetDescriptor(raw,i);
+            if(++interrupts!=1 || (r->Flags&CM_RESOURCE_INTERRUPT_MESSAGE) ||
+               (r->Flags&CM_RESOURCE_INTERRUPT_LATCHED) || !original ||
+               original->Type!=CmResourceTypeInterrupt || original->u.Interrupt.Vector!=391)goto bad;
+            continue;
+        }
+        if(r->Type!=CmResourceTypeMemory)goto bad;
+        for(j=0;j<RTL_NUMBER_OF(Banks);j++)
+            if(r->u.Memory.Start.QuadPart==Banks[j].Base && r->u.Memory.Length==Banks[j].Bytes)break;
+        if(j==RTL_NUMBER_OF(Banks) || (found&(1U<<j)))goto bad;
+        if(!!(r->Flags&CM_RESOURCE_MEMORY_READ_ONLY)==Banks[j].Writable)goto bad;
+        c->Map[j]=MmMapIoSpaceEx(r->u.Memory.Start,r->u.Memory.Length,
+            (Banks[j].Writable?PAGE_READWRITE:PAGE_READONLY)|PAGE_NOCACHE);
+        if(!c->Map[j]) {Unmap(c);return STATUS_INSUFFICIENT_RESOURCES;}
+        found|=1U<<j;
+    }
+    if(found!=0x3f || interrupts!=1)goto bad;
+    BkyPowerBusContext=c;
+    TRACE("prepare six exact assigned banks RW4/RO2 plus I2C6 interrupt; no user interface\n");
+    return STATUS_SUCCESS;
+bad:
+    Unmap(c);return STATUS_DEVICE_CONFIGURATION_ERROR;
+}
+NTSTATUS Release(WDFDEVICE d,WDFCMRESLIST translated)
+{
+    UNREFERENCED_PARAMETER(translated);Unmap(Context(d));return STATUS_SUCCESS;
+}
+BOOLEAN Isr(WDFINTERRUPT interrupt,ULONG message)
+{
+    POWERBUS*c=Context(WdfInterruptGetDevice(interrupt));
+    UNREFERENCED_PARAMETER(message);
+    InterlockedIncrement(&c->IsrCalls);
+    if(!c->Online || c->Transfer.result!=BKY_I2C_PENDING)return FALSE;
+    ULONG status=Read(c,0,0x44);
+    if(!(status&15) && status!=MAXULONG)return FALSE;
+    InterlockedIncrement(&c->OwnedIsrs);
+    enum bky_i2c_result result=bky_i2c_transfer_irq(&c->Transfer);
+    if(result!=BKY_I2C_PENDING)WdfInterruptQueueDpcForIsr(interrupt);
+    return TRUE;
+}
+VOID Dpc(WDFINTERRUPT interrupt,WDFOBJECT associated)
+{
+    UNREFERENCED_PARAMETER(associated);
+    POWERBUS*c=Context(WdfInterruptGetDevice(interrupt));
+    InterlockedIncrement(&c->DpcCalls);
+    KeSetEvent(&c->Complete,IO_NO_INCREMENT,FALSE);
+}
+static void Snapshot(POWERBUS*c,const char *stage)
+{
+    /* Read documented observation/config registers only; never RXDATA. */
+    TRACE("snapshot %s frame=%08x addr=%08x hold=%08x fifoctrl=%08x fifo=%08x dma=%08x masked=%08x mask=%08x state=%08x error=%08x\n",
+        stage,Read(c,0,0),Read(c,0,4),Read(c,0,0x30),Read(c,0,0x28),Read(c,0,0x2c),
+        Read(c,0,0x34),Read(c,0,0x44),Read(c,0,0x4c),Read(c,0,0x50),Read(c,0,0x54));
+    TRACE("snapshot %s IRQ calls=%ld owned=%ld DPC=%ld phase=%u received=%u wait=%08x reset=%08x gate=%08x\n",
+        stage,c->IsrCalls,c->OwnedIsrs,c->DpcCalls,c->Transfer.phase,c->Transfer.received,
+        c->LastWait,Read(c,1,0x68),Read(c,1,0x18));
+}
+static int BusAcquire(void *ctx)
+{
+    POWERBUS*c=ctx;
+    if(!NT_SUCCESS(WdfWaitLockAcquire(c->BusLock,NULL)))return 0;
+    if(!c->Online || c->Stopping) {WdfWaitLockRelease(c->BusLock);return 0;}
+    return 1;
+}
+static void BusRelease(void *ctx) {WdfWaitLockRelease(((POWERBUS*)ctx)->BusLock);}
+static int BusRead(void *ctx,uint16_t reg,uint8_t *data,size_t bytes)
+{
+    POWERBUS*c=ctx;enum bky_i2c_result result;LARGE_INTEGER deadline;
+    KeClearEvent(&c->Complete);
+    WdfInterruptAcquireLock(c->Interrupt);
+    result=bky_i2c_transfer_start(&c->Transfer,reg,bytes);
+    WdfInterruptReleaseLock(c->Interrupt);
+    if(result==BKY_I2C_PENDING) {
+        deadline.QuadPart=-100*10000LL; /* native default 100ms, bounded */
+        NTSTATUS wait=KeWaitForSingleObject(&c->Complete,Executive,KernelMode,FALSE,&deadline);
+        c->LastWait=wait;
+        /* Logging at PASSIVE, before taking the DIRQL interrupt lock.
+         * This observation can race a late ISR; final result is read locked. */
+        if(wait==STATUS_TIMEOUT)Snapshot(c,"timeout-before-lock");
+        WdfInterruptAcquireLock(c->Interrupt);
+        if(wait==STATUS_TIMEOUT) {
+            result=bky_i2c_transfer_timeout(&c->Transfer);
+        }
+        else result=c->Transfer.result;
+        WdfInterruptReleaseLock(c->Interrupt);
+    }
+    if(result!=BKY_I2C_DONE) {
+        TRACE("I2C read reg=%04x bytes=%Iu result=%u source=%08x state=%08x fifo=%08x\n",
+            reg,bytes,result,c->Transfer.error_source,Read(c,0,0x50),Read(c,0,0x2c));
+        return 0;
+    }
+    return bky_i2c_transfer_copy(&c->Transfer,data,bytes);
+}
+static void ReadChargerState(POWERBUS*c)
+{
+    struct bky_hi6526_bus bus={c,BusAcquire,BusRelease,BusRead};
+    struct bky_hi6526_state state;
+    c->LastAttempt100ns=KeQueryInterruptTime();
+    c->TelemetryResult=bky_hi6526_read_state(&bus,&c->Identity,&state);
+    if(c->TelemetryResult==BKY_HI6526_OK) {
+        c->ChargerState=state;
+        c->LastSuccess100ns=KeQueryInterruptTime();
+        c->Samples++;
+        c->Valid=1;
+        if(c->Samples<=3 || !(c->Samples%6))
+            TRACE("sample=%lu HI6526 chip=%08x rev=%04x buck=%u enabled=%u done=%u watchdogFault=%u settingMa=%u DPM=%u thermal=%u raw=%02x,%02x,%02x\n",
+                c->Samples,c->Identity.chip_id,c->Identity.revision,
+                state.buck_ok,state.charge_enabled,state.charge_done,state.watchdog_fault,
+                state.configured_charge_ma,state.dpm,state.thermal,
+                state.buck_raw,state.charge_raw,state.watchdog_raw);
+    } else {
+        /* Keep the last successful payload/time for diagnosis, explicitly
+         * invalidate it; never present stale readings as current success. */
+        c->Failures++;
+        c->Valid=0;
+        TRACE("telemetry failure=%lu result=%u last-success=%I64u; periodic reads stopped\n",
+            c->Failures,c->TelemetryResult,c->LastSuccess100ns);
+    }
+}
+VOID Poll(WDFTIMER timer)
+{
+    POWERBUS*c=Context(WdfTimerGetParentObject(timer));
+    if(!c->Online || c->IdentityResult!=BKY_HI6526_OK || c->Transfer.faulted)return;
+    ReadChargerState(c);
+    /* A one-shot timer avoids piling up work. Only a complete valid sample
+     * schedules another read; failed transport needs a real D0 re-entry. */
+    WdfWaitLockAcquire(c->BusLock,NULL);
+    if(c->Online && !c->Stopping && c->Valid && !c->Transfer.faulted)
+        WdfTimerStart(c->PollTimer,WDF_REL_TIMEOUT_IN_MS(5000));
+    WdfWaitLockRelease(c->BusLock);
+}
+static void ObserveOtherDomains(POWERBUS*c)
+{
+    LARGE_INTEGER counter=KeQueryPerformanceCounter(NULL);
+    /* Ordinary context RAM only, not IOMCU shared memory. The firmware time
+     * correlation and calibration must be established before a real MCU boot. */
+    int config=bky_iomcu_config_build(c->Config,sizeof(c->Config),(uint64_t)counter.QuadPart,KeQueryInterruptTime()*100);
+    unsigned scenes=0;
+    for(unsigned i=0;i<6;i++)scenes+=(unsigned)bky_smartpa_boards[i].scene_count;
+    UCHAR open[32];struct bky_hifi_pcm_format format={2,48000,240,4,0};
+    int pcm=bky_hifi_pcm_open(open,0,0,0,&format);
+    TRACE("shared core ABI: IOMCU16 config=%d PCM=%d stockTFA9874 scenes=%u; no MCU/DSP/PA activation\n",config,pcm,scenes);
+    for(unsigned ch=0;ch<2;ch++) {
+        unsigned o=ch*0x40;
+        TRACE("AO ch=%u src=%08x dst=%08x mode=%08x mask=%08x\n",ch,
+            Read(c,4,o),Read(c,4,o+12),Read(c,4,o+16),Read(c,4,o+20));
+    }
+    const unsigned offsets[]={0x7c00,0x23e00,0xbf000};
+    for(unsigned i=0;i<RTL_NUMBER_OF(offsets);i++) {
+        unsigned o=offsets[i];
+        TRACE("RAM header=%08x words=%08x,%08x,%08x,%08x,%08x\n",Banks[5].Base+o,
+            Read(c,5,o),Read(c,5,o+4),Read(c,5,o+8),Read(c,5,o+12),Read(c,5,o+16));
+    }
+}
+NTSTATUS EnterD0(WDFDEVICE d,WDF_POWER_DEVICE_STATE previous)
+{
+    POWERBUS*c=Context(d);struct bky_i2c6_platform_io platform=PlatformIo(c);
+    struct bky_i2c_io io={c,I2cRead,I2cWrite};struct bky_i2c_config config;
+    UNREFERENCED_PARAMETER(previous);
+    c->Valid=0;c->Samples=0;c->Failures=0;c->Stopping=0;
+    c->Identity=(struct bky_hi6526_identity){0};
+    c->ChargerState=(struct bky_hi6526_state){0};
+    c->IdentityResult=BKY_HI6526_IO;c->TelemetryResult=BKY_HI6526_IO;
+    c->LastAttempt100ns=0;c->LastSuccess100ns=0;
+    TRACE("D0=%lu CRG gate=%08x reset=%08x mux=%08x div=%08x parent=%08x\n",++c->Entries,
+        Read(c,1,0x18),Read(c,1,0x68),Read(c,1,0xac),Read(c,1,0xe8),Read(c,1,0xf8));
+    ObserveOtherDomains(c);
+    enum bky_i2c6_attach_result attached=bky_i2c6_attach(&platform,&c->Platform);
+    TRACE("I2C6 attach=%u rate=%u gateAdded=%u pinsChanged=%x\n",attached,c->Platform.clock_hz,
+        c->Platform.gate_added,c->Platform.changed);
+    if(attached!=BKY_I2C6_ATTACHED)return STATUS_SUCCESS;
+    int reset=bky_i2c6_reset_idle(&platform,&c->Platform);
+    TRACE("I2C6 native local reset=%d status=%08x\n",reset,Read(c,1,0x68));
+    if(!reset) {bky_i2c6_detach(&platform,&c->Platform);return STATUS_SUCCESS;}
+    enum bky_i2c_result configured=BKY_I2C_ARGUMENT;
+    if(bky_i2c_config_build(c->Platform.clock_hz,1,0x3e003e,1,&config))
+        configured=bky_i2c_config_apply(&io,&config);
+    TRACE("I2C6 config=%u state=%08x fifo=%08x dma=%08x mask=%08x\n",configured,
+        Read(c,0,0x50),Read(c,0,0x2c),Read(c,0,0x34),Read(c,0,0x4c));
+    if(configured!=BKY_I2C_DONE) {bky_i2c6_detach(&platform,&c->Platform);return STATUS_SUCCESS;}
+    if(!bky_i2c_transfer_init(&c->Transfer,&io)) {bky_i2c6_detach(&platform,&c->Platform);return STATUS_SUCCESS;}
+    InterlockedExchange(&c->Online,1);
+    Snapshot(c,"before-identify");
+    struct bky_hi6526_bus bus={c,BusAcquire,BusRelease,BusRead};struct bky_hi6526_identity id;
+    enum bky_hi6526_result identified=bky_hi6526_identify(&bus,&id);
+    if(identified==BKY_HI6526_OK && (id.chip_id!=0x36323536 || id.revision!=0x1005))
+        identified=BKY_HI6526_UNKNOWN_REVISION;
+    c->IdentityResult=identified;
+    if(identified==BKY_HI6526_OK) {
+        c->Identity=id;
+        ReadChargerState(c);
+        if(c->Valid)WdfTimerStart(c->PollTimer,WDF_REL_TIMEOUT_IN_MS(5000));
+    } else TRACE("HI6526 identify=%u; no fallback model or settings writes\n",identified);
+    TRACE("D0 transport test complete; no charge enable/current/voltage, MCU/DSP/PA control\n");
+    return STATUS_SUCCESS;
+}
+NTSTATUS ExitD0(WDFDEVICE d,WDF_POWER_DEVICE_STATE target)
+{
+    POWERBUS*c=Context(d);struct bky_i2c6_platform_io io=PlatformIo(c);
+    UNREFERENCED_PARAMETER(target);
+    /* IRQs remain available until a bounded in-flight read completes. Stop
+     * its timer synchronously before masking the controller or unmapping.
+     * Serialize the no-rearm flag with Poll's rearm decision, then drop the
+     * lock before waiting for any timer callback blocked on that same lock. */
+    WdfWaitLockAcquire(c->BusLock,NULL);
+    c->Stopping=1;
+    WdfWaitLockRelease(c->BusLock);
+    WdfTimerStop(c->PollTimer,TRUE);
+    WdfWaitLockAcquire(c->BusLock,NULL);
+    WdfInterruptAcquireLock(c->Interrupt);
+    if(c->Online) {bky_i2c_transfer_timeout(&c->Transfer);Write(c,0,0x4c,0);}
+    InterlockedExchange(&c->Online,0);
+    c->Valid=0;
+    WdfInterruptReleaseLock(c->Interrupt);
+    bky_i2c6_detach(&io,&c->Platform);
+    WdfWaitLockRelease(c->BusLock);
+    return STATUS_SUCCESS;
+}
+NTSTATUS Add(WDFDRIVER driver,PWDFDEVICE_INIT init)
+{
+    WDFDEVICE d;WDF_OBJECT_ATTRIBUTES attr;WDF_PNPPOWER_EVENT_CALLBACKS pnp;WDF_INTERRUPT_CONFIG irq;WDF_TIMER_CONFIG timer;NTSTATUS status;
+    UNREFERENCED_PARAMETER(driver);
+    WDF_PNPPOWER_EVENT_CALLBACKS_INIT(&pnp);pnp.EvtDevicePrepareHardware=Prepare;
+    pnp.EvtDeviceReleaseHardware=Release;pnp.EvtDeviceD0EntryPostInterruptsEnabled=EnterD0;
+    pnp.EvtDeviceD0ExitPreInterruptsDisabled=ExitD0;WdfDeviceInitSetPnpPowerEventCallbacks(init,&pnp);
+    WDF_OBJECT_ATTRIBUTES_INIT_CONTEXT_TYPE(&attr,POWERBUS);attr.ExecutionLevel=WdfExecutionLevelPassive;
+    status=WdfDeviceCreate(&init,&attr,&d);if(!NT_SUCCESS(status))return status;
+    POWERBUS*c=Context(d);KeInitializeEvent(&c->Complete,SynchronizationEvent,FALSE);
+    WDF_OBJECT_ATTRIBUTES_INIT(&attr);attr.ParentObject=d;
+    status=WdfWaitLockCreate(&attr,&c->BusLock);if(!NT_SUCCESS(status))return status;
+    WDF_INTERRUPT_CONFIG_INIT(&irq,Isr,Dpc);irq.AutomaticSerialization=FALSE;
+    /* No automatic parent serialization: DPC runs at DISPATCH even though the
+     * device callbacks run at PASSIVE. Hardware ISR uses its interrupt lock. */
+    status=WdfInterruptCreate(d,&irq,WDF_NO_OBJECT_ATTRIBUTES,&c->Interrupt);
+    if(!NT_SUCCESS(status))return status;
+    WDF_TIMER_CONFIG_INIT(&timer,Poll);timer.AutomaticSerialization=FALSE;
+    WDF_OBJECT_ATTRIBUTES_INIT(&attr);attr.ParentObject=d;attr.ExecutionLevel=WdfExecutionLevelPassive;
+    return WdfTimerCreate(&timer,&attr,&c->PollTimer);
+}
+NTSTATUS DriverEntry(PDRIVER_OBJECT object,PUNICODE_STRING path)
+{
+    WDF_DRIVER_CONFIG config;WDF_DRIVER_CONFIG_INIT(&config,Add);
+    TRACE("0.0.5.0 shared-core platform bus; retained identity and periodic charger state\n");
+    return WdfDriverCreate(object,path,WDF_NO_OBJECT_ATTRIBUTES,&config,WDF_NO_HANDLE);
+}
