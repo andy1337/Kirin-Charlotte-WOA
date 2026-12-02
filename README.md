@@ -1,4 +1,4 @@
-# BKY · Huawei MatePad Air 2024 / Kirin T90 · Windows on ARM
+Huawei MatePad Air 2024 / Kirin 9000s家族Windows on ARM
 
 面向 BKY 平台的 **source-only 适配与研究仓库**：整理 Windows 驱动、UEFI/Mu 适配、ACPI ASL、宿主测试及隔离实验。不是官方产品，不是可直接安装的系统，也不是可用音频或完整 Windows 支持的承诺。
 
