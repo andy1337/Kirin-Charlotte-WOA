@@ -1,0 +1,16 @@
+[Defines]
+  INF_VERSION = 0x00010005
+  BASE_NAME = BkySpmiLib
+  FILE_GUID = b7be1991-9bcd-47af-b376-1a411a7439d0
+  MODULE_TYPE = BASE
+  VERSION_STRING = 1.0
+  LIBRARY_CLASS = BkySpmiLib
+[Sources]
+  BkySpmiLib.c
+[Packages]
+  MdePkg/MdePkg.dec
+  KirinPkg/KirinPkg.dec
+[LibraryClasses]
+  DebugLib
+  TimerLib
+  IoLib

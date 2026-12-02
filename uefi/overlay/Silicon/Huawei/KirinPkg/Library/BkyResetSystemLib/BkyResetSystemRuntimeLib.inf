@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: BSD-2-Clause-Patent
+[Defines]
+  INF_VERSION = 1.29
+  BASE_NAME = BkyResetSystemRuntimeLib
+  FILE_GUID = f275d1b0-7516-41f0-a8cc-d9fdfe70e17c
+  MODULE_TYPE = BASE
+  VERSION_STRING = 0.1
+  LIBRARY_CLASS = ResetSystemLib|DXE_RUNTIME_DRIVER
+  CONSTRUCTOR = BkyResetSystemLibConstructor
+[Sources]
+  BkyResetSystemRuntimeLib.c
+  BkyPowerHoldRuntime.h
+[Packages]
+  ArmPkg/ArmPkg.dec
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+[LibraryClasses]
+  ArmMonitorLib
+  ArmSmcLib
+  BaseMemoryLib
+  BaseLib
+  DxeServicesTableLib
+  IoLib
+  UefiBootServicesTableLib
+  UefiRuntimeLib
+[Guids]
+  gEfiEventVirtualAddressChangeGuid

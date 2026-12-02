@@ -1,0 +1,43 @@
+[Defines]
+  DEC_SPECIFICATION = 0x00010005
+  PACKAGE_NAME      = KirinPkg
+  PACKAGE_GUID      = 4299a507-bacc-463e-b654-424b7b50d5ec
+  PACKAGE_VERSION   = 0.1
+
+[Includes]
+  Include
+
+[LibraryClasses]
+  BkyUfsReadLib|Include/Library/BkyUfsReadLib.h
+  BkyBootLogLib|Include/Library/BkyBootLogLib.h
+  BkyComboPhyLib|Include/Library/BkyComboPhyLib.h
+  BkyUsb2PhyLib|Include/Library/BkyUsb2PhyLib.h
+  BkyUsbClockLib|Include/Library/BkyUsbClockLib.h
+  BkySpmiLib|Include/Library/BkySpmiLib.h
+  BkyUsbRegLib|Include/Library/BkyUsbRegLib.h
+  BkyFfaLib|Include/Library/BkyFfaLib.h
+  BkyLogRingLib|Include/Library/BkyLogRingLib.h
+  BkyCdcLib|Include/Library/BkyCdcLib.h
+  BkyUsbControlLib|Include/Library/BkyUsbControlLib.h
+
+[Guids]
+  gKirinPkgTokenSpaceGuid = {0x3b98f3ef,0x4ae1,0x46a0,{0x98,0x8e,0x29,0x75,0x41,0x7a,0x83,0x1c}}
+[PcdsFixedAtBuild]
+  gKirinPkgTokenSpaceGuid.PcdBkyLogBase|0|UINT64|0x00001000
+  gKirinPkgTokenSpaceGuid.PcdBkyLogSize|0|UINT32|0x00001001
+  # Fixed writable RAM block (owned by the platform memory map) where the
+  # BootShim records the raw bootloader handoff via BkyCaptureEntry, followed
+  # by a BKY_SHIM_STATUS block at offset 0x800. Zero disables evidence use.
+  gKirinPkgTokenSpaceGuid.PcdBkyEntryEvidenceBase|0|UINT64|0x00001002
+  # Kernel ramoops console zone inside the captured DT "pstore-mem" region
+  # (0x2FC40000/0x100000; dmesg 3x0x20000, console at +0x60000, pmsg +0xE0000).
+  # The SEC/SerialPort mirror stores logs here in the persistent_ram format
+  # (sig 0x43474244, u32 start, u32 size) so the next Linux boot collects them
+  # as /sys/fs/pstore/console-ramoops-0 even when UEFI never reaches USB.
+  # Zero disables the mirror.
+  gKirinPkgTokenSpaceGuid.PcdBkyRamoopsConsoleBase|0|UINT64|0x00001003
+  gKirinPkgTokenSpaceGuid.PcdBkyRamoopsConsoleSize|0|UINT32|0x00001004
+  # Vendor fastboot RAM ring; charlotte mntn_public_interface.h and fka-mem.
+  # Invalid/uninitialized headers disable appends. Never initialize this ring.
+  gKirinPkgTokenSpaceGuid.PcdBkyBootLogBase|0|UINT64|0x00001005
+  gKirinPkgTokenSpaceGuid.PcdBkyBootLogSize|0|UINT32|0x00001006

@@ -1,0 +1,33 @@
+[Defines]
+  INF_VERSION = 0x00010005
+  BASE_NAME = BkyGopDxe
+  FILE_GUID = 092B849E-2E86-4AFD-B89B-1D833AAF1006
+  MODULE_TYPE = DXE_DRIVER
+  VERSION_STRING = 0.1
+  ENTRY_POINT = BkyGopEntry
+[Sources]
+  BkyGopDxe.c
+  Font.h
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  KirinPkg/KirinPkg.dec
+  MsGraphicsPkg/MsGraphicsPkg.dec
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  MemoryAllocationLib
+  DebugLib
+  TimerLib
+  BootGraphicsLib
+  FrameBufferBltLib
+  PcdLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+[FixedPcd]
+  gKirinPkgTokenSpaceGuid.PcdBkyEntryEvidenceBase
+[Protocols]
+  gEfiGraphicsOutputProtocolGuid
+  gEfiDevicePathProtocolGuid
+[Depex]
+  TRUE

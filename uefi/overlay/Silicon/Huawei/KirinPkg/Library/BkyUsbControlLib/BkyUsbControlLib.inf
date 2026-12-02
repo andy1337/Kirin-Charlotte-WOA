@@ -1,0 +1,14 @@
+[Defines]
+  INF_VERSION = 0x00010005
+  BASE_NAME = BkyUsbControlLib
+  FILE_GUID = 751ad559-501f-4aec-85e2-9656af9dfe42
+  MODULE_TYPE = BASE
+  VERSION_STRING = 1.0
+  LIBRARY_CLASS = BkyUsbControlLib
+[Sources]
+  BkyUsbControlLib.c
+[Packages]
+  MdePkg/MdePkg.dec
+  KirinPkg/KirinPkg.dec
+[LibraryClasses]
+  BkyCdcLib

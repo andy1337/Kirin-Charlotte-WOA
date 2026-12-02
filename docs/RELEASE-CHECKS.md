@@ -1,3 +1,5 @@
+> 当前 GitHub 快照不包含测试、工具及本地自检实验；历史验证说明不是可运行入口。
+
 # Source release checks
 
 - Portable test suite: 21 methods passed under host mocks and ASan/UBSan. This is not Windows/hardware verification.

@@ -1,0 +1,11 @@
+[Defines]
+  INF_VERSION = 0x00010005
+  BASE_NAME = BkyBootLogLib
+  FILE_GUID = B68009C1-EE17-42F1-95F1-F5240A151281
+  MODULE_TYPE = BASE
+  LIBRARY_CLASS = BkyBootLogLib
+[Sources]
+  BkyBootLogLib.c
+[Packages]
+  MdePkg/MdePkg.dec
+  KirinPkg/KirinPkg.dec

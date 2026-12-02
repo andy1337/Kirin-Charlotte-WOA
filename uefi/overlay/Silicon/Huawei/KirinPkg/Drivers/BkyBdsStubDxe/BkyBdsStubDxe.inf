@@ -1,0 +1,116 @@
+##
+#  Milestone BDS stub for the BKY observable-boot phase.
+#
+#  DXE Core exits its dispatch loop once no driver remains and then demands
+#  the BDS architectural protocol. Without a BDS the core would stop servicing
+#  events, which would freeze the CDC log transport. This stub installs a
+#  minimal EFI_BDS_ARCH_PROTOCOL whose entry parks in a timer event loop so
+#  dispatch continues and the CDC DXE keeps streaming the log ring.
+#
+#  It deliberately performs no boot option handling, no console policy and no
+#  platform initialization. Replace with the Silicium BDS stack (or a full
+#  platform BDS) when storage/display bring-up starts.
+#
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = BkyBdsStubDxe
+  FILE_GUID                      = 4E7C0A19-92D5-4F63-8B54-6A2C9D0E37F4
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 0.1
+  ENTRY_POINT                    = BkyBdsStubDxeEntry
+
+[Sources]
+  BkyBdsStubDxe.c
+  BkyApWatchdog.h
+  BkyUfsSnapshot.h
+  BkyUfsNop.h
+  BkyUfsBlockIo.h
+  BkyAcpi.h
+  BkyDsdt.inc
+  BkyOsMemory.h
+  BkyTouchProbe.h
+  BkyTouchPio.h
+  BkyWindowsBoot.h
+  BkySmbios.h
+  BkyWindowsKernel2307.h
+  BkyWdtHandoff.h
+  BkyOsRamRanges.inc
+  BkyRadioProbe.h
+  pcie-jun-apb.h
+  pcie-jun-fnpll.h
+  pcie-jun-kphy.h
+  pcie-jun-link.h
+  pcie-jun-smmu-probe.h
+  pcie-jun-dma-tables.h
+  pcie-jun-dma-probe.h
+  pcie-hi1105-pio.h
+  pcie-hi1105-firmware.h
+  pcie-hi1105-message.h
+  BkyRadioBoard.h
+  BkyRadioFirmware.h
+  BkyBluetoothSsdt.inc
+  BkyWifiSsdt.inc
+  BkyBatterySsdt.inc
+  BkyPowerBusSsdt.inc
+  BkyAudioSsdt.inc
+  BkyRadioWrites.inc
+  hi1105-board.h
+  uart-v500-pio.c
+  uart-v500-pio.h
+  bfgx-codec.h
+  bfgx-codec.c
+  uart-rom-loader.c
+  uart-rom-loader.h
+
+[Packages]
+  ArmPkg/ArmPkg.dec
+  KirinPkg/KirinPkg.dec
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+
+[LibraryClasses]
+  DxeServicesTableLib
+  SerialPortLib
+  ArmHvcLib
+  ArmSmcLib
+  CacheMaintenanceLib
+  BkyUfsReadLib
+  BkySpmiLib
+  BkyFfaLib
+  BaseLib
+  BaseMemoryLib
+  DevicePathLib
+  UefiLib
+  UefiBootManagerLib
+  MemoryAllocationLib
+  IoLib
+  TimerLib
+  PrintLib
+  DebugLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+
+[Protocols]
+  gEfiDxeSmmReadyToLockProtocolGuid
+  gEfiSimpleFileSystemProtocolGuid
+  gEfiAcpiTableProtocolGuid
+  gEfiPartitionInfoProtocolGuid
+  gEfiBlockIoProtocolGuid
+  gEfiGraphicsOutputProtocolGuid
+  gEfiSimpleTextOutProtocolGuid
+  gEfiFirmwareVolume2ProtocolGuid
+  gEfiLoadedImageProtocolGuid
+  gEfiDevicePathProtocolGuid
+  gEfiBdsArchProtocolGuid                       ## PRODUCES
+  gEfiSmbiosProtocolGuid
+  gEfiWatchdogTimerArchProtocolGuid              ## CONSUMES
+
+[Depex]
+  TRUE
+
+[Guids]
+  gEfiEndOfDxeEventGroupGuid
+  gEfiEventExitBootServicesGuid

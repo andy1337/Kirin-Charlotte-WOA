@@ -1,0 +1,14 @@
+[Defines]
+  INF_VERSION   = 0x00010005
+  BASE_NAME     = BkyLogRingLib
+  FILE_GUID     = 5e99736b-85dc-4554-b64b-7a8033ad8d25
+  MODULE_TYPE   = BASE
+  VERSION_STRING = 1.0
+  LIBRARY_CLASS = BkyLogRingLib
+
+[Sources]
+  BkyLogRingLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  KirinPkg/KirinPkg.dec

@@ -1,0 +1,42 @@
+[Defines]
+  INF_VERSION = 0x00010005
+  BASE_NAME = BkyCdcDxe
+  FILE_GUID = 86bca2e5-3637-4f03-a892-a359fe207df5
+  MODULE_TYPE = DXE_DRIVER
+  VERSION_STRING = 0.1
+  ENTRY_POINT = BkyCdcEntry
+[Sources]
+  BkyCdcDxe.c
+  BkyConsoleInput.h
+  BkyButtons.h
+[Packages]
+  ArmPkg/ArmPkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  MdePkg/MdePkg.dec
+  KirinPkg/KirinPkg.dec
+[LibraryClasses]
+  ResetSystemLib
+  DebugLib
+  BaseLib
+  TimerLib
+  IoLib
+  BaseMemoryLib
+  BkySpmiLib
+  BkyUsbControlLib
+  BkyCdcLib
+  BkyLogRingLib
+  PcdLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+[FixedPcd]
+  gKirinPkgTokenSpaceGuid.PcdBkyLogBase
+  gKirinPkgTokenSpaceGuid.PcdBkyLogSize
+[Protocols]
+  gEfiSimpleTextOutProtocolGuid
+  gEfiDevicePathProtocolGuid
+  gEfiSimpleTextInProtocolGuid
+  gEfiUsbFunctionIoProtocolGuid
+[Guids]
+  gEfiEventExitBootServicesGuid
+[Depex]
+  gEfiUsbFunctionIoProtocolGuid

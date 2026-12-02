@@ -1,3 +1,5 @@
+> 当前 GitHub 快照不包含测试、工具及本地自检实验；历史验证说明不是可运行入口。
+
 # External inputs not distributed
 
 - Obtain the pinned Mu-Silicium modules separately. No upstream checkout or Git history is embedded.

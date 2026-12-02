@@ -1,0 +1,38 @@
+[Version]
+Signature="$WINDOWS NT$"
+Class=System
+ClassGuid={4d36e97d-e325-11ce-bfc1-08002be10318}
+Provider=%Provider%
+CatalogFile=BkyWifi.cat
+DriverVer=11/10/2026,0.0.126.1
+PnpLockdown=1
+[Manufacturer]
+%Provider%=Models,NTarm64
+[Models.NTarm64]
+%Device%=Install,ACPI\BKY0005
+[DestinationDirs]
+DriverCopy=12
+[SourceDisksNames]
+1=%Disk%,,,
+[SourceDisksFiles]
+BkyWifi.sys=1
+[Install.NT]
+CopyFiles=DriverCopy
+[DriverCopy]
+BkyWifi.sys
+[Install.NT.Services]
+AddService=BkyWifi,0x00000002,Service
+[Service]
+DisplayName=%Device%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%12%\BkyWifi.sys
+[Install.NT.Wdf]
+KmdfService=BkyWifi,Wdf
+[Wdf]
+KmdfLibraryVersion=1.33
+[Strings]
+Provider="BKY development"
+Device="Hi1105 PCIe HCC transport (development)"
+Disk="BKY Wi-Fi development package"

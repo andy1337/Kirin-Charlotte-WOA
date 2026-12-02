@@ -1,0 +1,3623 @@
+{
+  "schema": "bky-github-source-only/v1",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "origin": "public-release-scaffolding",
+      "transforms": [],
+      "license": "SEE_COMPONENT_NOTICE",
+      "size": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "path": ".gitignore",
+      "origin": "public-release-scaffolding",
+      "transforms": [],
+      "license": "SEE_COMPONENT_NOTICE",
+      "size": 246,
+      "sha256": "db3384a030ea18f516f908dd4621da161c1a3d6c012b9077d4430fca67b0f5f5"
+    },
+    {
+      "path": "LICENSE",
+      "origin": "public-release-scaffolding",
+      "transforms": [],
+      "license": "SEE_COMPONENT_NOTICE",
+      "size": 3919,
+      "sha256": "a6b0f2aeb1be9881c996048c36468222906d7250a052e7446ebccbb256639c20"
+    },
+    {
+      "path": "LICENSES/BSD-2-Clause-Patent.txt",
+      "origin": "public-release-scaffolding",
+      "transforms": [],
+      "license": "BSD-2-Clause-Patent",
+      "size": 2732,
+      "sha256": "50ce20c9cfdb0e19ee34fe0a51fc0afe961f743697b068359ab2f862b494df80"
+    },
+    {
+      "path": "LICENSES/GPL-2.0-only.txt",
+      "origin": "public-release-scaffolding",
+      "transforms": [],
+      "license": "SEE_COMPONENT_NOTICE",
+      "size": 17984,
+      "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6"
+    },
+    {
+      "path": "LICENSES/MIT.txt",
+      "origin": "public-release-scaffolding",
+      "transforms": [],
+      "license": "SEE_COMPONENT_NOTICE",
+      "size": 1202,
+      "sha256": "57cba2da42a169e797dccf2c6686b7423f5a878a9e7caebeae6962ff3d04557f"
+    },
+    {
+      "path": "LICENSES/MS-PL.txt",
+      "origin": "public-release-scaffolding",
+      "transforms": [],
+      "license": "SEE_COMPONENT_NOTICE",
+      "size": 2665,
+      "sha256": "07639618c7b94ab9953cc61715f6325877e1854dca611ed9b1bd54497cf5e93a"
+    },
+    {
+      "path": "LICENSES/Mu-Silicium-BSD-2-Clause.txt",
+      "origin": "public-release-scaffolding",
+      "transforms": [],
+      "license": "SEE_COMPONENT_NOTICE",
+      "size": 1884,
+      "sha256": "2b031880c646006165194888f9814806719ab4c91c26d330c4eb71e1983f0187"
+    },
+    {
+      "path": "LICENSES/PROVENANCE-REVIEW.md",
+      "origin": "public-review-report",
+      "transforms": [],
+      "license": "PUBLICATION_METADATA",
+      "size": 3734,
+      "sha256": "e34975aa29a48074907386bb263440acbaa79a96ced71ec6d93db56ecbfe2728"
+    },
+    {
+      "path": "LICENSES/README.md",
+      "origin": "public-release-scaffolding",
+      "transforms": [],
+      "license": "SEE_COMPONENT_NOTICE",
+      "size": 569,
+      "sha256": "ebd3bedac2576d5780793a1168d90897ced9eadd0c477e994a36bff9339825bd"
+    },
+    {
+      "path": "README.md",
+      "origin": "public-release-scaffolding",
+      "transforms": [],
+      "license": "SEE_COMPONENT_NOTICE",
+      "size": 2527,
+      "sha256": "5cff76c3801f0331d95b0341a87aa7bddf7ab60fe2da0304580ea4f2440de70d"
+    },
+    {
+      "path": "REPRODUCE.md",
+      "origin": "public-release-scaffolding",
+      "transforms": [],
+      "license": "SEE_COMPONENT_NOTICE",
+      "size": 1167,
+      "sha256": "b172029bdbbd263242b286c852f6222ac2b0aadc3c75112838c7b05f10f0bd07"
+    },
+    {
+      "path": "acpi/Audio.asl",
+      "origin": "uefi/overlay/Platforms/Huawei/bkyPkg/Acpi/Audio.asl",
+      "transforms": [],
+      "license": "BSD-2-Clause-Patent",
+      "size": 678,
+      "sha256": "8650a6bde9644ba459a766d403dcb99948602fe491224da5d36da98043b3d09f"
+    },
+    {
+      "path": "acpi/Battery.asl",
+      "origin": "uefi/overlay/Platforms/Huawei/bkyPkg/Acpi/Battery.asl",
+      "transforms": [],
+      "license": "BSD-2-Clause-Patent",
+      "size": 467,
+      "sha256": "6c5b5638e9cd2d5ef3673f047e8713fa0d08d3537195f57d0171bf9b6308e511"
+    },
+    {
+      "path": "acpi/Bluetooth.asl",
+      "origin": "uefi/overlay/Platforms/Huawei/bkyPkg/Acpi/Bluetooth.asl",
+      "transforms": [],
+      "license": "SEE_COMPONENT_NOTICE",
+      "size": 440,
+      "sha256": "8724ffdba78067eb5b7a726e4fcbc42ed31ff8ffc2566b73e31773f89006fbfc"
+    },
+    {
+      "path": "acpi/Dsdt.asl",
+      "origin": "uefi/overlay/Platforms/Huawei/bkyPkg/Acpi/Dsdt.asl",
+      "transforms": [],
+      "license": "SEE_COMPONENT_NOTICE",
+      "size": 3227,
+      "sha256": "f4b91f2ef1302543b33e0cfd606d654530b77f380ba79e26cb4e11988c6842bd"
+    },
+    {
+      "path": "acpi/PowerBus.asl",
+      "origin": "uefi/overlay/Platforms/Huawei/bkyPkg/Acpi/PowerBus.asl",
+      "transforms": [],
+      "license": "BSD-2-Clause-Patent",
+      "size": 852,
+      "sha256": "26174436bc8db32b7cc96b6bf33f97ce3b559cef6a6bb7cf871ad850731408d6"
+    },
+    {
+      "path": "acpi/Wifi.asl",
+      "origin": "uefi/overlay/Platforms/Huawei/bkyPkg/Acpi/Wifi.asl",
+      "transforms": [],
+      "license": "SEE_COMPONENT_NOTICE",
+      "size": 563,
+      "sha256": "8f76f4a1775fc469390aa41501216a7f01ea7159bbb7df2889df1047bb3f867f"
+    },
+    {
+      "path": "acpi/WifiDma.asl",
+      "origin": "uefi/overlay/Platforms/Huawei/bkyPkg/Acpi/WifiDma.asl",
+      "transforms": [],
+      "license": "SEE_COMPONENT_NOTICE",
+      "size": 794,
+      "sha256": "13031eea98d83328472536948be2af827ea2653211f064b94a384d7de553ad58"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "origin": "public-release-scaffolding",
+      "transforms": [],
+      "license": "SEE_COMPONENT_NOTICE",
+      "size": 3806,
+      "sha256": "7ab09915fc5c40c532bd02ca4d65b7e6b95bf395d28a306cffa046b38a0ddf28"
+    },
+    {
+      "path": "docs/EXCLUDED-FILES.json",
+      "origin": "public-export-policy",
+      "transforms": [],
+      "license": "PUBLICATION_METADATA",
+      "size": 30605,
+      "sha256": "104f3441079c15df942fcd37e37498f81262b7de6bdc66afd4768b2c3b0d9616"
+    },
+    {
+      "path": "docs/EXTERNAL-INPUTS.md",
+      "origin": "public-release-scaffolding",
+      "transforms": [],
+      "license": "SEE_COMPONENT_NOTICE",
+      "size": 1254,
+      "sha256": "d14161579a9cde3bfcaa4a31405199415930e721101cb820894995b3d966e00c"
+    },
+    {
+      "path": "docs/PUBLICATION-BOUNDARY.md",
+      "origin": "public-release-scaffolding",
+      "transforms": [],
+      "license": "SEE_COMPONENT_NOTICE",
+      "size": 4488,
+      "sha256": "90d8ad05766869a91ec516c3ab8ceba49f95e922999c4a5fe372c3cd792c1dfa"
+    },
+    {
+      "path": "docs/RELEASE-CHECKS.md",
+      "origin": "public-validation-summary",
+      "transforms": [],
+      "license": "PUBLICATION_METADATA",
+      "size": 974,
+      "sha256": "2516c8dd96726fe04a0502d41fb3275d233a6a0375c1cee1d076be2eaac50db4"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "origin": "public-release-scaffolding",
+      "transforms": [],
+      "license": "SEE_COMPONENT_NOTICE",
+      "size": 3842,
+      "sha256": "90df80bc31ee0b873bf3fcf07284ef51852ff6d9135afe3b456a9d63bb1fd11e"
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "artifacts/audio-dispatch-20261113-r1/stage/drivers/bky-audio/README.md",
+      "path": "drivers/bky-audio/README.md",
+      "sha256": "ecd6c4c4c0bbfb5c0b4bb36da4419c3ea6f6aa544bb882adea2f709531743485",
+      "size": 8365,
+      "transforms": [
+        "explicit-overlay-replacement"
+      ]
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "artifacts/audio-dispatch-20261113-r1/stage/drivers/bky-audio/hifi-dispatch.c",
+      "path": "drivers/bky-audio/hifi-dispatch.c",
+      "sha256": "61c7d280043b4674b0e181489a5cbd12a0f961734e9b5b5878a970a771de50ca",
+      "size": 5177,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "artifacts/audio-dispatch-20261113-r1/stage/drivers/bky-audio/hifi-dispatch.h",
+      "path": "drivers/bky-audio/hifi-dispatch.h",
+      "sha256": "a90b6ce7c919aa22b9c8c6786cf66c9f2027074c603c8a92d343128f1f35b522",
+      "size": 2481,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-audio/hifi-mailbox-ring.c",
+      "path": "drivers/bky-audio/hifi-mailbox-ring.c",
+      "sha256": "82078c81e0e38602d2b6440c685d326d53f9a350a455302d45b9e2a65d5db730",
+      "size": 8736,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-audio/hifi-mailbox-ring.h",
+      "path": "drivers/bky-audio/hifi-mailbox-ring.h",
+      "sha256": "110f7f09edb919a81d3a767278e43be73b2ba7dd5db1bcafacf26d32a9c46193",
+      "size": 2580,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-audio/hifi-mailbox.c",
+      "path": "drivers/bky-audio/hifi-mailbox.c",
+      "sha256": "8c12ecde3b47e0f743ee5d229b15f50538c69dcdade5dcd520755b06575066ad",
+      "size": 1718,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-audio/hifi-mailbox.h",
+      "path": "drivers/bky-audio/hifi-mailbox.h",
+      "sha256": "eff235da816fc667c6ee03b1adb45127a73459f4f3aac21316e10b7f68a3f6ce",
+      "size": 859,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-audio/hifi-pcm.c",
+      "path": "drivers/bky-audio/hifi-pcm.c",
+      "sha256": "c368b2437f032c59efc11e8149ccf950ffb28fea94e271176ad0c7f6edb7c9c6",
+      "size": 4907,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-audio/hifi-pcm.h",
+      "path": "drivers/bky-audio/hifi-pcm.h",
+      "sha256": "92d5b5a6ce484545b656e6952018a6ba9f73134dca7a550cb9bb078e5c93b583",
+      "size": 2065,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "artifacts/audio-sec-auth-20261113-r1/stage/drivers/bky-audio/hifi-sec-auth-provider.c",
+      "path": "drivers/bky-audio/hifi-sec-auth-provider.c",
+      "sha256": "4c7e8cfe1c7e74a324875aaf518a730c9b9594b8d7dca71ed3b2391963fa6982",
+      "size": 11698,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "artifacts/audio-sec-auth-20261113-r1/stage/drivers/bky-audio/hifi-sec-auth-provider.h",
+      "path": "drivers/bky-audio/hifi-sec-auth-provider.h",
+      "sha256": "90b42e6c6f724bb2701f592f87d74d3bb854a464f68e5669555584450561d2b2",
+      "size": 4088,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "artifacts/audio-sec-auth-20261113-r1/stage/drivers/bky-audio/hifi-sec-auth-wire.c",
+      "path": "drivers/bky-audio/hifi-sec-auth-wire.c",
+      "sha256": "245d1fe7a18e88f6b020d9e162dc63186326e03f6673b40a74169f7828b951c9",
+      "size": 2305,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "artifacts/audio-sec-auth-20261113-r1/stage/drivers/bky-audio/hifi-sec-auth-wire.h",
+      "path": "drivers/bky-audio/hifi-sec-auth-wire.h",
+      "sha256": "7278a0e437e1b0c6d787e68c271905068d78d32dff9b78d2105feb091df9f4cc",
+      "size": 1079,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "artifacts/audio-sec-auth-20261113-r1/stage/drivers/bky-audio/hifi-sec-auth.c",
+      "path": "drivers/bky-audio/hifi-sec-auth.c",
+      "sha256": "81633a821c5434e49023a508dd3189ffc1f996d4814729488e652260d5dacbbd",
+      "size": 7302,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "artifacts/audio-sec-auth-20261113-r1/stage/drivers/bky-audio/hifi-sec-auth.h",
+      "path": "drivers/bky-audio/hifi-sec-auth.h",
+      "sha256": "e35574156138062cd156ce4537b0ac1413dff7ba9ff0d0d08384110ce404751c",
+      "size": 3582,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-audio/hifi-stream.c",
+      "path": "drivers/bky-audio/hifi-stream.c",
+      "sha256": "70181be24e0d298b998bb210ebc0254c98f27c53b3125709a6f54a103490a8c2",
+      "size": 9231,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-audio/hifi-stream.h",
+      "path": "drivers/bky-audio/hifi-stream.h",
+      "sha256": "0860b01b0ce13c1bd2959e1bed98a30296472d1b330d84741a7f38386471dbc7",
+      "size": 2893,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-audio/hiipcv230-notify.c",
+      "path": "drivers/bky-audio/hiipcv230-notify.c",
+      "sha256": "c80db3c576422bf04f3a42aa50ffdfa32a7dce41d526830371a5058cbe87bed6",
+      "size": 3806,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-audio/hiipcv230-notify.h",
+      "path": "drivers/bky-audio/hiipcv230-notify.h",
+      "sha256": "d2ebf68c76aed8c7dbab0c5e807377e334b72f3ee5180fb063d36e40627a0850",
+      "size": 1484,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "artifacts/audio-sec-auth-20261113-r1/stage/drivers/bky-audio/itrustee-bootstrap.c",
+      "path": "drivers/bky-audio/itrustee-bootstrap.c",
+      "sha256": "5ffc7875336fc954e6ad0432440b5a7bda1c7a21461b98675760208229d3dd2c",
+      "size": 3026,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "artifacts/audio-sec-auth-20261113-r1/stage/drivers/bky-audio/itrustee-bootstrap.h",
+      "path": "drivers/bky-audio/itrustee-bootstrap.h",
+      "sha256": "69fdde70f0b5fbf3a8f26bcdb851f94ce11d07b5932d209f844273dfa2187280",
+      "size": 1837,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "artifacts/audio-sec-auth-20261113-r1/stage/drivers/bky-audio/itrustee-call.c",
+      "path": "drivers/bky-audio/itrustee-call.c",
+      "sha256": "f94d706c7eed844ac647c2b7b98bce59febc3097e15b67b248661d03f9692b33",
+      "size": 11090,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "artifacts/audio-sec-auth-20261113-r1/stage/drivers/bky-audio/itrustee-call.h",
+      "path": "drivers/bky-audio/itrustee-call.h",
+      "sha256": "7edc09afe8a35c675921b500a98360774beeed3ad5fcb64d4283cf0443e60fd8",
+      "size": 3730,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "artifacts/audio-sec-auth-20261113-r1/stage/drivers/bky-audio/itrustee-exchange.c",
+      "path": "drivers/bky-audio/itrustee-exchange.c",
+      "sha256": "1b8d2af864562e023b1a953ae4da166fb1a4903b75897d991e032c551a652cef",
+      "size": 5432,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "artifacts/audio-sec-auth-20261113-r1/stage/drivers/bky-audio/itrustee-exchange.h",
+      "path": "drivers/bky-audio/itrustee-exchange.h",
+      "sha256": "16303bee7b1ff4e7621e3372eb200b8b6c440743670dfc892fc365d418af61f1",
+      "size": 2283,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "artifacts/audio-sec-auth-20261113-r1/stage/drivers/bky-audio/itrustee-ffa.c",
+      "path": "drivers/bky-audio/itrustee-ffa.c",
+      "sha256": "60c2eb8983d2af0fe586a38a121379086270d997d5a142278739d5df56c43c0f",
+      "size": 4811,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "artifacts/audio-sec-auth-20261113-r1/stage/drivers/bky-audio/itrustee-ffa.h",
+      "path": "drivers/bky-audio/itrustee-ffa.h",
+      "sha256": "4d19b76cf14ac5759aa96708ed426def3924a0acc613ef72501e717dd72a7c0e",
+      "size": 2733,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "artifacts/audio-sec-auth-20261113-r1/stage/drivers/bky-audio/itrustee-gp.c",
+      "path": "drivers/bky-audio/itrustee-gp.c",
+      "sha256": "bee73bad9d744e1f90e3e2151734a702c3fa2990565a9e4b6cb3d2c35828c06d",
+      "size": 4124,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "artifacts/audio-sec-auth-20261113-r1/stage/drivers/bky-audio/itrustee-gp.h",
+      "path": "drivers/bky-audio/itrustee-gp.h",
+      "sha256": "1ad3af3213129f1469c4858027634aecd1bfbb0b8e50f351b0dc39512a09c11e",
+      "size": 2117,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "artifacts/audio-sec-auth-20261113-r1/stage/drivers/bky-audio/itrustee-memory.c",
+      "path": "drivers/bky-audio/itrustee-memory.c",
+      "sha256": "0732706c2b46fbb1b0f808766b72737beb0f018223cec5abe15520c7c972d605",
+      "size": 6970,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "artifacts/audio-sec-auth-20261113-r1/stage/drivers/bky-audio/itrustee-memory.h",
+      "path": "drivers/bky-audio/itrustee-memory.h",
+      "sha256": "575dc0cc06a27b031ebf921ab0f41c5066594c6c8551d33a7338488ddd1b5a75",
+      "size": 3520,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "artifacts/audio-sec-auth-20261113-r1/stage/drivers/bky-audio/itrustee-notify.c",
+      "path": "drivers/bky-audio/itrustee-notify.c",
+      "sha256": "f8390d177bccdfc97cf8c72f04bbd48c4381b069e1c176b8fa5f348c7712e505",
+      "size": 5736,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "artifacts/audio-sec-auth-20261113-r1/stage/drivers/bky-audio/itrustee-notify.h",
+      "path": "drivers/bky-audio/itrustee-notify.h",
+      "sha256": "4f6a84c22e76c4b43a12d3bc1a5a326596ac6704d446d8c7d621d3bde0850297",
+      "size": 3529,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "artifacts/audio-sec-auth-20261113-r1/stage/drivers/bky-audio/itrustee-platform.c",
+      "path": "drivers/bky-audio/itrustee-platform.c",
+      "sha256": "6aadfca38e865aca0b778312201d228d2a1ffc1fae83da62a5e9ae22e7f7796c",
+      "size": 1689,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "artifacts/audio-sec-auth-20261113-r1/stage/drivers/bky-audio/itrustee-platform.h",
+      "path": "drivers/bky-audio/itrustee-platform.h",
+      "sha256": "1178ba83ec59da9ef7315b70139edf07f6403de249155efb047393306a11ea52",
+      "size": 1216,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "artifacts/audio-sec-auth-20261113-r1/stage/drivers/bky-audio/itrustee-queue.c",
+      "path": "drivers/bky-audio/itrustee-queue.c",
+      "sha256": "1900b974226ed1e2a426825c01da86f4e00078316d79f5bc5444a1af2fc0f40f",
+      "size": 7574,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "artifacts/audio-sec-auth-20261113-r1/stage/drivers/bky-audio/itrustee-queue.h",
+      "path": "drivers/bky-audio/itrustee-queue.h",
+      "sha256": "0634572fc9dc5d5c473d2a9df6907efad157c5e8b2dcbd77f4ad223bec581c08",
+      "size": 4464,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-audio/smartpa-sequence.c",
+      "path": "drivers/bky-audio/smartpa-sequence.c",
+      "sha256": "8179e628469ecea63f9302c47da4a7fe5e79d240c748ce63a57b4eb8aa1a8fca",
+      "size": 2578,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-audio/smartpa-sequence.h",
+      "path": "drivers/bky-audio/smartpa-sequence.h",
+      "sha256": "a05b83d018ca71cf054ef833b7f7e3341946b71a9c0e91b7670e5178ac7414f9",
+      "size": 2419,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "drivers/bky-audio/windows/BkyHiFiAcx.inf",
+      "path": "drivers/bky-audio/windows/BkyHiFiAcx.inf",
+      "sha256": "568cda942e30d4a29a92cddd2a9b44d9ddc6ed09ed28b19cc28790156f71a8c7",
+      "size": 804,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-audio/windows/bky-hifi-acx.c",
+      "path": "drivers/bky-audio/windows/bky-hifi-acx.c",
+      "sha256": "47829c9f3f2562258d64076fa8264b1a7756960b87bf16eedcf7bb0622c84fc1",
+      "size": 7169,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "artifacts/audio-sec-auth-20261113-r1/stage/drivers/bky-audio/windows/bky-hifi-sec-auth.c",
+      "path": "drivers/bky-audio/windows/bky-hifi-sec-auth.c",
+      "sha256": "5188e4dfc1a3bf3f527dc71dbc9dabaec83f7cfbbcb9e2a8bb840e6c430d7b67",
+      "size": 874,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-audio/windows/bky-hifipcv230.h",
+      "path": "drivers/bky-audio/windows/bky-hifipcv230.h",
+      "sha256": "026e0b92d52792e0afbb800b7ce21f899584d7f5968e57b8bbd5b7b74c6e805a",
+      "size": 1588,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "artifacts/audio-sec-auth-20261113-r1/stage/drivers/bky-audio/windows/bky-tee-conduit.c",
+      "path": "drivers/bky-audio/windows/bky-tee-conduit.c",
+      "sha256": "ccbfa1f48ac2735fc43d44064fe4a57a061cf48c25c0b3d60fa42b8284d10dd4",
+      "size": 3768,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "artifacts/audio-sec-auth-20261113-r1/stage/drivers/bky-audio/windows/bky-tee-conduit.h",
+      "path": "drivers/bky-audio/windows/bky-tee-conduit.h",
+      "sha256": "c1cf5b6ea0089a23623a464b230181fd20cb91a96a7b862b07bcacdaa053b885",
+      "size": 1687,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "artifacts/audio-sec-auth-20261113-r1/stage/drivers/bky-audio/windows/bky-tee-events.c",
+      "path": "drivers/bky-audio/windows/bky-tee-events.c",
+      "sha256": "516831cbcac5e3a0880f4b0d37d836ab85404215c59d9aa152bc6229090d0f02",
+      "size": 7152,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "artifacts/audio-sec-auth-20261113-r1/stage/drivers/bky-audio/windows/bky-tee-events.h",
+      "path": "drivers/bky-audio/windows/bky-tee-events.h",
+      "sha256": "5d57090aff8aabab495cfd315bd312f10128f2bbd479cfb46f13cbfebc6267ce",
+      "size": 3684,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "artifacts/audio-sec-auth-20261113-r1/stage/drivers/bky-audio/windows/bky-tee-memory.c",
+      "path": "drivers/bky-audio/windows/bky-tee-memory.c",
+      "sha256": "234e0f7d6f11342d532a014f19b14c5f5323135e9ad49b5c2cef6b13b72aac6f",
+      "size": 4762,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "artifacts/audio-sec-auth-20261113-r1/stage/drivers/bky-audio/windows/bky-tee-memory.h",
+      "path": "drivers/bky-audio/windows/bky-tee-memory.h",
+      "sha256": "42194543d02c4a8676a246a943ed4604d5025e01dbf1cce1c5dfa011d5a0abb9",
+      "size": 1713,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "artifacts/audio-sec-auth-20261113-r1/stage/drivers/bky-audio/windows/bky-tee-notify.c",
+      "path": "drivers/bky-audio/windows/bky-tee-notify.c",
+      "sha256": "3d7929d67224a8360757907136de376e3bf5ff279f1e2e6c7fa8ff2cf0c4e49b",
+      "size": 6017,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "artifacts/audio-sec-auth-20261113-r1/stage/drivers/bky-audio/windows/bky-tee-notify.h",
+      "path": "drivers/bky-audio/windows/bky-tee-notify.h",
+      "sha256": "5bfa8c0c4544c4cd78dc6eb587196e050e19969275d04422f3f379cfee7bea69",
+      "size": 2985,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "artifacts/audio-sec-auth-20261113-r1/stage/drivers/bky-audio/windows/bky-tee-pool.c",
+      "path": "drivers/bky-audio/windows/bky-tee-pool.c",
+      "sha256": "368699bf186629e332b862f4f9845df62db48dfad4dd828af39b275a5228a575",
+      "size": 3608,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "artifacts/audio-sec-auth-20261113-r1/stage/drivers/bky-audio/windows/bky-tee-pool.h",
+      "path": "drivers/bky-audio/windows/bky-tee-pool.h",
+      "sha256": "4b8cbc074f94bf6e812d790ca62104d1db35029bcc6f060692f437a729c407a6",
+      "size": 2060,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "artifacts/audio-sec-auth-20261113-r1/stage/drivers/bky-audio/windows/bky-tee-pump.c",
+      "path": "drivers/bky-audio/windows/bky-tee-pump.c",
+      "sha256": "f05cd5a10359b8cca6b31dff4ec710aebf310473cf9703a0fc3abbd2a20584f5",
+      "size": 9128,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "artifacts/audio-sec-auth-20261113-r1/stage/drivers/bky-audio/windows/bky-tee-pump.h",
+      "path": "drivers/bky-audio/windows/bky-tee-pump.h",
+      "sha256": "1d19f6f2fcd08843fd59edde970697b9c4e1d76690957b7175c05caf201b8126",
+      "size": 3709,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "artifacts/audio-sec-auth-20261113-r1/stage/drivers/bky-audio/windows/bky-tee-queue.c",
+      "path": "drivers/bky-audio/windows/bky-tee-queue.c",
+      "sha256": "59d5a980198c9727d1494f18fa2f79e724e7d12d01bba8f2a89774bdde7adf35",
+      "size": 4021,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "artifacts/audio-sec-auth-20261113-r1/stage/drivers/bky-audio/windows/bky-tee-queue.h",
+      "path": "drivers/bky-audio/windows/bky-tee-queue.h",
+      "sha256": "6e335bcebb443afedac01120a1dbf9580d12452741d79652278ba7355a2c560b",
+      "size": 1534,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "artifacts/audio-sec-auth-20261113-r1/stage/drivers/bky-audio/windows/bky-tee-scheduler.c",
+      "path": "drivers/bky-audio/windows/bky-tee-scheduler.c",
+      "sha256": "36194da89fd7f47b3c01028b83fa1df52949b3defc33e977cb1d808d4ce05b92",
+      "size": 5150,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "artifacts/audio-sec-auth-20261113-r1/stage/drivers/bky-audio/windows/bky-tee-scheduler.h",
+      "path": "drivers/bky-audio/windows/bky-tee-scheduler.h",
+      "sha256": "d4aa362b595a20186145f7694c6cce64a91679a35e7f48094bf37b15b06f44f0",
+      "size": 2564,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "artifacts/audio-sec-auth-20261113-r1/stage/drivers/bky-audio/windows/bky-tee-smccc.S",
+      "path": "drivers/bky-audio/windows/bky-tee-smccc.S",
+      "sha256": "5f6b49b317cc53699cc5b8ae15df98151998354109e6f5065cd8f46776f38bb3",
+      "size": 1293,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "drivers/bky-battery/BkyBattery.inf",
+      "path": "drivers/bky-battery/BkyBattery.inf",
+      "sha256": "ee0a4aa7949bc8ccb96ce8c73529beabbb008491f2fc66839f88f8b213d777da",
+      "size": 917,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "drivers/bky-battery/README.md",
+      "path": "drivers/bky-battery/README.md",
+      "sha256": "54502a98430f182b4be8eefe42c4dad1d579f94efb60b60b4619933846520395",
+      "size": 6546,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-battery/battery-charge-average.c",
+      "path": "drivers/bky-battery/battery-charge-average.c",
+      "sha256": "b92973fd3eb1d1b83c447f30971248e9a1f5b309a4c7d2faacd963f6db1b37ba",
+      "size": 2451,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-battery/battery-charge-average.h",
+      "path": "drivers/bky-battery/battery-charge-average.h",
+      "sha256": "57524e05acf4ad46c49e55d5ffe1ab8ba12cef1ef627a9ad8c22c854e6458d09",
+      "size": 644,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-battery/battery-model-data.h",
+      "path": "drivers/bky-battery/battery-model-data.h",
+      "sha256": "4b4306177976e9cd95cb8abc0120932cd1d989a1b65dcbb098695f7eadbda45f",
+      "size": 3667,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-battery/battery-model.c",
+      "path": "drivers/bky-battery/battery-model.c",
+      "sha256": "3f8303bd7b01f03c9c31e34a42fc8b2e07b93887c005d494de7b383f4fe60bb8",
+      "size": 7777,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-battery/battery-model.h",
+      "path": "drivers/bky-battery/battery-model.h",
+      "sha256": "19fd196ff7869c77cc76bdf28a417e6551861348362204ca591b44628c6bfd99",
+      "size": 1077,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-battery/battery-native-current-average.c",
+      "path": "drivers/bky-battery/battery-native-current-average.c",
+      "sha256": "3473755f2ede2500244b5eb13d5b91c929fee0e9c9f53d4c949ea941c4ee8019",
+      "size": 4478,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-battery/battery-native-current-average.h",
+      "path": "drivers/bky-battery/battery-native-current-average.h",
+      "sha256": "7c5540b3614c34ffab1dd7877ccb43aa43ea97640275e7a2ac093a2b727b0134",
+      "size": 986,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-battery/battery-runtime.c",
+      "path": "drivers/bky-battery/battery-runtime.c",
+      "sha256": "fe6dbaf7c2c1512c769c9bb1f1772ab014736f6806ca1fc7214d43bf9daff3a5",
+      "size": 2665,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-battery/battery-runtime.h",
+      "path": "drivers/bky-battery/battery-runtime.h",
+      "sha256": "54f337f91728614b33cd4f819724801113b8c09b746caa3755039929153c7bcb",
+      "size": 897,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-battery/battery-snapshot-validate.c",
+      "path": "drivers/bky-battery/battery-snapshot-validate.c",
+      "sha256": "e56d47145aff8a97253a947fc750313afb47bac393d6a2a822bf396d77ffb1dd",
+      "size": 2394,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-battery/battery-snapshot-validate.h",
+      "path": "drivers/bky-battery/battery-snapshot-validate.h",
+      "sha256": "b1cc9f7d24885331fd04c885729308c28f0763531abad4a9c049a85ff9854083",
+      "size": 742,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-battery/battery-temperature.c",
+      "path": "drivers/bky-battery/battery-temperature.c",
+      "sha256": "4e1018bfb706305505c106a59cea40c701430a3785b900d721a7893d7d9d0444",
+      "size": 2187,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-battery/battery-temperature.h",
+      "path": "drivers/bky-battery/battery-temperature.h",
+      "sha256": "ed46914000139fbd69838dc5486dea7c5a198af13ee89a8cf5f0090b927fa30b",
+      "size": 661,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-battery/bky-battery-private.h",
+      "path": "drivers/bky-battery/bky-battery-private.h",
+      "sha256": "89c32e2b41f48f72d4257a6a6c7f1144897c5c98d8b79ba8fa31d24f5555297c",
+      "size": 1808,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-battery/bky-battery.c",
+      "path": "drivers/bky-battery/bky-battery.c",
+      "sha256": "955232a9a7ee01e4184d0095a4af2eba88d7f450f605ee9b90a724a33fe75837",
+      "size": 25536,
+      "transforms": [
+        "public-copy-identity-and-repository-path-normalization"
+      ]
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-battery/hi6421v900-codec.c",
+      "path": "drivers/bky-battery/hi6421v900-codec.c",
+      "sha256": "0183c6a6e9ecf33b2fbcc4a20b00a49c6cce37b585db486aa8e87314ae0ae0e7",
+      "size": 3193,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-battery/hi6421v900-codec.h",
+      "path": "drivers/bky-battery/hi6421v900-codec.h",
+      "sha256": "9a536de872650de2f1235c647b45dc5f05030a9c101d071dd99e00fd7e320a30",
+      "size": 1767,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-battery/hi6421v900-snapshot.c",
+      "path": "drivers/bky-battery/hi6421v900-snapshot.c",
+      "sha256": "ac829e147d669c78fd1a1bb2276f45dc0abc85e1306c7b2193b5c20a9e310f5f",
+      "size": 3423,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-battery/hi6421v900-snapshot.h",
+      "path": "drivers/bky-battery/hi6421v900-snapshot.h",
+      "sha256": "aa7aabe53f8d4d45bfae25407ddc50c05f9ac604a1291f415fe43522ebd2869c",
+      "size": 1215,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-battery/hi6421v900-spmi.c",
+      "path": "drivers/bky-battery/hi6421v900-spmi.c",
+      "sha256": "26883277fe3b37d05f8df85e52bd78aa7c54e9b0a24d717c2d75aa3bbc4accd5",
+      "size": 912,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-battery/hi6421v900-spmi.h",
+      "path": "drivers/bky-battery/hi6421v900-spmi.h",
+      "sha256": "9008aac9b6c77ee63cf9fc654c02e50bbee12e29a06ba6281786c66fb5143645",
+      "size": 664,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "drivers/bky-bluetooth/README.md",
+      "path": "drivers/bky-bluetooth/README.md",
+      "sha256": "6ea68f9d826bd892bf837c511addb41cfa47452cc9be0c56064deef0632bd3b0",
+      "size": 4712,
+      "transforms": []
+    },
+    {
+      "license": "MIT",
+      "origin": "drivers/bky-bluetooth/bfgx-codec.c",
+      "path": "drivers/bky-bluetooth/bfgx-codec.c",
+      "sha256": "a6801bf307a4d2dd3732151f7b094000c22315e9c3ea8f676076c0b8286df7c4",
+      "size": 2483,
+      "transforms": []
+    },
+    {
+      "license": "MIT",
+      "origin": "drivers/bky-bluetooth/bfgx-codec.h",
+      "path": "drivers/bky-bluetooth/bfgx-codec.h",
+      "sha256": "694106bd4c2f8250feaa0853985731b4de48f0e6e45c137f5caeaf0ff4258e1c",
+      "size": 1186,
+      "transforms": []
+    },
+    {
+      "license": "MIT",
+      "origin": "drivers/bky-bluetooth/uart-rom-loader.c",
+      "path": "drivers/bky-bluetooth/uart-rom-loader.c",
+      "sha256": "b4023d950dea51e3aebf2ff35c5bc5f00d44a0b44580b92d0121342511cb1dda",
+      "size": 3608,
+      "transforms": []
+    },
+    {
+      "license": "MIT",
+      "origin": "drivers/bky-bluetooth/uart-rom-loader.h",
+      "path": "drivers/bky-bluetooth/uart-rom-loader.h",
+      "sha256": "30b95f109901d05c0a8ff325ecf3bc30f1ac147e4459ed952ea3084be5e06195",
+      "size": 1420,
+      "transforms": []
+    },
+    {
+      "license": "MIT",
+      "origin": "drivers/bky-bluetooth/uart-v500-pio.c",
+      "path": "drivers/bky-bluetooth/uart-v500-pio.c",
+      "sha256": "84786baadfc30723ac1cb3d26488f82dbd9d941690615c5c34e0d9a1b5a378ff",
+      "size": 4222,
+      "transforms": []
+    },
+    {
+      "license": "MIT",
+      "origin": "drivers/bky-bluetooth/uart-v500-pio.h",
+      "path": "drivers/bky-bluetooth/uart-v500-pio.h",
+      "sha256": "706004081b17694e8101d7803c7fc53aa723df12e28e3afba6fbdfac668f2b62",
+      "size": 1992,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "drivers/bky-bluetooth/windows/BkyBluetooth.inf",
+      "path": "drivers/bky-bluetooth/windows/BkyBluetooth.inf",
+      "sha256": "70207d5d5e9ea5f1e09c956d2c4de7758e467bceb3e1d21dde7bdbe75606c539",
+      "size": 898,
+      "transforms": []
+    },
+    {
+      "license": "MIT",
+      "origin": "drivers/bky-bluetooth/windows/bky-bthx.c",
+      "path": "drivers/bky-bluetooth/windows/bky-bthx.c",
+      "sha256": "c558c943bb9f19e00b385baf491b6fac005df752f643816d5c924da4c7180578",
+      "size": 15630,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/accp-native.h",
+      "path": "drivers/bky-charger/accp-native.h",
+      "sha256": "e313954b4a1933a4d6224468bc80ef5ad916a329f7c15e5ca91e1f5b55b6259d",
+      "size": 3654,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/adapter-auth.c",
+      "path": "drivers/bky-charger/adapter-auth.c",
+      "sha256": "e309cb0b4184fd7599a3b60a971471cfc156ff901a295e60cdae003463afdefb",
+      "size": 1261,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/adapter-auth.h",
+      "path": "drivers/bky-charger/adapter-auth.h",
+      "sha256": "8b183f2bed4ffed3995c29ac344383a49d4073d9f6683cfe7732470dd5500027",
+      "size": 1389,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/adapter-fcp-scp.c",
+      "path": "drivers/bky-charger/adapter-fcp-scp.c",
+      "sha256": "6300a9130ef66139a8c9b3af46b482b88daa00d27b51be76f3352ad313100f34",
+      "size": 12286,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/adapter-fcp-scp.h",
+      "path": "drivers/bky-charger/adapter-fcp-scp.h",
+      "sha256": "ca926779d09ddd1c1842e2299ee687518ec7e71131e31225f3252559994094f9",
+      "size": 3714,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/adapter-native.h",
+      "path": "drivers/bky-charger/adapter-native.h",
+      "sha256": "7fbdf51716a63c4a1fe233ad77c5b0b45fea89b0ebd13d01c40b4c6a7a0c0ce8",
+      "size": 16540,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/adapter-pd-ufcs.c",
+      "path": "drivers/bky-charger/adapter-pd-ufcs.c",
+      "sha256": "6ade474362b2e2c2e98639e2a9d9c8f685fedf09d79058be02aa59bd26a9dbe5",
+      "size": 7851,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/adapter-pd-ufcs.h",
+      "path": "drivers/bky-charger/adapter-pd-ufcs.h",
+      "sha256": "a95f84d454044e677749609bf2dc8c5d52ddcf5646c6a4e40cf0c0a82fca2741",
+      "size": 1458,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/bc12-board.h",
+      "path": "drivers/bky-charger/bc12-board.h",
+      "sha256": "8c8b6f1bc853303a87e46d9ff6a8b29dc2a9ed52c0af8e7832545b0d2e552ab5",
+      "size": 2469,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/charge-access.h",
+      "path": "drivers/bky-charger/charge-access.h",
+      "sha256": "e3aec5df30c397cb750a5d0d7d44006d768a4b4c247a0e1a241bf74070a9c073",
+      "size": 1054,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/charge-completion-board.h",
+      "path": "drivers/bky-charger/charge-completion-board.h",
+      "sha256": "dd23e3b5f5355672ee7fd1d98d02a1f68bbfa9dc1a412351eacbc7ced8d04a80",
+      "size": 669,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/charge-core-board.h",
+      "path": "drivers/bky-charger/charge-core-board.h",
+      "sha256": "98088fd097f9bf22dfc68bc7ab7d73bfbe277bc3bd46227ea456f2ba8f3d30a7",
+      "size": 926,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/charge-core-policy.c",
+      "path": "drivers/bky-charger/charge-core-policy.c",
+      "sha256": "fa4489f9c0978e6bea77dbd1396095fec6d94977f60fa32417adb2a134b2b875",
+      "size": 7972,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/charge-core-policy.h",
+      "path": "drivers/bky-charger/charge-core-policy.h",
+      "sha256": "65c8a5cecbaa7078a591c58bf01e2d0677b3f270171218984ac9525984ebb347",
+      "size": 2254,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/charge-mode-native.h",
+      "path": "drivers/bky-charger/charge-mode-native.h",
+      "sha256": "6c6922dfaea58e458d2fc9b210ddb83f4d81559620b1f02bdbe3d10a6a212211",
+      "size": 4301,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/charge-native-data.h",
+      "path": "drivers/bky-charger/charge-native-data.h",
+      "sha256": "a41d008429bc32419d17d2d2c622ef01e8c89119e42a3039fa009aa9bc17fdca",
+      "size": 5642,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/charge-policy.c",
+      "path": "drivers/bky-charger/charge-policy.c",
+      "sha256": "abd5b5355a286d17e2fe619f9c1d6648cbed49b21c2359c8ce18ae8e92ebc9d9",
+      "size": 3575,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/charge-policy.h",
+      "path": "drivers/bky-charger/charge-policy.h",
+      "sha256": "4150cacfa1f10b638d49e887419aeb3cb0c91bfc2a9b0fc103d27a296a4dead4",
+      "size": 1779,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/charge-session.c",
+      "path": "drivers/bky-charger/charge-session.c",
+      "sha256": "a04c0d2e60063832510a16cbfe98355246e553bc5e3d0d588cfa5dc616294b32",
+      "size": 10172,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/charge-session.h",
+      "path": "drivers/bky-charger/charge-session.h",
+      "sha256": "d278ff76d7f82cb15171bb9ef997f2c03cf893f436a679b02e51ce479dc7dffb",
+      "size": 2046,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/hi6526-accp.c",
+      "path": "drivers/bky-charger/hi6526-accp.c",
+      "sha256": "f68f9955c14aee031342976ef24f0f24aa40124a85180970217499f7431645dd",
+      "size": 11230,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/hi6526-accp.h",
+      "path": "drivers/bky-charger/hi6526-accp.h",
+      "sha256": "5be4c7e055c93e3d82b0b91df18645c2c057d37f98ff4f1808ed8b8c6c02761e",
+      "size": 2716,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/hi6526-adc-codec.c",
+      "path": "drivers/bky-charger/hi6526-adc-codec.c",
+      "sha256": "4a04de545d2db4bb2c1b2becd4f702de84c0a7ec02a20e06b1c2cea72c448f44",
+      "size": 1903,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/hi6526-adc-codec.h",
+      "path": "drivers/bky-charger/hi6526-adc-codec.h",
+      "sha256": "5612923281b0a7a15ad20f0bfb30c3c1f242907f0559637a9dcd593ec58ef732",
+      "size": 1481,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/hi6526-adc-session.c",
+      "path": "drivers/bky-charger/hi6526-adc-session.c",
+      "sha256": "5329851967c579ef70f6c7e440aa2713282311cd35e270ca4dd48b63fa03f4ad",
+      "size": 5594,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/hi6526-adc-session.h",
+      "path": "drivers/bky-charger/hi6526-adc-session.h",
+      "sha256": "c4599bf315286052f6855174d7cbfe657735c865840dfcedba4d577803dc96f7",
+      "size": 2275,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/hi6526-charge-completion.c",
+      "path": "drivers/bky-charger/hi6526-charge-completion.c",
+      "sha256": "432f8af76bf4c247ea1420c8b9207d0f65727081e2dfb0f8438827948bdaf4a0",
+      "size": 10127,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/hi6526-charge-completion.h",
+      "path": "drivers/bky-charger/hi6526-charge-completion.h",
+      "sha256": "c964c0dad695cd4061fbf7dba010f20005af4a3a3d56975573bf8796b0bae082",
+      "size": 5441,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/hi6526-fcp-buck.c",
+      "path": "drivers/bky-charger/hi6526-fcp-buck.c",
+      "sha256": "948432fce5c9e5ad0d3484e8a4156e3988d70ef64dde72bbfad933b34c9ec658",
+      "size": 23552,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/hi6526-fcp-buck.h",
+      "path": "drivers/bky-charger/hi6526-fcp-buck.h",
+      "sha256": "798d86d87e26f6875a0049710d9cde869e439c4a72e894f99051eb845a0a409a",
+      "size": 4214,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/hi6526-fcp-charge-plan.c",
+      "path": "drivers/bky-charger/hi6526-fcp-charge-plan.c",
+      "sha256": "6ffe167060f7fd9531b54fb10376748718abb20349f311d3342fbc61bcd0bff0",
+      "size": 4047,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/hi6526-fcp-charge-plan.h",
+      "path": "drivers/bky-charger/hi6526-fcp-charge-plan.h",
+      "sha256": "b017fe7fb17f0319a732607696c5093405876691017ff51265a306c3abd54fa5",
+      "size": 1934,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/hi6526-i2c-plan.c",
+      "path": "drivers/bky-charger/hi6526-i2c-plan.c",
+      "sha256": "d06cf5a036b5906695b64deddb8252726a6072b42102745b9f28fbfda45da01d",
+      "size": 4606,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/hi6526-i2c-plan.h",
+      "path": "drivers/bky-charger/hi6526-i2c-plan.h",
+      "sha256": "e13a1238bddb75a5478aecaebabf63f19b8a1fdab4f4b80f92e8a498538517fd",
+      "size": 1866,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/hi6526-path-board.h",
+      "path": "drivers/bky-charger/hi6526-path-board.h",
+      "sha256": "3becd2cc8a1b57c01e20c646e7f69f9cfc018cae4344aabf9c2ea1a3c60cdbf5",
+      "size": 388,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/hi6526-path-device.c",
+      "path": "drivers/bky-charger/hi6526-path-device.c",
+      "sha256": "66342d564ec9681d4ecccb3f75700a662a559499c72af8f7af275e4e6173cb4b",
+      "size": 13902,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/hi6526-path-device.h",
+      "path": "drivers/bky-charger/hi6526-path-device.h",
+      "sha256": "abb822d0c5d01d74a9c1c6909e2543b50341e10e82236012f69391dafae0a591",
+      "size": 3241,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/hi6526-path-native.h",
+      "path": "drivers/bky-charger/hi6526-path-native.h",
+      "sha256": "960dab1825145586d1f59d235359c7adc5aa10369a14cdd679527e773bb53d6d",
+      "size": 7541,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/hi6526-path-plan.c",
+      "path": "drivers/bky-charger/hi6526-path-plan.c",
+      "sha256": "10069e1db2f7fcc2bc71803847a471e6aab05ba035d288ca32719c688528ea6a",
+      "size": 10131,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/hi6526-path-plan.h",
+      "path": "drivers/bky-charger/hi6526-path-plan.h",
+      "sha256": "98ea4202be363cb7c0a1bc7ed600cb2745739a526479c47929785b05f48fcaad",
+      "size": 1560,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/hi6526-registers.h",
+      "path": "drivers/bky-charger/hi6526-registers.h",
+      "sha256": "ce9f68a5af317daff3f88a5ce691f9918847ab0535d3d98292ea286eee4b0127",
+      "size": 715,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/hi6526-tcpc.c",
+      "path": "drivers/bky-charger/hi6526-tcpc.c",
+      "sha256": "427e67ff8846ed17ad1b0dabf1ba0940a29eb918f70dcfb13a6fd37c57e09088",
+      "size": 7309,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/hi6526-tcpc.h",
+      "path": "drivers/bky-charger/hi6526-tcpc.h",
+      "sha256": "e7ee389a2e491c7cf75e29a2715a5da93af691454c71b29dececda603ee81c77",
+      "size": 1947,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/hi6526-telemetry.c",
+      "path": "drivers/bky-charger/hi6526-telemetry.c",
+      "sha256": "871d2434c02bb96b6f1bc6bc66c8fedca7b25c94e96bf29695a0f724a7a995eb",
+      "size": 2980,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/hi6526-telemetry.h",
+      "path": "drivers/bky-charger/hi6526-telemetry.h",
+      "sha256": "38e719ea0b09b7143115d5dc9875c9d6e135ca89da7b9d0ab09b088d30bf1d13",
+      "size": 1501,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/hi6526-ufcs.c",
+      "path": "drivers/bky-charger/hi6526-ufcs.c",
+      "sha256": "78459a196ea763c55a59dae2221fdc4aa73669ed99e3c77fa788cb5d94f8f2da",
+      "size": 10844,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/hi6526-ufcs.h",
+      "path": "drivers/bky-charger/hi6526-ufcs.h",
+      "sha256": "7fe2e67e95f62faa668195f06b3f8a212dbba10a718d8508f90fcd641f174ae7",
+      "size": 1654,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/hi6526-v510-setpoints.c",
+      "path": "drivers/bky-charger/hi6526-v510-setpoints.c",
+      "sha256": "7a26753b05771044671bfd747a01cb772f1a9feaf3832ec738a01b4e45bcfebd",
+      "size": 2343,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/hi6526-v510-setpoints.h",
+      "path": "drivers/bky-charger/hi6526-v510-setpoints.h",
+      "sha256": "09c38cbe697fa501774f973394c76453c09e142f19a01c7d596e32e4d3350c38",
+      "size": 1590,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/hl7139-board.h",
+      "path": "drivers/bky-charger/hl7139-board.h",
+      "sha256": "6d28d67ea2d1dabf8cbc0cab662fa1f01f5d1f19a7a39eac4dc922121f42a211",
+      "size": 479,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/hl7139-codec.c",
+      "path": "drivers/bky-charger/hl7139-codec.c",
+      "sha256": "f01880d527151e64b285c3373fef9337322eaea147b843018820091516773e00",
+      "size": 5899,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/hl7139-codec.h",
+      "path": "drivers/bky-charger/hl7139-codec.h",
+      "sha256": "c93e68fa743b86e56be26670d9922b1185ffa7b6f6082864bcff821bfb442a4b",
+      "size": 1665,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/hl7139-config.c",
+      "path": "drivers/bky-charger/hl7139-config.c",
+      "sha256": "cc7515722440313943ae6840e7670a18ac3ab5b30fcf991fecc3840d80fbc960",
+      "size": 5736,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/hl7139-config.h",
+      "path": "drivers/bky-charger/hl7139-config.h",
+      "sha256": "b7f9e3f1c318a0b13ddb66ec931315fe9256016855955bb2ca7952a9fcb08e4f",
+      "size": 798,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/hl7139-device.c",
+      "path": "drivers/bky-charger/hl7139-device.c",
+      "sha256": "a3ea6c448641aca5842ddaa19581efdcbc3cfc9212a8b314b655bd810ba40771",
+      "size": 8365,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/hl7139-device.h",
+      "path": "drivers/bky-charger/hl7139-device.h",
+      "sha256": "ed6d6c97b9b5942de88edcd2aa2ce707479a2f9a435b2820b524e090b8844ddc",
+      "size": 2943,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/hl7139-i2c-plan.c",
+      "path": "drivers/bky-charger/hl7139-i2c-plan.c",
+      "sha256": "347108eb685d8a1fabb39615bd349f2d07f4e7aee267c298a230f4e0879d7fa6",
+      "size": 1167,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/hl7139-i2c-plan.h",
+      "path": "drivers/bky-charger/hl7139-i2c-plan.h",
+      "sha256": "20ab086585e9dda1f3f34d253e78dd681e9aec5b8bf41a34e5273d7c758d5202",
+      "size": 699,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/hl7139-native.h",
+      "path": "drivers/bky-charger/hl7139-native.h",
+      "sha256": "c0803617cdd6d620bd4ccd4fa33cd406de29a0298073468cf669f0a1804a30c6",
+      "size": 17781,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/i2c-v400-config.c",
+      "path": "drivers/bky-charger/i2c-v400-config.c",
+      "sha256": "cff1c15f17bfbf6d3338d8aa44d1de242b7f913f405ea4635adbfb679e364eb6",
+      "size": 2086,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/i2c-v400-config.h",
+      "path": "drivers/bky-charger/i2c-v400-config.h",
+      "sha256": "627ddbb19b2e86b1d8f88201e18cd5d9de4f8bce22227f2adf174d09762e43df",
+      "size": 895,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/i2c-v400-transfer.c",
+      "path": "drivers/bky-charger/i2c-v400-transfer.c",
+      "sha256": "4617d8c290ec6fbacc94b8001ab441b5247f23c303a298b78ef527348add65ab",
+      "size": 6968,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/i2c-v400-transfer.h",
+      "path": "drivers/bky-charger/i2c-v400-transfer.h",
+      "sha256": "26adafae10cd1b149272c164bbac84f2cdad348f2ce7f314bc36ce4ce7ab02eb",
+      "size": 2627,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/i2c6-platform.c",
+      "path": "drivers/bky-charger/i2c6-platform.c",
+      "sha256": "adcbf295ac6625d57d191908561c7dec20eed7a6875c63dae5874bdb4c320b3a",
+      "size": 4802,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/i2c6-platform.h",
+      "path": "drivers/bky-charger/i2c6-platform.h",
+      "sha256": "4ef5d97ae1cc57989297de0ed3ecb3d3537abcfb3b438e20938dbc2f222082cc",
+      "size": 2077,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/pd-native.h",
+      "path": "drivers/bky-charger/pd-native.h",
+      "sha256": "d45c852c489bb896976a3d67631f465142a4ade0dcbaf9ae2a1a0c25a599f806",
+      "size": 6156,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/pd-sink.c",
+      "path": "drivers/bky-charger/pd-sink.c",
+      "sha256": "cf4b637d10cbd38e3dbdd9343f4de4134e245102749d25e8442834ce437eb730",
+      "size": 5214,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/pd-sink.h",
+      "path": "drivers/bky-charger/pd-sink.h",
+      "sha256": "b6d49e8cefedc1f8444d73c95346152a13bb701a84044e3dd1207c1687b8a72b",
+      "size": 2037,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/tcpc-native.h",
+      "path": "drivers/bky-charger/tcpc-native.h",
+      "sha256": "3a988078d8117513e60a62ed86bbd6b1602a8d9f9cb1d3d3fdffd5bd5e85fc48",
+      "size": 8083,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/ufcs-adapter.c",
+      "path": "drivers/bky-charger/ufcs-adapter.c",
+      "sha256": "2d38c019cefc516fcef21e3bd2b1efa24c331bbf64ed27d5b3557e583e930ab5",
+      "size": 15236,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/ufcs-adapter.h",
+      "path": "drivers/bky-charger/ufcs-adapter.h",
+      "sha256": "2b998a2fbabb1524e4fe37200023c46ee92b381845e2bcb6b239f9279ff182cb",
+      "size": 3659,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/ufcs-chip-native.h",
+      "path": "drivers/bky-charger/ufcs-chip-native.h",
+      "sha256": "e98ed366d3a3e9ad3dde78c45a76c8e66c0e2e00b480e9515719ef730da68bcf",
+      "size": 3702,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/ufcs-native.h",
+      "path": "drivers/bky-charger/ufcs-native.h",
+      "sha256": "49f7e68ed8df7831cc5d3668aa16bcef5fef32a5bc020e17782f4805815ba49a",
+      "size": 13419,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/usb-bc12.c",
+      "path": "drivers/bky-charger/usb-bc12.c",
+      "sha256": "39ec46094f48d2dc13897f8a62fda69a8a9c9ab2e87ec7a04a50a98987692cb0",
+      "size": 4578,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/usb-bc12.h",
+      "path": "drivers/bky-charger/usb-bc12.h",
+      "sha256": "321fccc317383dc371e9a394d7c358bea6edd0240ab05d9fc0aff6728bddcb07",
+      "size": 2089,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "drivers/bky-charger/windows/BkyPowerBus.inf",
+      "path": "drivers/bky-charger/windows/BkyPowerBus.inf",
+      "sha256": "403c409a3a91cdf281a8bb845687e9706253938818bedbe7dfab16165cc0b520",
+      "size": 811,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/windows/adapter-auth-cng.c",
+      "path": "drivers/bky-charger/windows/adapter-auth-cng.c",
+      "sha256": "d5249d49f09da0177d265db26a09a60284b6ac201762fab83e0af18e5856b061",
+      "size": 4827,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/windows/adapter-auth-cng.h",
+      "path": "drivers/bky-charger/windows/adapter-auth-cng.h",
+      "sha256": "fb26dbe764fbd8e1e43e89bfdfa665e7919ae356790d479cf91e110830c70574",
+      "size": 1252,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/windows/bky-powerbus.c",
+      "path": "drivers/bky-charger/windows/bky-powerbus.c",
+      "sha256": "978d976a8424495c01ebacdb75a45247f5b05a14550b9958ded16f37304b3254",
+      "size": 5123,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/windows/v002/bky-powerbus.c",
+      "path": "drivers/bky-charger/windows/v002/bky-powerbus.c",
+      "sha256": "cbcafc70b2a07e33099a3eb8ff6eb52f80c4f400f44c84eb7013f353317eb543",
+      "size": 12039,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/windows/v003/bky-powerbus.c",
+      "path": "drivers/bky-charger/windows/v003/bky-powerbus.c",
+      "sha256": "11598ea83ac3e65e066921d3d768e963cad80dd352f01c4efd14a5d871956cee",
+      "size": 13730,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/windows/v004/bky-powerbus.c",
+      "path": "drivers/bky-charger/windows/v004/bky-powerbus.c",
+      "sha256": "0588a9e8f8d4c7579cbb4794fcf306f48f0561a12d735f1c427afa088d4a6349",
+      "size": 13721,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/windows/v005/bky-powerbus.c",
+      "path": "drivers/bky-charger/windows/v005/bky-powerbus.c",
+      "sha256": "46c4d11e80eeb1552bc03f063ca3ca9de4c62555899c7e01819305b47cc8b9ce",
+      "size": 16668,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/windows/v006/bky-powerbus.c",
+      "path": "drivers/bky-charger/windows/v006/bky-powerbus.c",
+      "sha256": "4ba16a6aa9d7fcceed7bf4ade5a8520671639ad23a8148d1b940dd71c23e9e4b",
+      "size": 20092,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/windows/v007/bky-powerbus.c",
+      "path": "drivers/bky-charger/windows/v007/bky-powerbus.c",
+      "sha256": "e2ff98ec33e8cec943f64f9f890fec2c8a7b45106007dd599286500edb190f76",
+      "size": 20156,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/windows/v008/bky-powerbus.c",
+      "path": "drivers/bky-charger/windows/v008/bky-powerbus.c",
+      "sha256": "01512ffd96905e4384bc9d3de95222ac40bddf6de8f7eca4d5bd9a7f0d19006b",
+      "size": 27332,
+      "transforms": [
+        "public-copy-identity-and-repository-path-normalization"
+      ]
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-charger/windows/v009/bky-powerbus.c",
+      "path": "drivers/bky-charger/windows/v009/bky-powerbus.c",
+      "sha256": "03aa6ddb4a3b8c80027d4999e6002690d350f2e09a6171d651d4d2a7558d4552",
+      "size": 30089,
+      "transforms": [
+        "public-copy-identity-and-repository-path-normalization"
+      ]
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-connectivity/hi1105-ba.h",
+      "path": "drivers/bky-connectivity/hi1105-ba.h",
+      "sha256": "ac4e6a2c86e953abe9cbc34de36ff41dafe0600b1bbca58f17d8b7e9c317288a",
+      "size": 7056,
+      "transforms": []
+    },
+    {
+      "license": "MIT",
+      "origin": "drivers/bky-connectivity/hi1105-board.h",
+      "path": "drivers/bky-connectivity/hi1105-board.h",
+      "sha256": "a60e44b89d31cb83f9716a3d524310746a889199a24f3a1d2f03bf11caa19bb2",
+      "size": 9972,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-connectivity/hi1105-bss.h",
+      "path": "drivers/bky-connectivity/hi1105-bss.h",
+      "sha256": "7f880de53eba0bcabcb5e04d3326a7080f44257b140bc4ba75ca02dd4c303b68",
+      "size": 5239,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-connectivity/hi1105-channel.h",
+      "path": "drivers/bky-connectivity/hi1105-channel.h",
+      "sha256": "8745e8196d943301c29c2bb702e89b892569434b6c4a434e9d9167b00b54bbde",
+      "size": 1141,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-connectivity/hi1105-data.h",
+      "path": "drivers/bky-connectivity/hi1105-data.h",
+      "sha256": "1541fffa85fd2e8cb4fb2f4574a7bfdf94a0e6831e96eb9f3d673b1c0b8fa268",
+      "size": 5838,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-connectivity/hi1105-ht.h",
+      "path": "drivers/bky-connectivity/hi1105-ht.h",
+      "sha256": "37798f446e66811d40e9762fe29dc188a76c7244a668bdbd4badd2e2db758155",
+      "size": 1753,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-connectivity/hi1105-join.h",
+      "path": "drivers/bky-connectivity/hi1105-join.h",
+      "sha256": "0b19c7c3899155eee76d7d23cbba09ad3bc3c30927f4abd2ce275bb577d3f32b",
+      "size": 2240,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-connectivity/hi1105-link.h",
+      "path": "drivers/bky-connectivity/hi1105-link.h",
+      "sha256": "62bbb75da7e455cbda07e9a1d632b5bc73b49e85b0436b30d026780674976596",
+      "size": 7834,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-connectivity/hi1105-phy.h",
+      "path": "drivers/bky-connectivity/hi1105-phy.h",
+      "sha256": "43ab74b5acc8ca65d32fbad7e686fc82d88c93c0b07686123db10587e8f61caa",
+      "size": 9650,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-connectivity/hi1105-scan.h",
+      "path": "drivers/bky-connectivity/hi1105-scan.h",
+      "sha256": "bcfe8e1912a831b7a66aec971074fc886c744b3e116a01c4965fd4cc4fe498e0",
+      "size": 916,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-connectivity/hi1105-station-info.h",
+      "path": "drivers/bky-connectivity/hi1105-station-info.h",
+      "sha256": "f9232ed070df40f515e4497e729cddf7c6d24f0e98b6fcd46e181aa5813501fc",
+      "size": 2754,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-connectivity/hi1105-station.h",
+      "path": "drivers/bky-connectivity/hi1105-station.h",
+      "sha256": "37d1942b3cbc9722b77500df93798e197bcdffcc3da6f4dbe2948744b7d4ff2b",
+      "size": 11916,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-connectivity/pcie-hi1105-data-service.h",
+      "path": "drivers/bky-connectivity/pcie-hi1105-data-service.h",
+      "sha256": "25c3e8bdef24c97a67b1fb923077bef70be5fae6ef03b407012d253499294b32",
+      "size": 11605,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-connectivity/pcie-hi1105-edma-completion.h",
+      "path": "drivers/bky-connectivity/pcie-hi1105-edma-completion.h",
+      "sha256": "28a4c9d0d0cd736b9e00b4b01c08623d016c7eea4e11f7371e89eb3b36d44262",
+      "size": 6053,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-connectivity/pcie-hi1105-firmware.h",
+      "path": "drivers/bky-connectivity/pcie-hi1105-firmware.h",
+      "sha256": "b2f0df67d1a49d3f0bf10e46b6328d36a968d0156d84f7049ade9213c164a79a",
+      "size": 7614,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-connectivity/pcie-hi1105-hcc-probe.h",
+      "path": "drivers/bky-connectivity/pcie-hi1105-hcc-probe.h",
+      "sha256": "2cebffdd52cc93fd4195cb9f21bf98b582238315a8f5447381df25d1c39ca018",
+      "size": 8758,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-connectivity/pcie-hi1105-message.h",
+      "path": "drivers/bky-connectivity/pcie-hi1105-message.h",
+      "sha256": "46f3576a415b3c7d0dfbb35185fad415e86f7084ec28d1e8e8e3c0b9aaa272c4",
+      "size": 2456,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-connectivity/pcie-hi1105-passive-scan.h",
+      "path": "drivers/bky-connectivity/pcie-hi1105-passive-scan.h",
+      "sha256": "b53f3ef062baf6db631d5ecc752a805e699a4d3d469298994a43bed268f92fff",
+      "size": 7468,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-connectivity/pcie-hi1105-pio.h",
+      "path": "drivers/bky-connectivity/pcie-hi1105-pio.h",
+      "sha256": "660242f83eab9950bd1f01199a7ca56a74a25f1c21113fdca148826a768dd5d5",
+      "size": 6249,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-connectivity/pcie-hi1105-rx-refill.h",
+      "path": "drivers/bky-connectivity/pcie-hi1105-rx-refill.h",
+      "sha256": "d41e3afd56054158a2203d79d6ff7cb74a3cf0f6147ae40a7f9e7b382d04b58c",
+      "size": 1669,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-connectivity/pcie-hi1105-wifi-config.h",
+      "path": "drivers/bky-connectivity/pcie-hi1105-wifi-config.h",
+      "sha256": "fc88f6c3a83a4a6da8868c7c5a1b3ab4926312bf7ccfbed1f64074d7255c3a35",
+      "size": 29394,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-connectivity/pcie-hi1105-wifi-request.h",
+      "path": "drivers/bky-connectivity/pcie-hi1105-wifi-request.h",
+      "sha256": "9d2e0ccea4354e6c080aebe162d6fa6c6cc610e5f8f240f4bca44543b1ed5cf7",
+      "size": 15321,
+      "transforms": []
+    },
+    {
+      "license": "MIT",
+      "origin": "drivers/bky-connectivity/pcie-jun-apb.h",
+      "path": "drivers/bky-connectivity/pcie-jun-apb.h",
+      "sha256": "0a896650d155131dd7a5dd0d013cbfdb45927d6d9aa7e5620e8c0987ceeaa004",
+      "size": 3100,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-connectivity/pcie-jun-dma-probe.h",
+      "path": "drivers/bky-connectivity/pcie-jun-dma-probe.h",
+      "sha256": "624309e3ce0047df6d717af94e36faf4d9a5a0efe3ac9165c1a3c965ed250a74",
+      "size": 9002,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-connectivity/pcie-jun-dma-tables.h",
+      "path": "drivers/bky-connectivity/pcie-jun-dma-tables.h",
+      "sha256": "736078b11920772ef84460053ea6f8511781797825d129807341c3861c16e8a1",
+      "size": 2411,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-connectivity/pcie-jun-fnpll.h",
+      "path": "drivers/bky-connectivity/pcie-jun-fnpll.h",
+      "sha256": "a2cb380934adfa264b5ead30445285f9ff71029185edfd95670bca3a0c401f95",
+      "size": 5480,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-connectivity/pcie-jun-kphy.h",
+      "path": "drivers/bky-connectivity/pcie-jun-kphy.h",
+      "sha256": "07e5a6445dd90497f79e51f9ae589e0b7f099ff5dca159c7b422862eea36165f",
+      "size": 6215,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-connectivity/pcie-jun-link.h",
+      "path": "drivers/bky-connectivity/pcie-jun-link.h",
+      "sha256": "95c15341b9fb6393e0bd8ab7d0510f93c4912733e35dd343ea65c1e415ead450",
+      "size": 9161,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-connectivity/pcie-jun-smmu-probe.h",
+      "path": "drivers/bky-connectivity/pcie-jun-smmu-probe.h",
+      "sha256": "c1378b35b91dcefcfca6a08699535b6013b52b14e40cde8f250c817982446f10",
+      "size": 2785,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-connectivity/wificx-bss-tlv.h",
+      "path": "drivers/bky-connectivity/wificx-bss-tlv.h",
+      "sha256": "3ceb771ed1efe00e0606e0afd2713fb4bf54947f5285270bdc9146412795595d",
+      "size": 1821,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-connectivity/wificx-link-tlv.h",
+      "path": "drivers/bky-connectivity/wificx-link-tlv.h",
+      "sha256": "e1b5582db49497a6c1be4f558285525ee6da5ba6f777d1189b10c6090273bc0c",
+      "size": 4582,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-connectivity/wificx-phy-rates.h",
+      "path": "drivers/bky-connectivity/wificx-phy-rates.h",
+      "sha256": "07366ddc359baff4e19d056d41b6f2f1598b8db1d986026c645a49f0f608cd6e",
+      "size": 2644,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-connectivity/wificx-receive-policy.h",
+      "path": "drivers/bky-connectivity/wificx-receive-policy.h",
+      "sha256": "4374b278fb5bd2d9d5f28de3523e06b5353e169ebda267bbf782b17653e94490",
+      "size": 1033,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-connectivity/wificx-scan-plan.h",
+      "path": "drivers/bky-connectivity/wificx-scan-plan.h",
+      "sha256": "e246aa1723f8134323c277389e05c68dab1b5fd16d1173d9a120e9f7917fb02b",
+      "size": 6212,
+      "transforms": []
+    },
+    {
+      "license": "MS-PL",
+      "origin": "drivers/bky-display/KMDOD/KMDOD.sln",
+      "path": "drivers/bky-display/KMDOD/KMDOD.sln",
+      "sha256": "b7001d09dd7d12a9b5634712dda1948abb98da0f55f87b80c18bf5f63befa258",
+      "size": 1285,
+      "transforms": []
+    },
+    {
+      "license": "MS-PL",
+      "origin": "drivers/bky-display/KMDOD/README.md",
+      "path": "drivers/bky-display/KMDOD/README.md",
+      "sha256": "514149ae76dd19ab3443fc23b41bb19f82372a50707c1bd50cb72b3340c5348a",
+      "size": 3698,
+      "transforms": []
+    },
+    {
+      "license": "MS-PL",
+      "origin": "drivers/bky-display/KMDOD/Sample/SampleDisplay.vcxproj",
+      "path": "drivers/bky-display/KMDOD/Sample/SampleDisplay.vcxproj",
+      "sha256": "69677e74bec60724203b3681f465ed57b0011063810be13bdf025df61063606f",
+      "size": 10570,
+      "transforms": []
+    },
+    {
+      "license": "MS-PL",
+      "origin": "drivers/bky-display/KMDOD/Sample/sampledisplay.inf",
+      "path": "drivers/bky-display/KMDOD/Sample/sampledisplay.inf",
+      "sha256": "c8d3fbb9828f7058802a3c2a26cc14ef60bc59f7933418cf1608a86788cdacbd",
+      "size": 1932,
+      "transforms": []
+    },
+    {
+      "license": "MS-PL",
+      "origin": "drivers/bky-display/KMDOD/bdd.cxx",
+      "path": "drivers/bky-display/KMDOD/bdd.cxx",
+      "sha256": "71d8045d5b1446fa2ca76e814d178c7d1fdab1d006f54e40828e9c66870ca931",
+      "size": 34244,
+      "transforms": []
+    },
+    {
+      "license": "MS-PL",
+      "origin": "drivers/bky-display/KMDOD/bdd.hxx",
+      "path": "drivers/bky-display/KMDOD/bdd.hxx",
+      "sha256": "755ec01edfaa883d9c2006f68fd3c3713dac712a23828d95283ffa44e7942cfe",
+      "size": 23261,
+      "transforms": []
+    },
+    {
+      "license": "MS-PL",
+      "origin": "drivers/bky-display/KMDOD/bdd_ddi.cxx",
+      "path": "drivers/bky-display/KMDOD/bdd_ddi.cxx",
+      "sha256": "4917686072c4911ae21c9484ebb75d0629b639cd77836fbe50da975a5211673d",
+      "size": 18333,
+      "transforms": []
+    },
+    {
+      "license": "MS-PL",
+      "origin": "drivers/bky-display/KMDOD/bdd_dmm.cxx",
+      "path": "drivers/bky-display/KMDOD/bdd_dmm.cxx",
+      "sha256": "03af92836fb2ebcb734427a3b3f51776ed9b464561b6e41b2a15508f6839e684",
+      "size": 55375,
+      "transforms": []
+    },
+    {
+      "license": "MS-PL",
+      "origin": "drivers/bky-display/KMDOD/bdd_errorlog.hxx",
+      "path": "drivers/bky-display/KMDOD/bdd_errorlog.hxx",
+      "sha256": "4ea67954ef342beb46fe1df46d16d768f421d22397ec1e691722f249343595b6",
+      "size": 2577,
+      "transforms": []
+    },
+    {
+      "license": "MS-PL",
+      "origin": "drivers/bky-display/KMDOD/bdd_util.cxx",
+      "path": "drivers/bky-display/KMDOD/bdd_util.cxx",
+      "sha256": "35a793e7063b4fce288535d417443ead21b16786f2c01c52bbdbb21187fc7883",
+      "size": 3142,
+      "transforms": []
+    },
+    {
+      "license": "MS-PL",
+      "origin": "drivers/bky-display/KMDOD/bky_native_color.hxx",
+      "path": "drivers/bky-display/KMDOD/bky_native_color.hxx",
+      "sha256": "e423a71ad55626eb8d79646ad14cbc70a7d10ae8b753a6508288f187adb6329e",
+      "size": 3718,
+      "transforms": []
+    },
+    {
+      "license": "MS-PL",
+      "origin": "drivers/bky-display/KMDOD/bky_resources.hxx",
+      "path": "drivers/bky-display/KMDOD/bky_resources.hxx",
+      "sha256": "72a3134f47bff15d09fb5366045f3e75624045754627b2848ccc32094ae7b06f",
+      "size": 3199,
+      "transforms": []
+    },
+    {
+      "license": "MS-PL",
+      "origin": "drivers/bky-display/KMDOD/bltfuncs.cxx",
+      "path": "drivers/bky-display/KMDOD/bltfuncs.cxx",
+      "sha256": "d3f0aca81bafed5e72aea1cd0eb79f26db40fdac28fe46d34b89600b5ea507e7",
+      "size": 13351,
+      "transforms": []
+    },
+    {
+      "license": "MS-PL",
+      "origin": "drivers/bky-display/KMDOD/blthw.cxx",
+      "path": "drivers/bky-display/KMDOD/blthw.cxx",
+      "sha256": "bfc886d26c19d3dcd1f885d9c981ed816fefc700e4ce9896992179f943de84a1",
+      "size": 19372,
+      "transforms": []
+    },
+    {
+      "license": "MS-PL",
+      "origin": "drivers/bky-display/KMDOD/memory.cxx",
+      "path": "drivers/bky-display/KMDOD/memory.cxx",
+      "sha256": "937117a5c949ebff5df3046d0379a6503fbe50dd3dd4c5758122f12c2c32b921",
+      "size": 2206,
+      "transforms": []
+    },
+    {
+      "license": "MS-PL",
+      "origin": "drivers/bky-display/KMDOD/sampledisplay.rc",
+      "path": "drivers/bky-display/KMDOD/sampledisplay.rc",
+      "sha256": "50b4aec305e61bb3cb4bf721ce5d02804063a0fc757b5bf820a524820e5b1e20",
+      "size": 587,
+      "transforms": []
+    },
+    {
+      "license": "MS-PL",
+      "origin": "drivers/bky-display/LICENSE",
+      "path": "drivers/bky-display/LICENSE",
+      "sha256": "07639618c7b94ab9953cc61715f6325877e1854dca611ed9b1bd54497cf5e93a",
+      "size": 2665,
+      "transforms": []
+    },
+    {
+      "license": "MS-PL",
+      "origin": "drivers/bky-display/README.md",
+      "path": "drivers/bky-display/README.md",
+      "sha256": "728fba7639af2e4363b9e19ff55e804e8946e4746a3bc08de20942015fd70f5b",
+      "size": 7101,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-sensors/iomcu-config.c",
+      "path": "drivers/bky-sensors/iomcu-config.c",
+      "sha256": "388d14bd42727969b82b2bd9739c8061e0bffb8c1ebc0ed6165f043317e5e48e",
+      "size": 2463,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-sensors/iomcu-config.h",
+      "path": "drivers/bky-sensors/iomcu-config.h",
+      "sha256": "94e134b8febb738cc6af69eb187dc51d47979babf2df18ca3e47e3e8d97ad648",
+      "size": 863,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "drivers/bky-sensors/iomcu-layout.h",
+      "path": "drivers/bky-sensors/iomcu-layout.h",
+      "sha256": "8df88e1dbb12f51d0de89cd472216901aa7017921c996b19176cc9ef5c222698",
+      "size": 602,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-sensors/iomcu-mailbox.c",
+      "path": "drivers/bky-sensors/iomcu-mailbox.c",
+      "sha256": "b5a89196a588f92eb88ad4100310752c44feb686b8f8484143d9939b99840c61",
+      "size": 3771,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-sensors/iomcu-mailbox.h",
+      "path": "drivers/bky-sensors/iomcu-mailbox.h",
+      "sha256": "6dcdfe701a4520e2333b327f6084c8791c307c1b3d8538501706f9cd04e1b4bb",
+      "size": 1435,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-sensors/iomcu-v5.c",
+      "path": "drivers/bky-sensors/iomcu-v5.c",
+      "sha256": "ba1dbf0395b1cc3bca356c0f7e4c42cf8297c2c4f6a910f44fa23aeacbeebe39",
+      "size": 3126,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-sensors/iomcu-v5.h",
+      "path": "drivers/bky-sensors/iomcu-v5.h",
+      "sha256": "d9815a5bf8561541846494ce9739dc02c4d88084af07bf79c4548339af349770",
+      "size": 1431,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "drivers/bky-touch/BkyTouch.inf",
+      "path": "drivers/bky-touch/BkyTouch.inf",
+      "sha256": "b41fa7ba6b3cb0f7be44df8997c916002af03de56149f30cbb0d17a27671f1ab",
+      "size": 975,
+      "transforms": []
+    },
+    {
+      "license": "MIT",
+      "origin": "drivers/bky-touch/BkyVhf.inf",
+      "path": "drivers/bky-touch/BkyVhf.inf",
+      "sha256": "4133b3ee35cae3cfd3d21dc91dfdf6839d3ec3bc8c5117de419edc16ab3f7934",
+      "size": 838,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "drivers/bky-touch/README.md",
+      "path": "drivers/bky-touch/README.md",
+      "sha256": "fcddeeabbb9f6a09a5f97e2eb04ddcb249e0cddb7e2888f50a54225401b41003",
+      "size": 8764,
+      "transforms": []
+    },
+    {
+      "license": "MIT",
+      "origin": "drivers/bky-touch/bky-touch.c",
+      "path": "drivers/bky-touch/bky-touch.c",
+      "sha256": "b4f7b97b7453f1de203b9c69a51a345dd62c3d879d00eacda1884ad9b863424c",
+      "size": 14236,
+      "transforms": []
+    },
+    {
+      "license": "MIT",
+      "origin": "drivers/bky-touch/nb1-experimental.c",
+      "path": "drivers/bky-touch/nb1-experimental.c",
+      "sha256": "c5dbbe77630e0d373b8f6491e56ea74886e26627653fb56d73e6b7ede57bb324",
+      "size": 4548,
+      "transforms": []
+    },
+    {
+      "license": "MIT",
+      "origin": "drivers/bky-touch/nb1-experimental.h",
+      "path": "drivers/bky-touch/nb1-experimental.h",
+      "sha256": "6b8b7b1342b01340fadbfaf77e675e63daa49d703fc42d9db3fd0037a43ab86a",
+      "size": 1311,
+      "transforms": []
+    },
+    {
+      "license": "MIT",
+      "origin": "drivers/bky-touch/spi-v500-pio.h",
+      "path": "drivers/bky-touch/spi-v500-pio.h",
+      "sha256": "3e5ba5bb755af5e88c5b02103b646623e2d75e04fcfcf4e7aa71c568dd0b0a37",
+      "size": 3227,
+      "transforms": []
+    },
+    {
+      "license": "MIT",
+      "origin": "drivers/bky-touch/touch-report.h",
+      "path": "drivers/bky-touch/touch-report.h",
+      "sha256": "1c92bca990c78ebd437661941d777e2f336ddc19c3be49f4f26bc3b5489e51a1",
+      "size": 1500,
+      "transforms": []
+    },
+    {
+      "license": "MIT",
+      "origin": "drivers/bky-touch/touch-tracker.c",
+      "path": "drivers/bky-touch/touch-tracker.c",
+      "sha256": "5b5d7d17dc6037c5f98c1760253d1d3718a69698567a751c09fced9bbf1714c7",
+      "size": 8976,
+      "transforms": []
+    },
+    {
+      "license": "MIT",
+      "origin": "drivers/bky-touch/touch-tracker.h",
+      "path": "drivers/bky-touch/touch-tracker.h",
+      "sha256": "933b24b8949fc100fc06918bbb3887e13a1f4ae5c9d1fc1cf0aa38b535141511",
+      "size": 1037,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "drivers/bky-ufs/BkyUfs.inf",
+      "path": "drivers/bky-ufs/BkyUfs.inf",
+      "sha256": "a85c57b0ede4a1de2fec00b3611d1baea24c0bc5760ea4f52d256066f81c4b2b",
+      "size": 835,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "drivers/bky-ufs/README.md",
+      "path": "drivers/bky-ufs/README.md",
+      "sha256": "86182bed9270eee1ea13ecb4ffd62fd65775c9f64b447b8c7cc47325202a58b4",
+      "size": 7200,
+      "transforms": [
+        "public-copy-identity-and-repository-path-normalization"
+      ]
+    },
+    {
+      "license": "MIT",
+      "origin": "drivers/bky-ufs/bky-ufs.c",
+      "path": "drivers/bky-ufs/bky-ufs.c",
+      "sha256": "08afc16770c8fe0b0dd3eb51571c36f97cad7f162464dd77e668132a0e82a937",
+      "size": 21263,
+      "transforms": []
+    },
+    {
+      "license": "MIT",
+      "origin": "drivers/bky-ufs/hufs-policy.c",
+      "path": "drivers/bky-ufs/hufs-policy.c",
+      "sha256": "82c68e923530bd56726d990ef2064daa92b79be388815f16b8a2479a6105e93e",
+      "size": 8447,
+      "transforms": []
+    },
+    {
+      "license": "MIT",
+      "origin": "drivers/bky-ufs/hufs-policy.h",
+      "path": "drivers/bky-ufs/hufs-policy.h",
+      "sha256": "859cfb887e4e78b0adc68a558eef82967c117affa1b683908aa889bec076fab2",
+      "size": 1344,
+      "transforms": []
+    },
+    {
+      "license": "MIT",
+      "origin": "drivers/bky-ufs/hufs-probe.c",
+      "path": "drivers/bky-ufs/hufs-probe.c",
+      "sha256": "f643615431443559bf2ffbad106461d40449c76fe7530a65af407b42ad5db14e",
+      "size": 12760,
+      "transforms": []
+    },
+    {
+      "license": "MIT",
+      "origin": "drivers/bky-ufs/hufs-probe.h",
+      "path": "drivers/bky-ufs/hufs-probe.h",
+      "sha256": "310341b65e7adc0ae82f20903b91be627c8f19f2e3a051b20da2cb745417bea4",
+      "size": 3171,
+      "transforms": []
+    },
+    {
+      "license": "MIT",
+      "origin": "drivers/bky-ufs/hufs-request.c",
+      "path": "drivers/bky-ufs/hufs-request.c",
+      "sha256": "80dec12b912d7bbc005e0316071442029ce45294ffd4cc650c47a6bc331f22fb",
+      "size": 2703,
+      "transforms": []
+    },
+    {
+      "license": "MIT",
+      "origin": "drivers/bky-ufs/hufs-request.h",
+      "path": "drivers/bky-ufs/hufs-request.h",
+      "sha256": "2f4f61d388de7bfcf6798a838755753552794b04d96af466044635f29a724eb3",
+      "size": 857,
+      "transforms": []
+    },
+    {
+      "license": "MIT",
+      "origin": "drivers/bky-ufs/hufs-scsi.c",
+      "path": "drivers/bky-ufs/hufs-scsi.c",
+      "sha256": "dbf4faecaa4b078381bbca578bac3f9456590476abafdcf5ffb2f2c97ade2c91",
+      "size": 6546,
+      "transforms": []
+    },
+    {
+      "license": "MIT",
+      "origin": "drivers/bky-ufs/hufs-scsi.h",
+      "path": "drivers/bky-ufs/hufs-scsi.h",
+      "sha256": "8177b297d13a0024f6dce8484a43ff033f694ec9cbdb744826c479fd497025bf",
+      "size": 864,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "drivers/bky-wifi/windows/BkyWifi.inf",
+      "path": "drivers/bky-wifi/windows/BkyWifi.inf",
+      "sha256": "2ac949d3f3ed41a30ae5cf1428907fef48aac3627c30f8ca2dd36494d3ff55b4",
+      "size": 786,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "drivers/bky-wifi/windows/BkyWifiCx.inf",
+      "path": "drivers/bky-wifi/windows/BkyWifiCx.inf",
+      "sha256": "800496f286d235a9912123ab57f8c88dfed602ff9130b91caad69745a88753b2",
+      "size": 1232,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-wifi/windows/bky-wifi.c",
+      "path": "drivers/bky-wifi/windows/bky-wifi.c",
+      "sha256": "fe6b85af73641215410cf7b64433dfaa276cd068988e286b9071711388f9ec8c",
+      "size": 35014,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-wifi/windows/bky-wificx-data.inc",
+      "path": "drivers/bky-wifi/windows/bky-wificx-data.inc",
+      "sha256": "5917152aef7ed39a7f004bc2f003721cd2ee8fe53f3e2f2b3115f6b51278fbe8",
+      "size": 10987,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-wifi/windows/bky-wificx.c",
+      "path": "drivers/bky-wifi/windows/bky-wificx.c",
+      "sha256": "f1473559f0f5bd85d6e636c950e1edc5cc667dddda496ea1f2f80630fc334b54",
+      "size": 45015,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "drivers/bky-wifi/windows/bky-wificx.h",
+      "path": "drivers/bky-wifi/windows/bky-wificx.h",
+      "sha256": "2d24d59b0a26f839db1e3654bc9884dd56ea0a27898e2d44c135bd4a89f1c68d",
+      "size": 1596,
+      "transforms": []
+    },
+    {
+      "path": "patches/mu-silicium-bky.patch",
+      "origin": "sanitized-upstream-diff",
+      "transforms": [],
+      "license": "SEE_COMPONENT_NOTICE",
+      "size": 34077,
+      "sha256": "485691637577f592f5630137655f59ba286a6de107930a87e3ec1e751294368e"
+    },
+    {
+      "path": "profiles/kernel2307/README.md",
+      "origin": "public-release-scaffolding",
+      "transforms": [],
+      "license": "SEE_COMPONENT_NOTICE",
+      "size": 472,
+      "sha256": "32e03942a329ae7059b7bc04dad08d94197edbd4f540068955cc550abbb6a72e"
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "artifacts/reinstall-26h1-20261113-r1/boot3231-stage/BkyWindowsKernel3231.h",
+      "path": "profiles/kernel3231/BkyWindowsKernel3231.h",
+      "sha256": "c7b3f8a666143273e6298b59342f5752d002a8a541fce74d4a7c2abf559a8d7a",
+      "size": 5645,
+      "transforms": []
+    },
+    {
+      "path": "profiles/kernel3231/README.md",
+      "origin": "public-release-scaffolding",
+      "transforms": [],
+      "license": "SEE_COMPONENT_NOTICE",
+      "size": 472,
+      "sha256": "f80f13d412e9707583a88775189a381b97ff8b49878daa01ef68b06ad35a1715"
+    },
+    {
+      "path": "uefi/UPSTREAM.json",
+      "origin": "upstream-git-metadata",
+      "transforms": [],
+      "license": "SEE_COMPONENT_NOTICE",
+      "size": 1861,
+      "sha256": "477ccd481d8e89462b23d77dc3dc9e95c73af4d47fdd983c1d5ef4ec35d08b2c"
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Platforms/Huawei/bkyPkg/Acpi/Audio.asl",
+      "path": "uefi/overlay/Platforms/Huawei/bkyPkg/Acpi/Audio.asl",
+      "sha256": "8650a6bde9644ba459a766d403dcb99948602fe491224da5d36da98043b3d09f",
+      "size": 678,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Platforms/Huawei/bkyPkg/Acpi/Battery.asl",
+      "path": "uefi/overlay/Platforms/Huawei/bkyPkg/Acpi/Battery.asl",
+      "sha256": "6c5b5638e9cd2d5ef3673f047e8713fa0d08d3537195f57d0171bf9b6308e511",
+      "size": 467,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "sources/Mu-Silicium-git/Platforms/Huawei/bkyPkg/Acpi/Bluetooth.asl",
+      "path": "uefi/overlay/Platforms/Huawei/bkyPkg/Acpi/Bluetooth.asl",
+      "sha256": "8724ffdba78067eb5b7a726e4fcbc42ed31ff8ffc2566b73e31773f89006fbfc",
+      "size": 440,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "sources/Mu-Silicium-git/Platforms/Huawei/bkyPkg/Acpi/Dsdt.asl",
+      "path": "uefi/overlay/Platforms/Huawei/bkyPkg/Acpi/Dsdt.asl",
+      "sha256": "f4b91f2ef1302543b33e0cfd606d654530b77f380ba79e26cb4e11988c6842bd",
+      "size": 3227,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Platforms/Huawei/bkyPkg/Acpi/PowerBus.asl",
+      "path": "uefi/overlay/Platforms/Huawei/bkyPkg/Acpi/PowerBus.asl",
+      "sha256": "26174436bc8db32b7cc96b6bf33f97ce3b559cef6a6bb7cf871ad850731408d6",
+      "size": 852,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "sources/Mu-Silicium-git/Platforms/Huawei/bkyPkg/Acpi/Wifi.asl",
+      "path": "uefi/overlay/Platforms/Huawei/bkyPkg/Acpi/Wifi.asl",
+      "sha256": "8f76f4a1775fc469390aa41501216a7f01ea7159bbb7df2889df1047bb3f867f",
+      "size": 563,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "sources/Mu-Silicium-git/Platforms/Huawei/bkyPkg/Acpi/WifiDma.asl",
+      "path": "uefi/overlay/Platforms/Huawei/bkyPkg/Acpi/WifiDma.asl",
+      "sha256": "13031eea98d83328472536948be2af827ea2653211f064b94a384d7de553ad58",
+      "size": 794,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "sources/Mu-Silicium-git/Platforms/Huawei/bkyPkg/Include/APRIORI.inc",
+      "path": "uefi/overlay/Platforms/Huawei/bkyPkg/Include/APRIORI.inc",
+      "sha256": "cd09c607aea81970c99bcf6d341f8a9ba69e84bb35979b37f441e689409b7ac1",
+      "size": 1288,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "sources/Mu-Silicium-git/Platforms/Huawei/bkyPkg/Include/DXE.inc",
+      "path": "uefi/overlay/Platforms/Huawei/bkyPkg/Include/DXE.inc",
+      "sha256": "808e6c5fcab00525fa3028ce665da3fbe0e3872fee79d48e404b6071b1716242",
+      "size": 3350,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "sources/Mu-Silicium-git/Platforms/Huawei/bkyPkg/Include/Shell.inc",
+      "path": "uefi/overlay/Platforms/Huawei/bkyPkg/Include/Shell.inc",
+      "sha256": "3dfada98a38c59a4f50dc2a10543babe823d55ac418014c298de6e2f435c09f9",
+      "size": 859,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "sources/Mu-Silicium-git/Platforms/Huawei/bkyPkg/Library/MemoryMapLib/FullMemory.inc",
+      "path": "uefi/overlay/Platforms/Huawei/bkyPkg/Library/MemoryMapLib/FullMemory.inc",
+      "sha256": "ca8e0597fa206b02c10dd2c971e3b5457b784c59e02d300ce2b3c62aab850679",
+      "size": 5205,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "sources/Mu-Silicium-git/Platforms/Huawei/bkyPkg/Library/MemoryMapLib/MemoryMapLib.c",
+      "path": "uefi/overlay/Platforms/Huawei/bkyPkg/Library/MemoryMapLib/MemoryMapLib.c",
+      "sha256": "b0c1129743fbc329b2605797cfde366531c7bde6d80f04730b20c934bf920896",
+      "size": 6420,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Platforms/Huawei/bkyPkg/Library/MemoryMapLib/MemoryMapLib.inf",
+      "path": "uefi/overlay/Platforms/Huawei/bkyPkg/Library/MemoryMapLib/MemoryMapLib.inf",
+      "sha256": "285e51014703b9457d045a6407ebd5e28088f80b76d96e45020f77974c1e0d69",
+      "size": 581,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "sources/Mu-Silicium-git/Platforms/Huawei/bkyPkg/bky.dec",
+      "path": "uefi/overlay/Platforms/Huawei/bkyPkg/bky.dec",
+      "sha256": "cae8a764b7f3f41920b67aefcbb33d1d9e13a6925944e8e0645d990da1954bfd",
+      "size": 157,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Platforms/Huawei/bkyPkg/bky.dsc",
+      "path": "uefi/overlay/Platforms/Huawei/bkyPkg/bky.dsc",
+      "sha256": "b5d96ab32e50bec7785bd6a0e2cd085ceb2075ad2094fbf8eb24d1eb8963a732",
+      "size": 1484,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Platforms/Huawei/bkyPkg/bky.fdf",
+      "path": "uefi/overlay/Platforms/Huawei/bkyPkg/bky.fdf",
+      "sha256": "715356bed6618dde3d36dd9a5ff14910c189d36d225eb168dffe2e80a83ea28d",
+      "size": 1986,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Boot/CaptureEntry.S",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Boot/CaptureEntry.S",
+      "sha256": "194e63968f39593a1cd275aeb5987796490ae445b6d6ab246593f591d465ba7b",
+      "size": 1274,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/BootShim/BootShim.S",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/BootShim/BootShim.S",
+      "sha256": "ddcf1824b709d2900b25b20b125657a0b97900698318b4d8ef3f2780538546e2",
+      "size": 5930,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/BootShim/EarlyLog.S",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/BootShim/EarlyLog.S",
+      "sha256": "0ad00fb2520065435b8b97c19ecf79aaf0246bc0f3742f4916cc54bf961213c8",
+      "size": 2089,
+      "transforms": []
+    },
+    {
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/BootShim/Makefile",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/BootShim/Makefile",
+      "transforms": [],
+      "license": "SEE_COMPONENT_NOTICE",
+      "size": 882,
+      "sha256": "70cb077c1352d4cb04bca4e48c126c163dfc32d84f29c0d18eef216a9669fac1"
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyAcpi.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyAcpi.h",
+      "sha256": "d3fe30cf3b181444dfb5fda966c5b48843279d605722732da079417a42761782",
+      "size": 9826,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyApWatchdog.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyApWatchdog.h",
+      "sha256": "b04f7e22aa1e026fe4baec2666c9570372e6d5327a2a83f422011d73a7243bbc",
+      "size": 1549,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyBatteryProbe.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyBatteryProbe.h",
+      "sha256": "3bf883d927bba6599dbe084a4eed7538e3c61023c677da41db7c3b82fbabbd4b",
+      "size": 2686,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyBdsStubDxe.c",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyBdsStubDxe.c",
+      "sha256": "63cb1a2d3edea4cdfe2affc8369f690c247affc49b22e79fefbac853c809c01a",
+      "size": 19779,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyBdsStubDxe.inf",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyBdsStubDxe.inf",
+      "sha256": "2589dbef801f93852414c98e04b53786379a26cea40a16e97696a4cdc33d843f",
+      "size": 2799,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyBootModeProbe.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyBootModeProbe.h",
+      "sha256": "595ad57a3777b39248f821106baef5553385c31908699206029cd20cbbc3be94",
+      "size": 3987,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyGptIdentity.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyGptIdentity.h",
+      "sha256": "16f0a85ad80e9299358af13fee08cf05be4b216d8ffaeb5e9d5bee79e2b0d625",
+      "size": 2599,
+      "transforms": [
+        "device-gpt-guid-and-crcs-to-public-synthetic-fixture",
+        "requires-target-identity-configuration"
+      ]
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyOsMemory.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyOsMemory.h",
+      "sha256": "2b5159b91e0d48363a04f985df9acafccdd3116ed197056faba876992aab7b5c",
+      "size": 3584,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyOsRamRanges.inc",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyOsRamRanges.inc",
+      "sha256": "87ed3261b38a13e8bb1d9a2be94efb7f088d3bcfe9ae2c55e838b1338b886d97",
+      "size": 809,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyPlatformTrace.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyPlatformTrace.h",
+      "sha256": "1afd3752f949df7b4f9d45e71da4c3898994d345d635ba6826afb05b87efbc1f",
+      "size": 480,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyRadioBoard.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyRadioBoard.h",
+      "sha256": "6956a68af254ff37b57efd8aa94399da4910b24ff011c77ff59e58b327f6aa35",
+      "size": 4429,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyRadioFirmware.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyRadioFirmware.h",
+      "sha256": "29089e998bd7941f3a8e1fa11fe3ce22d9acb1e444695f9e7c0722ecc5759278",
+      "size": 12835,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyRadioProbe.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyRadioProbe.h",
+      "sha256": "bc3c1381236112e5d14dfcf3b5c4d70c8e8bf391e891391fe6af48446be04a82",
+      "size": 23072,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyRadioWrites.inc",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyRadioWrites.inc",
+      "sha256": "ce4e1bb3e0756ee731bc128eb8635ac523590206c24e8030122812921e33b8c4",
+      "size": 508,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkySmbios.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkySmbios.h",
+      "sha256": "a48f824ef0e009f24d495e253b7963018b280d107c168d46687772fc2f2aaf62",
+      "size": 4238,
+      "transforms": [
+        "private-identity-guid-to-deterministic-synthetic",
+        "private-serial-to-public-test-only",
+        "requires-target-identity-configuration"
+      ]
+    },
+    {
+      "license": "MIT",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyTouchPio.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyTouchPio.h",
+      "sha256": "3e5ba5bb755af5e88c5b02103b646623e2d75e04fcfcf4e7aa71c568dd0b0a37",
+      "size": 3227,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyTouchProbe.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyTouchProbe.h",
+      "sha256": "76ce8fdfaae712767a02836a634e98ee3688246c7f095cb791a0ba864baf26f9",
+      "size": 7988,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyUfsBlockIo.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyUfsBlockIo.h",
+      "sha256": "855e2bc1842c6c0f5f6c8791c3d5586d70beeaf212ab48cd308914dacd8bc728",
+      "size": 8719,
+      "transforms": [
+        "device-sector-crcs-to-public-synthetic-fixture",
+        "requires-target-identity-configuration"
+      ]
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyUfsBootPolicy.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyUfsBootPolicy.h",
+      "sha256": "4c65db904e27bee920e7e48e5914c48baa7303e70a84962c5b66a301bbeefc50",
+      "size": 2766,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyUfsNop.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyUfsNop.h",
+      "sha256": "8765444930fe734dfe6d4fc15de6b6ef6087a3225fba598a9dfb1773dd35edaf",
+      "size": 6607,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyUfsSnapshot.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyUfsSnapshot.h",
+      "sha256": "badd59e72b2aa8addf96fe2fb74330b24c183a293570e4d0412b64af48dff87c",
+      "size": 2849,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyWdtHandoff.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyWdtHandoff.h",
+      "sha256": "45ada1d727ec3e0d4168950c98841becd0ee6185a93992b98c64c5ba633021cf",
+      "size": 1205,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyWindowsBoot.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyWindowsBoot.h",
+      "sha256": "3c571b8ffea4e212bcfd63b01387fd8a4c659091eae1d79a09873dd5e7150625",
+      "size": 6296,
+      "transforms": [
+        "private-identity-guid-to-deterministic-synthetic",
+        "requires-target-identity-configuration"
+      ]
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyWindowsKernel2307.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/BkyWindowsKernel2307.h",
+      "sha256": "6d830295d5c3accb1ff8ead208fcf7ba790db9400675d5d14a77ac3ce8a41d01",
+      "size": 9951,
+      "transforms": []
+    },
+    {
+      "license": "MIT",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/bfgx-codec.c",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/bfgx-codec.c",
+      "sha256": "a6801bf307a4d2dd3732151f7b094000c22315e9c3ea8f676076c0b8286df7c4",
+      "size": 2483,
+      "transforms": []
+    },
+    {
+      "license": "MIT",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/bfgx-codec.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/bfgx-codec.h",
+      "sha256": "694106bd4c2f8250feaa0853985731b4de48f0e6e45c137f5caeaf0ff4258e1c",
+      "size": 1186,
+      "transforms": []
+    },
+    {
+      "license": "MIT",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/hi1105-board.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/hi1105-board.h",
+      "sha256": "a60e44b89d31cb83f9716a3d524310746a889199a24f3a1d2f03bf11caa19bb2",
+      "size": 9972,
+      "transforms": []
+    },
+    {
+      "license": "MIT",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/hufs-policy.c",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/hufs-policy.c",
+      "sha256": "82c68e923530bd56726d990ef2064daa92b79be388815f16b8a2479a6105e93e",
+      "size": 8447,
+      "transforms": []
+    },
+    {
+      "license": "MIT",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/hufs-policy.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/hufs-policy.h",
+      "sha256": "859cfb887e4e78b0adc68a558eef82967c117affa1b683908aa889bec076fab2",
+      "size": 1344,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/pcie-hi1105-firmware.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/pcie-hi1105-firmware.h",
+      "sha256": "b2f0df67d1a49d3f0bf10e46b6328d36a968d0156d84f7049ade9213c164a79a",
+      "size": 7614,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/pcie-hi1105-hcc-probe.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/pcie-hi1105-hcc-probe.h",
+      "sha256": "2cebffdd52cc93fd4195cb9f21bf98b582238315a8f5447381df25d1c39ca018",
+      "size": 8758,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/pcie-hi1105-message.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/pcie-hi1105-message.h",
+      "sha256": "46f3576a415b3c7d0dfbb35185fad415e86f7084ec28d1e8e8e3c0b9aaa272c4",
+      "size": 2456,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/pcie-hi1105-pio.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/pcie-hi1105-pio.h",
+      "sha256": "660242f83eab9950bd1f01199a7ca56a74a25f1c21113fdca148826a768dd5d5",
+      "size": 6249,
+      "transforms": []
+    },
+    {
+      "license": "MIT",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/pcie-jun-apb.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/pcie-jun-apb.h",
+      "sha256": "0a896650d155131dd7a5dd0d013cbfdb45927d6d9aa7e5620e8c0987ceeaa004",
+      "size": 3100,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/pcie-jun-dma-probe.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/pcie-jun-dma-probe.h",
+      "sha256": "624309e3ce0047df6d717af94e36faf4d9a5a0efe3ac9165c1a3c965ed250a74",
+      "size": 9002,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/pcie-jun-dma-tables.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/pcie-jun-dma-tables.h",
+      "sha256": "736078b11920772ef84460053ea6f8511781797825d129807341c3861c16e8a1",
+      "size": 2411,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/pcie-jun-fnpll.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/pcie-jun-fnpll.h",
+      "sha256": "a2cb380934adfa264b5ead30445285f9ff71029185edfd95670bca3a0c401f95",
+      "size": 5480,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/pcie-jun-kphy.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/pcie-jun-kphy.h",
+      "sha256": "07e5a6445dd90497f79e51f9ae589e0b7f099ff5dca159c7b422862eea36165f",
+      "size": 6215,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/pcie-jun-link.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/pcie-jun-link.h",
+      "sha256": "95c15341b9fb6393e0bd8ab7d0510f93c4912733e35dd343ea65c1e415ead450",
+      "size": 9161,
+      "transforms": []
+    },
+    {
+      "license": "GPL-2.0-only",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/pcie-jun-smmu-probe.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/pcie-jun-smmu-probe.h",
+      "sha256": "c1378b35b91dcefcfca6a08699535b6013b52b14e40cde8f250c817982446f10",
+      "size": 2785,
+      "transforms": []
+    },
+    {
+      "license": "MIT",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/uart-rom-loader.c",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/uart-rom-loader.c",
+      "sha256": "b4023d950dea51e3aebf2ff35c5bc5f00d44a0b44580b92d0121342511cb1dda",
+      "size": 3608,
+      "transforms": []
+    },
+    {
+      "license": "MIT",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/uart-rom-loader.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/uart-rom-loader.h",
+      "sha256": "30b95f109901d05c0a8ff325ecf3bc30f1ac147e4459ed952ea3084be5e06195",
+      "size": 1420,
+      "transforms": []
+    },
+    {
+      "license": "MIT",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/uart-v500-pio.c",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/uart-v500-pio.c",
+      "sha256": "84786baadfc30723ac1cb3d26488f82dbd9d941690615c5c34e0d9a1b5a378ff",
+      "size": 4222,
+      "transforms": []
+    },
+    {
+      "license": "MIT",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/uart-v500-pio.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyBdsStubDxe/uart-v500-pio.h",
+      "sha256": "706004081b17694e8101d7803c7fc53aa723df12e28e3afba6fbdfac668f2b62",
+      "size": 1992,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyCdcDxe/BkyButtons.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyCdcDxe/BkyButtons.h",
+      "sha256": "2c629f4ece79d973fdad45e84b5223cef3d2f54788437d94f22f3e661e3739cb",
+      "size": 2807,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyCdcDxe/BkyCdcDxe.c",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyCdcDxe/BkyCdcDxe.c",
+      "sha256": "ba8dceb1b3902c2c12a6636e33be69809565630783505b5e92658113d1a5c51a",
+      "size": 21600,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyCdcDxe/BkyCdcDxe.inf",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyCdcDxe/BkyCdcDxe.inf",
+      "sha256": "3a8d9736218135585ee0aa7f8f4b47a5d76da15bd1ff97c669751895a28806bd",
+      "size": 872,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyCdcDxe/BkyConsoleInput.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyCdcDxe/BkyConsoleInput.h",
+      "sha256": "7ab9f675d280cc777b6431a96287fa19d972f9ecd1dd3842010c05f9fb5a6b54",
+      "size": 1846,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyGopDxe/BkyGopDxe.c",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyGopDxe/BkyGopDxe.c",
+      "sha256": "44cd37f5be27c11892a38b361a028905a12744b325d4ec22056efd411d33724f",
+      "size": 13106,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyGopDxe/BkyGopDxe.inf",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyGopDxe/BkyGopDxe.inf",
+      "sha256": "a95f64ac774e54cc90e7667f308a7d656c3b3bde01277fad41db1c6665be1aeb",
+      "size": 678,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyGopDxe/Font.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyGopDxe/Font.h",
+      "sha256": "d2a3687db67b069f4e34a961e17fd28b0242986e3fa8dd8a7545cab70834fa8e",
+      "size": 3692,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyGraphicsConsoleDxe/BkyConsoleScale.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyGraphicsConsoleDxe/BkyConsoleScale.h",
+      "sha256": "be9916eda10074df8727a5b811882cbcea932286902e7cd3d7d4346a041d5f49",
+      "size": 4858,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyGraphicsConsoleDxe/ComponentName.c",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyGraphicsConsoleDxe/ComponentName.c",
+      "sha256": "d6fe258ab2108fe4139e66f8a93f4641dfa461f73ab02111fb42055faa281ba2",
+      "size": 7697,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyGraphicsConsoleDxe/GraphicsConsole.c",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyGraphicsConsoleDxe/GraphicsConsole.c",
+      "sha256": "9457c3af5865ec0bb0c6327f2ea284af436ddb2913f4ccdb1be7a835a88b96ce",
+      "size": 58939,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyGraphicsConsoleDxe/GraphicsConsole.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyGraphicsConsoleDxe/GraphicsConsole.h",
+      "sha256": "82371565a7c5c5008b130768a407412fad2a4be6082385e4ba78f9abb9ea1486",
+      "size": 22193,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyGraphicsConsoleDxe/GraphicsConsoleDxe.inf",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyGraphicsConsoleDxe/GraphicsConsoleDxe.inf",
+      "sha256": "d2896f629d5719cdaec699d4aba252b561b550af9f57a74ebbc72f12dcd392d4",
+      "size": 2096,
+      "transforms": []
+    },
+    {
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyGraphicsConsoleDxe/GraphicsConsoleDxe.uni",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyGraphicsConsoleDxe/GraphicsConsoleDxe.uni",
+      "transforms": [],
+      "license": "SEE_COMPONENT_NOTICE",
+      "size": 653,
+      "sha256": "717cb9d058e3cee260385d41f67d0ed02c006c7c3b52314ee0cfb6d80335208a"
+    },
+    {
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyGraphicsConsoleDxe/GraphicsConsoleDxeExtra.uni",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyGraphicsConsoleDxe/GraphicsConsoleDxeExtra.uni",
+      "transforms": [],
+      "license": "SEE_COMPONENT_NOTICE",
+      "size": 301,
+      "sha256": "74d23296e670b033b72e244ff24c0441fd7c142e3abdd86a751005dd78b72244"
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyGraphicsConsoleDxe/LaffStd.c",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Drivers/BkyGraphicsConsoleDxe/LaffStd.c",
+      "sha256": "2a93235bda38792c96bb501e3dd0313cdee2f19696cb40254f1eb234ddf72d06",
+      "size": 43716,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Include/BkyAcpiTables.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Include/BkyAcpiTables.h",
+      "sha256": "06246247aa67d0f30204bbb7bc0748c99345e83213f76c1e56a3727c923fc887",
+      "size": 3967,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Include/BkyBootEntry.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Include/BkyBootEntry.h",
+      "sha256": "0f708f7fb4333fe15661fe6fb98fe7560e47e29fe29de943360bae4f0c34b674",
+      "size": 1905,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Include/BkyComboTuning.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Include/BkyComboTuning.h",
+      "sha256": "0bc22cb7052f86693584034253721af847d7b4d1f15c30806e06a5bffcae71b7",
+      "size": 917,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Include/BkyDisplayHandoff.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Include/BkyDisplayHandoff.h",
+      "sha256": "955bf62da4c51d00bf41bf953b789f9212a1002fb8470ea0c1ae114d639c199b",
+      "size": 448,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Include/BkyUsbDtRegisters.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Include/BkyUsbDtRegisters.h",
+      "sha256": "d99cc4e2a114ddba94404bcd8cc9526c8261e486932bb5eb916bfeddb0f8cac5",
+      "size": 16222,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Include/Library/BkyBootLogLib.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Include/Library/BkyBootLogLib.h",
+      "sha256": "a11c42cefe52099f4c42b940ad0df3f94ecf7cb3bf52cd64085afffd2bead665",
+      "size": 638,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Include/Library/BkyCdcLib.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Include/Library/BkyCdcLib.h",
+      "sha256": "f840b94e7bf2bab170ec1af8339db1a5765dc0d812c9cc2a61bafe5b73fe837f",
+      "size": 1410,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Include/Library/BkyComboPhyLib.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Include/Library/BkyComboPhyLib.h",
+      "sha256": "eafd7cd175f28f9377d5385b14867595726837b3213be2e0adcdfe2e8496debc",
+      "size": 641,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Include/Library/BkyFfaLib.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Include/Library/BkyFfaLib.h",
+      "sha256": "6bf49a16ca20383f6049e26857980e25f567c90f0cd67812480c9d083bc88d67",
+      "size": 1306,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Include/Library/BkyLogRingLib.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Include/Library/BkyLogRingLib.h",
+      "sha256": "c76ea87a4c9c5be3e9b3c850409a715896d501f3d7963f9b83ab4528ade7a976",
+      "size": 901,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Include/Library/BkySpmiLib.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Include/Library/BkySpmiLib.h",
+      "sha256": "f44a25e97fbc943fd17851013ec286f808a170dd1bd8cd3725fc3b472bcfa0c8",
+      "size": 969,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Include/Library/BkyUfsNopTransport.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Include/Library/BkyUfsNopTransport.h",
+      "sha256": "c301e50608bc1d53b002b90bbb99a52303dae48cc8befeecf63458a1d0da91c1",
+      "size": 1401,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Include/Library/BkyUfsReadLib.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Include/Library/BkyUfsReadLib.h",
+      "sha256": "716a248884d30cc1307e59f03e7046c698843e89b0983431414ebb80262c2e08",
+      "size": 1584,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Include/Library/BkyUsb2PhyLib.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Include/Library/BkyUsb2PhyLib.h",
+      "sha256": "2ee5a71a81c12ba2e2e5e1c70a002a51e7595592db8527f747201c2abee09370",
+      "size": 645,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Include/Library/BkyUsbClockLib.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Include/Library/BkyUsbClockLib.h",
+      "sha256": "187fbda8a2c977bba11d6bf10f1476c43b09a9f05880a785b308e4d008a75fe8",
+      "size": 1181,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Include/Library/BkyUsbControlLib.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Include/Library/BkyUsbControlLib.h",
+      "sha256": "49d35b676d7003bf64d277558921f8d036d5f513d4d78e9279eb1ff34e666f09",
+      "size": 753,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Include/Library/BkyUsbRegLib.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Include/Library/BkyUsbRegLib.h",
+      "sha256": "35551d4d21ba9fd6aa16644b200406fb2221641c71085be3ff20af37ecb21540",
+      "size": 1036,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/KirinPkg.dec",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/KirinPkg.dec",
+      "sha256": "4ac30e5d926837ee4c7201581ef5b1720039a5383ad6908348aa35552842a38f",
+      "size": 2096,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/KirinPkg.dsc.inc",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/KirinPkg.dsc.inc",
+      "sha256": "1d859f9852cd3967f34421f9147f843df2ccae272ef57dc48c13e0f343530944",
+      "size": 6416,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Library/BkyBootLogLib/BkyBootLogLib.c",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Library/BkyBootLogLib/BkyBootLogLib.c",
+      "sha256": "0ee90c73f15a054e9edc21ec3e454956aa1f5697bbce5f4495756848f13febe7",
+      "size": 2565,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Library/BkyBootLogLib/BkyBootLogLib.inf",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Library/BkyBootLogLib/BkyBootLogLib.inf",
+      "sha256": "0193f0851fba81d3ac12f5d72eeb0227bd9b42aa5d50d5eec12a1564c55bce50",
+      "size": 252,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Library/BkyCdcLib/BkyCdcLib.c",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Library/BkyCdcLib/BkyCdcLib.c",
+      "sha256": "e574ad4a203c848dff5ded607f509645584daf5404991ab95e57b8dec7f5d0d5",
+      "size": 5389,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Library/BkyCdcLib/BkyCdcLib.inf",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Library/BkyCdcLib/BkyCdcLib.inf",
+      "sha256": "9f60c15fdba2d767460be4aa9b0e24b51c40120f31d50acdb040c43f5d298303",
+      "size": 299,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Library/BkyComboPhyLib/BkyComboPhyLib.c",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Library/BkyComboPhyLib/BkyComboPhyLib.c",
+      "sha256": "26d554f247974dfe0ab69a53dfcd2a23b26e14b9cf6ec26475e8f7640022bd1d",
+      "size": 1967,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Library/BkyComboPhyLib/BkyComboPhyLib.inf",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Library/BkyComboPhyLib/BkyComboPhyLib.inf",
+      "sha256": "88684a2485f794c5b7cd161b3d4e4e73646a605a3098c82a1b8e9910969177bb",
+      "size": 349,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Library/BkyFfaLib/BkyFfaLib.c",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Library/BkyFfaLib/BkyFfaLib.c",
+      "sha256": "bbe4257356a1466f24c3251cf696a64508f3b583961417ef5f42fa9445365c0b",
+      "size": 4177,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Library/BkyFfaLib/BkyFfaLib.inf",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Library/BkyFfaLib/BkyFfaLib.inf",
+      "sha256": "9cabe8406cfddf274cfbfc60c39fc414e3a0b30f02a8be572a34c4e6af698967",
+      "size": 292,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Library/BkyLogRingLib/BkyLogRingLib.c",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Library/BkyLogRingLib/BkyLogRingLib.c",
+      "sha256": "e13a534acc8929ac53bff155ccbaa4b2291c660f41992597b46cde2fff69fb14",
+      "size": 1975,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Library/BkyLogRingLib/BkyLogRingLib.inf",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Library/BkyLogRingLib/BkyLogRingLib.inf",
+      "sha256": "5afa38cfefda5ba2e764413a61008862dea1adafc9830babd79b6e781e3731c0",
+      "size": 289,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Library/BkyResetSystemLib/BkyPowerHoldRuntime.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Library/BkyResetSystemLib/BkyPowerHoldRuntime.h",
+      "sha256": "feb3ede728f36d1d9d89fc98e52e78001e774f71e53b5ec3eafa376f8b8f3d74",
+      "size": 5862,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Library/BkyResetSystemLib/BkyResetSystemLib.c",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Library/BkyResetSystemLib/BkyResetSystemLib.c",
+      "sha256": "c792e2ec9ddcdff1be372acf7a135f846c3010dae2b547f0368b84ca6c4a78f9",
+      "size": 3193,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Library/BkyResetSystemLib/BkyResetSystemLib.inf",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Library/BkyResetSystemLib/BkyResetSystemLib.inf",
+      "sha256": "fd4e5e1fcc007da9648154408dbfdaab22d6c1ddfa0171f470e547c5d5fe1c38",
+      "size": 447,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Library/BkyResetSystemLib/BkyResetSystemRuntimeLib.c",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Library/BkyResetSystemLib/BkyResetSystemRuntimeLib.c",
+      "sha256": "d6b72bb28ea170baba6a2cd41096f07a06a29e0d4a8ff3400bb1a5b9ebea736e",
+      "size": 265,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Library/BkyResetSystemLib/BkyResetSystemRuntimeLib.inf",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Library/BkyResetSystemLib/BkyResetSystemRuntimeLib.inf",
+      "sha256": "021ce8ca65e01dcce99e5f57b5b548808d0d47d3aee9891c84803c002172329f",
+      "size": 644,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Library/BkySerialPortLib/BkySerialPortLib.c",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Library/BkySerialPortLib/BkySerialPortLib.c",
+      "sha256": "4f3296caf082884539c8218cfd8d5c4c1e074081d7866c7f4cbca7375350d433",
+      "size": 5961,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Library/BkySerialPortLib/BkySerialPortLib.inf",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Library/BkySerialPortLib/BkySerialPortLib.inf",
+      "sha256": "3edfc343306d8eb2efb56fc4e7235d3582cada75d5ab6a135e61dd2303156b93",
+      "size": 688,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Library/BkySpmiLib/BkySpmiLib.c",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Library/BkySpmiLib/BkySpmiLib.c",
+      "sha256": "f830064bea5d68f8d70c3f7c9f09ba23db8b7da032d07bdae2b93c607c49e4f0",
+      "size": 2563,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Library/BkySpmiLib/BkySpmiLib.inf",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Library/BkySpmiLib/BkySpmiLib.inf",
+      "sha256": "ae0411870ac725815e5939038b30f48b2f077ec40bb3048453aa6b928356536f",
+      "size": 313,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Library/BkyUfsReadLib/BkyUfsNopTransport.c",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Library/BkyUfsReadLib/BkyUfsNopTransport.c",
+      "sha256": "afa7d7837d9b3d6c07035b73e9e5361e002f1f06203f3fdd1fb77d2b44e1e674",
+      "size": 5280,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Library/BkyUfsReadLib/BkyUfsReadLib.c",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Library/BkyUfsReadLib/BkyUfsReadLib.c",
+      "sha256": "c16a5459d8c57f637279668950a6053efb4ee4f9a319f84ed6d1302164dd4ff2",
+      "size": 6116,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Library/BkyUfsReadLib/BkyUfsReadLib.inf",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Library/BkyUfsReadLib/BkyUfsReadLib.inf",
+      "sha256": "3ebbb7af704e5332b60879d23abbee04d8e5b540b90f3fd20ed8c40d9173555f",
+      "size": 331,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Library/BkyUsb2PhyLib/BkyUsb2PhyLib.c",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Library/BkyUsb2PhyLib/BkyUsb2PhyLib.c",
+      "sha256": "c307b052ba114e9b6f0c68d8245b7c29cb5bc664934c808589da219aa9f4668c",
+      "size": 1886,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Library/BkyUsb2PhyLib/BkyUsb2PhyLib.inf",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Library/BkyUsb2PhyLib/BkyUsb2PhyLib.inf",
+      "sha256": "b4b337a85d4f6f5a51ae7e3d2d032d0c96dc4b04fa59ac67998a727fee055fd4",
+      "size": 324,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Library/BkyUsbClockLib/BkyUsbClockLib.c",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Library/BkyUsbClockLib/BkyUsbClockLib.c",
+      "sha256": "76d30a01193f99fad1389ef0d72e2d2b5a5cfb489b3645dcd3bd1e33a878b339",
+      "size": 3434,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Library/BkyUsbClockLib/BkyUsbClockLib.inf",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Library/BkyUsbClockLib/BkyUsbClockLib.inf",
+      "sha256": "231603f544a2f1f75204f5f7772edbc6e5e94eae6fbab6fc8f7b4a45e2ab054b",
+      "size": 323,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Library/BkyUsbControlLib/BkyUsbControlLib.c",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Library/BkyUsbControlLib/BkyUsbControlLib.c",
+      "sha256": "f9c0f37dc658a3f14432fbfc664b0fe5073374a1f917455c573c151799fcea72",
+      "size": 5394,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Library/BkyUsbControlLib/BkyUsbControlLib.inf",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Library/BkyUsbControlLib/BkyUsbControlLib.inf",
+      "sha256": "ed58b0e9e1e1a9e5bffd16e650ab61b8f88bbd54e497799ffdca9ba543472a5d",
+      "size": 313,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Library/BkyUsbRegLib/BkyUsbRegLib.c",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Library/BkyUsbRegLib/BkyUsbRegLib.c",
+      "sha256": "5b63950968aaa8142c4468212e17f7efc6a1755a49852c869942cab439720b76",
+      "size": 3741,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Library/BkyUsbRegLib/BkyUsbRegLib.inf",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Library/BkyUsbRegLib/BkyUsbRegLib.inf",
+      "sha256": "7a84b9bc730b9888d3eece0fae8d86c2f040346168f39f6afd4e3fe44b81f56a",
+      "size": 319,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Library/PlatformSecLib/AArch64/PlatformHelper.S",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Library/PlatformSecLib/AArch64/PlatformHelper.S",
+      "sha256": "8366ec2637987adc6954445fb1803d7810e190d61f6a116290d35ef4c58039ea",
+      "size": 411,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Library/PlatformSecLib/BkyDisplayDirectFormat.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Library/PlatformSecLib/BkyDisplayDirectFormat.h",
+      "sha256": "65b7ce42490a1d6f7bed782c94d8765d9f7cf27a367de9226cec85b9abcdee96",
+      "size": 7006,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Library/PlatformSecLib/BkyDisplaySceneState.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Library/PlatformSecLib/BkyDisplaySceneState.h",
+      "sha256": "568cf85d81ec0ccd7b78ee9a69bdcc9c513bea616d685e9de733125b888d77ce",
+      "size": 2320,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Library/PlatformSecLib/BkyDisplaySnapshot.h",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Library/PlatformSecLib/BkyDisplaySnapshot.h",
+      "sha256": "7d14d6f775a3254e44c1f69c89013b00c29111fe2888328278123b6bc6db9005",
+      "size": 3441,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Library/PlatformSecLib/PlatformSecLib.c",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Library/PlatformSecLib/PlatformSecLib.c",
+      "sha256": "f6c62a99f309d8549cb3274b4d323d61f8a568fae45f90e1efc41fa9120f94c1",
+      "size": 5301,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Library/PlatformSecLib/PlatformSecLib.inf",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Library/PlatformSecLib/PlatformSecLib.inf",
+      "sha256": "974173f8c6ba48ae53bdc8d80c42d0c5418f2ab253fff8a3fbbc95805c3c2f5b",
+      "size": 1173,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Library/PlatformUsbfnLib/PlatformUsbfnLib.c",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Library/PlatformUsbfnLib/PlatformUsbfnLib.c",
+      "sha256": "da57f8de8fad0c4440e48803c7ca9ca527791dfe9786b5b40948e119c99caeb1",
+      "size": 11157,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Library/PlatformUsbfnLib/PlatformUsbfnLib.inf",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/Library/PlatformUsbfnLib/PlatformUsbfnLib.inf",
+      "sha256": "4f07204cfc79a9e557f811e5b461035cd52a93dc0c533bf75fd1a35bc8ec8966",
+      "size": 1151,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/LoggingSmoke.dsc",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/LoggingSmoke.dsc",
+      "sha256": "1a0241fd4a5f704b7dfbc140a56c8497f8dbc350b12c35e0ec0144087e23b6f2",
+      "size": 2788,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/README.md",
+      "path": "uefi/overlay/Silicon/Huawei/KirinPkg/README.md",
+      "sha256": "10dcee01dbfbb5464917d5106c6e014ffff20f1aeb432b176e90cbc34bc8ed14",
+      "size": 2842,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "sources/Mu-Silicium-git/Silicon/Samsung/S5E9830Pkg/Library/PlatformUsbfnLib/BoardInit.c",
+      "path": "uefi/overlay/Silicon/Samsung/S5E9830Pkg/Library/PlatformUsbfnLib/BoardInit.c",
+      "sha256": "d8389b79b5c6a5ea97edac57512989a7ae424826e45ba64905220a3b2139110e",
+      "size": 8717,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "sources/Mu-Silicium-git/Silicon/Samsung/SamsungPkg/Drivers/UsbfnDwc3Dxe/Dwc3Core.c",
+      "path": "uefi/overlay/Silicon/Samsung/SamsungPkg/Drivers/UsbfnDwc3Dxe/Dwc3Core.c",
+      "sha256": "e6d84800c4c57ef8798e2f50faba5874ac809251f5707c550923b87e4104eabc",
+      "size": 14032,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "sources/Mu-Silicium-git/Silicon/Samsung/SamsungPkg/Drivers/UsbfnDwc3Dxe/Dwc3Endpoint.c",
+      "path": "uefi/overlay/Silicon/Samsung/SamsungPkg/Drivers/UsbfnDwc3Dxe/Dwc3Endpoint.c",
+      "sha256": "ae9d12b3a8f07f4bf82f1a4f800a7c2dc3e12c71848b04e834c791f0eebc5f9e",
+      "size": 27281,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "sources/Mu-Silicium-git/Silicon/Samsung/SamsungPkg/Drivers/UsbfnDwc3Dxe/UsbfnDwc3Dxe.c",
+      "path": "uefi/overlay/Silicon/Samsung/SamsungPkg/Drivers/UsbfnDwc3Dxe/UsbfnDwc3Dxe.c",
+      "sha256": "0e0baf20489570bdb1b658f6d70d61a7d74e4dce550f5809b5d9c63d8e2c5d86",
+      "size": 27793,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "sources/Mu-Silicium-git/Silicon/Samsung/SamsungPkg/Drivers/UsbfnDwc3Dxe/UsbfnDwc3Dxe.h",
+      "path": "uefi/overlay/Silicon/Samsung/SamsungPkg/Drivers/UsbfnDwc3Dxe/UsbfnDwc3Dxe.h",
+      "sha256": "18b6ddfa96055491b51642c9cc39dd75aed2f10fae32e3921c9d7f90312ff43c",
+      "size": 5470,
+      "transforms": []
+    },
+    {
+      "license": "UNREVIEWED_SOURCE_LICENSE",
+      "origin": "sources/Mu-Silicium-git/Silicon/Samsung/SamsungPkg/Include/Library/PlatformUsbfnLib.h",
+      "path": "uefi/overlay/Silicon/Samsung/SamsungPkg/Include/Library/PlatformUsbfnLib.h",
+      "sha256": "ba26f0dcc52c031b328869d592986a8010e846ddb4d6fab4025f4bfdb9070bc2",
+      "size": 4160,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Silicium/SiliciumPkg/Sec/AArch64/ArchSec.c",
+      "path": "uefi/overlay/Silicon/Silicium/SiliciumPkg/Sec/AArch64/ArchSec.c",
+      "sha256": "f14b531c28509bc9a30b9778d170cf48e9fc9ed9e1e0b84bfd914a7b3600006d",
+      "size": 1463,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Silicium/SiliciumPkg/Sec/AArch64/Exception.S",
+      "path": "uefi/overlay/Silicon/Silicium/SiliciumPkg/Sec/AArch64/Exception.S",
+      "sha256": "122b75d9f947951673a47367b5b527ee85323a17442d9ec3d864bf78f3823d38",
+      "size": 5672,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Silicium/SiliciumPkg/Sec/Sec.c",
+      "path": "uefi/overlay/Silicon/Silicium/SiliciumPkg/Sec/Sec.c",
+      "sha256": "f584e96fd1ce116db9bbc5d530db591fe07922dd40958caa49d909ed734b8294",
+      "size": 6033,
+      "transforms": []
+    },
+    {
+      "license": "BSD-2-Clause-Patent",
+      "origin": "sources/Mu-Silicium-git/Silicon/Silicium/SiliciumPkg/Sec/Sec.h",
+      "path": "uefi/overlay/Silicon/Silicium/SiliciumPkg/Sec/Sec.h",
+      "sha256": "4b536432c55c4f69a62bbe7277c678236163af271709e68b12bdeeac5a74cfae",
+      "size": 561,
+      "transforms": []
+    }
+  ],
+  "upstream": {
+    "repository": "https://github.com/Project-Silicium/Mu-Silicium.git",
+    "commit": "8471e47f5248ebbffc2e6196b683204163efe155",
+    "submodules": [
+      {
+        "path": "Binaries",
+        "url": "https://github.com/Project-Silicium/Device-Binaries.git",
+        "pinned_commit": "9f4dbfd7d61acdae69fd5bb48720ce7e53711e25",
+        "initialized": false,
+        "bulk_export": false
+      },
+      {
+        "path": "Common/Mu",
+        "url": "https://github.com/microsoft/mu_plus.git",
+        "pinned_commit": "566cf5c8c2c8adf8e1a337ced1d147bc6246856f",
+        "initialized": true,
+        "bulk_export": false
+      },
+      {
+        "path": "Common/Mu_OEM_Sample",
+        "url": "https://github.com/microsoft/mu_oem_sample.git",
+        "pinned_commit": "9292f9254adb94c5e5bb09a370b9662fcd66a953",
+        "initialized": true,
+        "bulk_export": false
+      },
+      {
+        "path": "Mu_Basecore",
+        "url": "https://github.com/microsoft/mu_basecore.git",
+        "pinned_commit": "64f478939955e45faa632c160ae2a75a5ff7ef7f",
+        "initialized": true,
+        "bulk_export": false
+      },
+      {
+        "path": "Silicium-ACPI",
+        "url": "https://github.com/Project-Silicium/Silicium-ACPI.git",
+        "pinned_commit": "f50bc115dccdea12e44efb550fd783d1daafc739",
+        "initialized": false,
+        "bulk_export": false
+      },
+      {
+        "path": "Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl",
+        "url": "https://github.com/openssl/openssl.git",
+        "pinned_commit": "67b5686b4419b4cb8caa502711c41815f5279751",
+        "initialized": false,
+        "bulk_export": false
+      }
+    ],
+    "patch_application": "apply patches/mu-silicium-bky.patch to the exact commit, then copy uefi/overlay/Platforms/Huawei and uefi/overlay/Silicon/Huawei. Existing tracked paths in overlay are the same sanitized snapshots represented by the patch; do not independently merge a second divergent copy."
+  },
+  "scope": "Drivers, UEFI/ACPI, patches, profiles and documentation; tests/tools omitted",
+  "upload_source_archive_sha256": "44d4108481d7234aa5bea2ce0f88e0d12023f40d117de528cbfc0cd4e510d40c"
+}

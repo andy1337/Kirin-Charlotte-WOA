@@ -1,0 +1,27 @@
+# Keep generated/private material outside the source repository.
+/build/
+/dist/
+/out/
+/artifacts/
+/backups/
+/tests/
+/tools/
+**/__pycache__/
+*.pyc
+*.obj
+*.o
+*.sys
+*.cat
+*.efi
+*.dll
+*.exe
+*.bin
+*.img
+*.iso
+*.wim
+*.esd
+*.pfx
+*.p12
+*.pem
+*.key
+*.log

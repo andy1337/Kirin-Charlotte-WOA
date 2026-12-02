@@ -1,0 +1,15 @@
+[Defines]
+  INF_VERSION = 0x00010005
+  BASE_NAME = BkyUfsReadLib
+  FILE_GUID = 00C81332-00C6-4CFA-A553-75350BA56140
+  MODULE_TYPE = BASE
+  VERSION_STRING = 1.0
+  LIBRARY_CLASS = BkyUfsReadLib
+[Sources]
+  BkyUfsReadLib.c
+  BkyUfsNopTransport.c
+[Packages]
+  MdePkg/MdePkg.dec
+  KirinPkg/KirinPkg.dec
+[LibraryClasses]
+  BaseMemoryLib

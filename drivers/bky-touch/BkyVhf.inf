@@ -1,0 +1,31 @@
+; SPDX-License-Identifier: MIT
+; Development binding for our own VHF child. Uses the existing Microsoft
+; signed miniport, without replacing or modifying its binary or inbox INFs.
+[Version]
+Signature="$WINDOWS NT$"
+Class=HIDClass
+ClassGuid={745A17A0-74D3-11D0-B6FE-00A0C90F57DA}
+Provider=%Provider%
+DriverVer=11/09/2026,0.0.1.0
+CatalogFile=BkyTouch.cat
+PnpLockdown=1
+[Manufacturer]
+%Provider%=Models,NTarm64
+[Models.NTarm64]
+%Description%=Install,BKY\NB1_TOUCH_VHF
+[Install.NT]
+[Install.NT.HW]
+AddReg=Hardware
+[Hardware]
+HKR,,DeviceResetNotificationEnabled,0x00010001,1
+[Install.NT.Services]
+AddService=mshidkmdf,0x00000002,HidService
+[HidService]
+DisplayName=%Description%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%12%\mshidkmdf.sys
+[Strings]
+Provider="BKY WOA Development"
+Description="BKY touch VHF HID miniport binding"

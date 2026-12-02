@@ -1,0 +1,17 @@
+[Defines]
+  INF_VERSION = 0x00010005
+  BASE_NAME = BkyComboPhyLib
+  FILE_GUID = d749b1d6-67e7-4b2c-b311-a2e03aa805df
+  MODULE_TYPE = BASE
+  VERSION_STRING = 1.0
+  LIBRARY_CLASS = BkyComboPhyLib
+[Sources]
+  BkyComboPhyLib.c
+[Packages]
+  MdePkg/MdePkg.dec
+  KirinPkg/KirinPkg.dec
+[LibraryClasses]
+  DebugLib
+  TimerLib
+  BkyUsbClockLib
+  BkyUsbRegLib

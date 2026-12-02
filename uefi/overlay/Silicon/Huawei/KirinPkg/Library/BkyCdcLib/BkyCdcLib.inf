@@ -1,0 +1,17 @@
+[Defines]
+  INF_VERSION = 0x00010005
+  BASE_NAME = BkyCdcLib
+  FILE_GUID = 036ab442-f42d-4c45-ab9a-f53a8ab5dfef
+  MODULE_TYPE = BASE
+  VERSION_STRING = 1.0
+  LIBRARY_CLASS = BkyCdcLib
+
+[Sources]
+  BkyCdcLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  KirinPkg/KirinPkg.dec
+
+[LibraryClasses]
+  BkyLogRingLib

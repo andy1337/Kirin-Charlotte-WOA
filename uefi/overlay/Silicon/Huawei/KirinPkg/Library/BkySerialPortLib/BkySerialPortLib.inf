@@ -1,0 +1,27 @@
+[Defines]
+  INF_VERSION = 0x00010005
+  BASE_NAME = BkySerialPortLib
+  FILE_GUID = 1d1938e1-43cd-47b8-a7ab-770d70d9349e
+  MODULE_TYPE = BASE
+  VERSION_STRING = 1.0
+  LIBRARY_CLASS = SerialPortLib
+[Sources]
+  BkySerialPortLib.c
+[Packages]
+  MdePkg/MdePkg.dec
+  ArmPkg/ArmPkg.dec
+  KirinPkg/KirinPkg.dec
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  BkyLogRingLib
+  BkyBootLogLib
+  CacheMaintenanceLib
+  PcdLib
+[FixedPcd]
+  gKirinPkgTokenSpaceGuid.PcdBkyBootLogBase
+  gKirinPkgTokenSpaceGuid.PcdBkyBootLogSize
+  gKirinPkgTokenSpaceGuid.PcdBkyLogBase
+  gKirinPkgTokenSpaceGuid.PcdBkyLogSize
+  gKirinPkgTokenSpaceGuid.PcdBkyRamoopsConsoleBase
+  gKirinPkgTokenSpaceGuid.PcdBkyRamoopsConsoleSize

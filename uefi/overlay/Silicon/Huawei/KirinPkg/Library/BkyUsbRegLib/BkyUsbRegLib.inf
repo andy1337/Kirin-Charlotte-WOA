@@ -1,0 +1,16 @@
+[Defines]
+  INF_VERSION = 0x00010005
+  BASE_NAME = BkyUsbRegLib
+  FILE_GUID = 94ff735e-9b98-4b6d-8cbf-aec6fe57ddcb
+  MODULE_TYPE = BASE
+  VERSION_STRING = 1.0
+  LIBRARY_CLASS = BkyUsbRegLib
+[Sources]
+  BkyUsbRegLib.c
+[Packages]
+  MdePkg/MdePkg.dec
+  KirinPkg/KirinPkg.dec
+[LibraryClasses]
+  DebugLib
+  TimerLib
+  IoLib

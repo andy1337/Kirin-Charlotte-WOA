@@ -1,0 +1,46 @@
+##
+#  Kirin T90 SEC platform library: initializes the early log ring exactly
+#  once and logs the raw bootloader handoff captured by the BootShim.
+#
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = BkyPlatformSecLib
+  FILE_GUID                      = 0f3a9d92-8a44-4b0e-9c31-5b2f6a1d7c58
+  MODULE_TYPE                    = SEC
+  VERSION_STRING                 = 0.1
+  LIBRARY_CLASS                  = PlatformSecLib
+
+[Sources]
+  PlatformSecLib.c
+  BkyDisplaySnapshot.h
+
+[Sources.AArch64]
+  AArch64/PlatformHelper.S
+
+[Packages]
+  ArmPkg/ArmPkg.dec
+  MdePkg/MdePkg.dec
+  SiliciumPkg/SiliciumPkg.dec
+  KirinPkg/KirinPkg.dec
+
+[LibraryClasses]
+  CacheMaintenanceLib
+  BaseLib
+  IoLib
+  BaseMemoryLib
+  BkyLogRingLib
+  PcdLib
+  PrintLib
+  SerialPortLib
+
+[FixedPcd]
+  gKirinPkgTokenSpaceGuid.PcdBkyBootLogBase
+  gKirinPkgTokenSpaceGuid.PcdBkyBootLogSize
+  gKirinPkgTokenSpaceGuid.PcdBkyRamoopsConsoleBase
+  gKirinPkgTokenSpaceGuid.PcdBkyRamoopsConsoleSize
+  gKirinPkgTokenSpaceGuid.PcdBkyLogBase
+  gKirinPkgTokenSpaceGuid.PcdBkyLogSize
+  gKirinPkgTokenSpaceGuid.PcdBkyEntryEvidenceBase

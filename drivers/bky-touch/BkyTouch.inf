@@ -1,0 +1,43 @@
+; Experimental multi-contact BKY board transport, development test only.
+[Version]
+Signature="$WINDOWS NT$"
+Class=HIDClass
+ClassGuid={745A17A0-74D3-11D0-B6FE-00A0C90F57DA}
+Provider=%Provider%
+DriverVer=11/11/2026,0.0.2.5
+CatalogFile=BkyTouch.cat
+PnpLockdown=1
+[Manufacturer]
+%Provider%=Models,NTarm64
+[Models.NTarm64]
+%Description%=Install,ACPI\BKY0002
+[DestinationDirs]
+CopyDriver=12
+[SourceDisksNames]
+1=%Disk%,,,
+[SourceDisksFiles]
+BkyTouch.sys=1
+[Install.NT]
+CopyFiles=CopyDriver
+[CopyDriver]
+BkyTouch.sys
+[Install.NT.HW]
+AddReg=Filters
+[Filters]
+HKR,,LowerFilters,0x00010000,"vhf"
+[Install.NT.Services]
+AddService=BkyTouch,0x00000002,Service
+[Service]
+DisplayName=%Description%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%12%\BkyTouch.sys
+[Install.NT.Wdf]
+KmdfService=BkyTouch,WdfSection
+[WdfSection]
+KmdfLibraryVersion=1.33
+[Strings]
+Provider="BKY WOA Development"
+Description="BKY NB1 experimental multi-contact touch"
+Disk="BKY touch development package"
