@@ -1,0 +1,433 @@
+{
+  "scope": "Public source export; paths are project-relative, not filesystem paths",
+  "exclusions": [
+    {
+      "path": "artifacts/public-release-20261202/docs-stage/.gitattributes",
+      "reason": "not-in-source-extension-allowlist"
+    },
+    {
+      "path": "artifacts/public-release-20261202/docs-stage/.gitignore",
+      "reason": "not-in-source-extension-allowlist"
+    },
+    {
+      "path": "drivers/bky-audio/README.md",
+      "reason": "superseded-by-explicit-overlay"
+    },
+    {
+      "path": "drivers/bky-audio/smartpa-tables.c",
+      "reason": "explicit-extra-exclude"
+    },
+    {
+      "path": "drivers/bky-connectivity/hi1105-bky-cold-init.h",
+      "reason": "explicit-extra-exclude"
+    },
+    {
+      "path": "drivers/bky-connectivity/hi1105-bky-customization.h",
+      "reason": "explicit-extra-exclude"
+    },
+    {
+      "path": "drivers/bky-display/DERIVATIVE-MANIFEST.json",
+      "reason": "not-in-source-extension-allowlist"
+    },
+    {
+      "path": "drivers/bky-display/KMDOD/Sample/SampleDisplay.vcxproj.Filters",
+      "reason": "not-in-source-extension-allowlist"
+    },
+    {
+      "path": "drivers/bky-display/UPSTREAM-MANIFEST.json",
+      "reason": "not-in-source-extension-allowlist"
+    },
+    {
+      "path": "drivers/bky-display/build-final-review/bdd.log",
+      "reason": "not-in-source-extension-allowlist"
+    },
+    {
+      "path": "drivers/bky-display/build-final-review/bdd.obj",
+      "reason": "sensitive-or-binary-extension"
+    },
+    {
+      "path": "drivers/bky-display/build-final-review/bdd_ddi.log",
+      "reason": "not-in-source-extension-allowlist"
+    },
+    {
+      "path": "drivers/bky-display/build-final-review/bdd_ddi.obj",
+      "reason": "sensitive-or-binary-extension"
+    },
+    {
+      "path": "drivers/bky-display/build-final-review/bdd_dmm.log",
+      "reason": "not-in-source-extension-allowlist"
+    },
+    {
+      "path": "drivers/bky-display/build-final-review/bdd_dmm.obj",
+      "reason": "sensitive-or-binary-extension"
+    },
+    {
+      "path": "drivers/bky-display/build-final-review/bdd_util.log",
+      "reason": "not-in-source-extension-allowlist"
+    },
+    {
+      "path": "drivers/bky-display/build-final-review/bdd_util.obj",
+      "reason": "sensitive-or-binary-extension"
+    },
+    {
+      "path": "drivers/bky-display/build-final-review/bky-display.sys",
+      "reason": "sensitive-or-binary-extension"
+    },
+    {
+      "path": "drivers/bky-display/build-final-review/bltfuncs.log",
+      "reason": "not-in-source-extension-allowlist"
+    },
+    {
+      "path": "drivers/bky-display/build-final-review/bltfuncs.obj",
+      "reason": "sensitive-or-binary-extension"
+    },
+    {
+      "path": "drivers/bky-display/build-final-review/blthw.log",
+      "reason": "not-in-source-extension-allowlist"
+    },
+    {
+      "path": "drivers/bky-display/build-final-review/blthw.obj",
+      "reason": "sensitive-or-binary-extension"
+    },
+    {
+      "path": "drivers/bky-display/build-final-review/case-overlay.json",
+      "reason": "not-in-source-extension-allowlist"
+    },
+    {
+      "path": "drivers/bky-display/build-final-review/commands.json",
+      "reason": "not-in-source-extension-allowlist"
+    },
+    {
+      "path": "drivers/bky-display/build-final-review/headers.txt",
+      "reason": "absolute-host-path"
+    },
+    {
+      "path": "drivers/bky-display/build-final-review/link.log",
+      "reason": "not-in-source-extension-allowlist"
+    },
+    {
+      "path": "drivers/bky-display/build-final-review/link.map",
+      "reason": "not-in-source-extension-allowlist"
+    },
+    {
+      "path": "drivers/bky-display/build-final-review/manifest.json",
+      "reason": "not-in-source-extension-allowlist"
+    },
+    {
+      "path": "drivers/bky-display/build-final-review/memory.log",
+      "reason": "not-in-source-extension-allowlist"
+    },
+    {
+      "path": "drivers/bky-display/build-final-review/memory.obj",
+      "reason": "sensitive-or-binary-extension"
+    },
+    {
+      "path": "drivers/bky-display/tests/arm64-color-probe.obj",
+      "reason": "sensitive-or-binary-extension"
+    },
+    {
+      "path": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/BootShim/Makefile",
+      "reason": "not-in-source-extension-allowlist"
+    },
+    {
+      "path": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyGraphicsConsoleDxe/GraphicsConsoleDxe.uni",
+      "reason": "not-in-source-extension-allowlist"
+    },
+    {
+      "path": "sources/Mu-Silicium-git/Silicon/Huawei/KirinPkg/Drivers/BkyGraphicsConsoleDxe/GraphicsConsoleDxeExtra.uni",
+      "reason": "not-in-source-extension-allowlist"
+    },
+    {
+      "path": "tests/entry/image.ld",
+      "reason": "not-in-source-extension-allowlist"
+    },
+    {
+      "path": "tests/test_bky_kernel3231_compat.py",
+      "reason": "absolute-host-path"
+    },
+    {
+      "path": "tests/test_bky_touch_continuity_capture.py",
+      "reason": "absolute-host-path"
+    },
+    {
+      "path": "tools/analyze-bky-touch-raw.py",
+      "reason": "absolute-host-path"
+    },
+    {
+      "path": "tools/bky-kd-2cpu-reserved-code-diag.commands",
+      "reason": "not-in-source-extension-allowlist"
+    },
+    {
+      "path": "tools/bky-kd-bydj-28000.commands",
+      "reason": "not-in-source-extension-allowlist"
+    },
+    {
+      "path": "tools/bky-kd-bydj-radio.commands",
+      "reason": "not-in-source-extension-allowlist"
+    },
+    {
+      "path": "tools/bky-kd-cpu-irql.commands",
+      "reason": "not-in-source-extension-allowlist"
+    },
+    {
+      "path": "tools/bky-kd-first-user-context.commands",
+      "reason": "not-in-source-extension-allowlist"
+    },
+    {
+      "path": "tools/bky-kd-fullcpu-display-test.commands",
+      "reason": "not-in-source-extension-allowlist"
+    },
+    {
+      "path": "tools/bky-kd-fullcpu-psci-stop.commands",
+      "reason": "not-in-source-extension-allowlist"
+    },
+    {
+      "path": "tools/bky-kd-graphics-init.commands",
+      "reason": "not-in-source-extension-allowlist"
+    },
+    {
+      "path": "tools/bky-kd-mpam-auto-bypass.commands",
+      "reason": "not-in-source-extension-allowlist"
+    },
+    {
+      "path": "tools/bky-kd-mpam-isolate.commands",
+      "reason": "not-in-source-extension-allowlist"
+    },
+    {
+      "path": "tools/bky-kd-multicore-reserved-code-diag.commands",
+      "reason": "not-in-source-extension-allowlist"
+    },
+    {
+      "path": "tools/bky-kd-native-color-v53-shutdown.commands",
+      "reason": "not-in-source-extension-allowlist"
+    },
+    {
+      "path": "tools/bky-kd-native-color-v53.commands",
+      "reason": "not-in-source-extension-allowlist"
+    },
+    {
+      "path": "tools/bky-kd-native-hpd-fallback.commands",
+      "reason": "not-in-source-extension-allowlist"
+    },
+    {
+      "path": "tools/bky-kd-touch-diag.commands",
+      "reason": "not-in-source-extension-allowlist"
+    },
+    {
+      "path": "tools/check-bky-ufs-performance.sh",
+      "reason": "absolute-host-path"
+    },
+    {
+      "path": "tools/check-ufs-gpt-identity.sh",
+      "reason": "absolute-host-path"
+    },
+    {
+      "path": "tools/collect-bky-tee-environment.ps1",
+      "reason": "not-in-source-extension-allowlist"
+    },
+    {
+      "path": "tools/create-bky-touch-test-cert.py",
+      "reason": "explicit-extra-exclude"
+    },
+    {
+      "path": "tools/extract-bky-stock-platform.py",
+      "reason": "absolute-host-path"
+    },
+    {
+      "path": "tools/make-public-source-release.py",
+      "reason": "absolute-host-path"
+    },
+    {
+      "path": "tools/migrate-bky-wim-workspace.py",
+      "reason": "absolute-host-path"
+    },
+    {
+      "path": "tools/package-bky-audio-local-test.py",
+      "reason": "explicit-extra-exclude"
+    },
+    {
+      "path": "tools/package-bky-audio-manual-driver.py",
+      "reason": "explicit-extra-exclude"
+    },
+    {
+      "path": "tools/package-bky-audio-signing-kit.py",
+      "reason": "explicit-extra-exclude"
+    },
+    {
+      "path": "tools/package-bky-powerbus-boot.py",
+      "reason": "absolute-host-path"
+    },
+    {
+      "path": "tools/prepare-bky-kernel-compat.py",
+      "reason": "absolute-host-path"
+    },
+    {
+      "path": "tools/prepare-bky-pro2307-kd.py",
+      "reason": "absolute-host-path"
+    },
+    {
+      "path": "tools/prepare-direct-system-r1-hostonly.py",
+      "reason": "absolute-host-path"
+    },
+    {
+      "path": "tools/run-bky-own-wifi-lab.py",
+      "reason": "explicit-extra-exclude"
+    },
+    {
+      "path": "tools/write-bky-direct-ntfs.py",
+      "reason": "local-destructive-deployment-or-private-workflow-not-public-entry"
+    },
+    {
+      "path": "tools/commit-bky-userdata-gpt.py",
+      "reason": "local-destructive-deployment-or-private-workflow-not-public-entry"
+    },
+    {
+      "path": "tools/write-bky-reinstall.py",
+      "reason": "local-destructive-deployment-or-private-workflow-not-public-entry"
+    },
+    {
+      "path": "tools/write-bky-winpe-super.py",
+      "reason": "local-destructive-deployment-or-private-workflow-not-public-entry"
+    },
+    {
+      "path": "tools/flash-bky.sh",
+      "reason": "local-destructive-deployment-or-private-workflow-not-public-entry"
+    },
+    {
+      "path": "tools/iterate-boot.sh",
+      "reason": "local-destructive-deployment-or-private-workflow-not-public-entry"
+    },
+    {
+      "path": "tools/prepare-direct-system-r1-hostonly.py",
+      "reason": "local-destructive-deployment-or-private-workflow-not-public-entry"
+    },
+    {
+      "path": "tools/migrate-bky-wim-workspace.py",
+      "reason": "local-destructive-deployment-or-private-workflow-not-public-entry"
+    },
+    {
+      "path": "tools/backup-bky-super.py",
+      "reason": "local-destructive-deployment-or-private-workflow-not-public-entry"
+    },
+    {
+      "path": "tools/select-bky-winpe-service.py",
+      "reason": "local-destructive-deployment-or-private-workflow-not-public-entry"
+    },
+    {
+      "path": "tools/restore-bky-winpe-bcd.py",
+      "reason": "local-destructive-deployment-or-private-workflow-not-public-entry"
+    },
+    {
+      "path": "tools/prepare-bky-wifi-media.py",
+      "reason": "legacy-credential-coupled-PE-signing-workflow-or-fixture-excluded"
+    },
+    {
+      "path": "tools/prepare-bky-audio-service-pe.py",
+      "reason": "legacy-credential-coupled-PE-signing-workflow-or-fixture-excluded"
+    },
+    {
+      "path": "tools/prepare-bky-direct-service-pe.py",
+      "reason": "legacy-credential-coupled-PE-signing-workflow-or-fixture-excluded"
+    },
+    {
+      "path": "tools/prepare-bky-touch-media.py",
+      "reason": "legacy-credential-coupled-PE-signing-workflow-or-fixture-excluded"
+    },
+    {
+      "path": "tools/prepare-bky-powerbus-service-pe.py",
+      "reason": "legacy-credential-coupled-PE-signing-workflow-or-fixture-excluded"
+    },
+    {
+      "path": "tools/prepare-bky-touch-service-pe.py",
+      "reason": "legacy-credential-coupled-PE-signing-workflow-or-fixture-excluded"
+    },
+    {
+      "path": "tools/prepare-bky-bluetooth-media.py",
+      "reason": "legacy-credential-coupled-PE-signing-workflow-or-fixture-excluded"
+    },
+    {
+      "path": "tools/prepare-bky-ufs-media.py",
+      "reason": "legacy-credential-coupled-PE-signing-workflow-or-fixture-excluded"
+    },
+    {
+      "path": "tools/prepare-bky-battery-service-pe.py",
+      "reason": "legacy-credential-coupled-PE-signing-workflow-or-fixture-excluded"
+    },
+    {
+      "path": "tests/test_bky_reinstall_pe.py",
+      "reason": "legacy-credential-coupled-PE-signing-workflow-or-fixture-excluded"
+    },
+    {
+      "path": "tests/test_bky_reinstall_finalize.py",
+      "reason": "legacy-credential-coupled-PE-signing-workflow-or-fixture-excluded"
+    },
+    {
+      "path": "tools/windows/bky-touch-update.c",
+      "reason": "nested-tool-private-workflow-not-exported"
+    },
+    {
+      "path": "tools/windows/bky-pe-launcher.c",
+      "reason": "nested-tool-private-workflow-not-exported"
+    },
+    {
+      "path": "tools/ntoseye-commands/bky_platform_bus006_cache.py",
+      "reason": "nested-tool-private-workflow-not-exported"
+    },
+    {
+      "path": "tools/ntoseye-commands/bky_platform_bus007_cache.py",
+      "reason": "nested-tool-private-workflow-not-exported"
+    },
+    {
+      "path": "tools/ntoseye-commands/bky_platform_bus003_check.py",
+      "reason": "nested-tool-private-workflow-not-exported"
+    },
+    {
+      "path": "tools/ntoseye-commands/bky_platform_bus_check.py",
+      "reason": "nested-tool-private-workflow-not-exported"
+    },
+    {
+      "path": "tools/ntoseye-commands/bky_platform_bus005_check.py",
+      "reason": "nested-tool-private-workflow-not-exported"
+    },
+    {
+      "path": "tools/ntoseye-commands/bky_wificx_init_trace.py",
+      "reason": "nested-tool-private-workflow-not-exported"
+    },
+    {
+      "path": "tools/ntoseye-commands/bky_platform_bus008_cache.py",
+      "reason": "nested-tool-private-workflow-not-exported"
+    },
+    {
+      "path": "tools/ntoseye-commands/bky_touch_visualization.py",
+      "reason": "nested-tool-private-workflow-not-exported"
+    },
+    {
+      "path": "tools/ntoseye-commands/bky_powerbus_check.py",
+      "reason": "nested-tool-private-workflow-not-exported"
+    },
+    {
+      "path": "tools/ntoseye-commands/bky_touch_capture.py",
+      "reason": "nested-tool-private-workflow-not-exported"
+    },
+    {
+      "path": "tools/ntoseye-commands/bky_battery_check.py",
+      "reason": "nested-tool-private-workflow-not-exported"
+    },
+    {
+      "path": "tools/ntoseye-commands/bky_platform_bus004_check.py",
+      "reason": "nested-tool-private-workflow-not-exported"
+    },
+    {
+      "path": "tools/ntoseye-commands/bky_pro2307_power.py",
+      "reason": "nested-tool-private-workflow-not-exported"
+    },
+    {
+      "path": "tools/ntoseye-commands/bky_user_ap.py",
+      "reason": "nested-tool-private-workflow-not-exported"
+    },
+    {
+      "path": "tools/tests/emulate_bky_kernel_asid.py",
+      "reason": "nested-tool-private-workflow-not-exported"
+    }
+  ]
+}
