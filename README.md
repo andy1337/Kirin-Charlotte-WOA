@@ -1,7 +1,7 @@
 # Huawei MatePad Air 2024 / Kirin 9000s家族Windows on ARM
 
 Huawei MatePad Air 2024 / BKY（Kirin T90 / Charlotte）Windows on ARM 适配源码。
-本仓库仅收录驱动、UEFI 平台覆盖层、ACPI、上游补丁和技术文档；**不包含测试、工具、安装器或可刷写二进制**。
+本仓库仅收录驱动、UEFI 平台覆盖层、ACPI、上游补丁和技术文档。
 
 ## 目录
 
@@ -23,7 +23,7 @@ Huawei MatePad Air 2024 / BKY（Kirin T90 / Charlotte）Windows on ARM 适配源
 覆盖层同时保留了补丁涉及文件的快照；不要重复应用同一修改。
 构建依照上游约定，外部依赖见 [REPRODUCE.md](REPRODUCE.md)。
 
-## 状态与边界
+## 状态
 
 这是开发研究源码，不是官方支持或即装即用的 WOA 发行版。组件存在不代表功能完成。
 音频 TEE / 队列 / scheduler / pump 实现仍缺真实平台所有权交接、DSP 可信加载和完整 ACX 音频端点；
